@@ -3,76 +3,68 @@
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Consultar Incidencia</ion-title>
+    <ion-title>Consultar la Base de Datos</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Consultar Incidencia</ion-title>
+      <ion-title size="large">Consultar la Base de Datos</ion-title>
     </ion-toolbar>
   </ion-header>
 
   <ion-list>
     <!-- ANOTADORES ELECTRÓNICOS -->
-    <!--<button role="button" expand="full" (click)="showOptions(1, 'anotadores')" id="anotadores" class="expand-btn" 
-    aria-expanded="true">
-      Anotadores Electrónicos
-      <ion-icon name="chevron-down-outline" slot="end" *ngIf="showOption != 1" aria-hidden="true"></ion-icon>
-      <ion-icon name="chevron-up-outline" slot="end" *ngIf="showOption == 1" aria-hidden="true"></ion-icon>
-    </button>-->
-    
-    <!-- ANOTADORES ELECTRÓNICOS (hidden btns)-->
-    <!--<div *ngIf="showOption == 1" class="flex-container">
-      <button title="Orbit, pulsa para consultar incidencias" (click)="navigateTo('orbit reader 20')" role="button" class="flex-item">
-        Orbit Reader 20
-      </button>
-
-      <button title="Braille Hablado, pulsa para consultar incidencias" (click)="navigateTo('braille hablado')" role="button" class="flex-item">
-        Braille Hablado
-      </button>
-
-      <button title="Brailliant BI, pulsa para consultar incidencias" (click)="navigateTo('brailliant bi')" role="button" class="flex-item">
-        Brailliant BI
-      </button>
-    </div>-->
-
     <details name="item">
-      <summary role="button">Anotadores Electrónicos</summary>
-        <button aria-label="Orbit, pulsa para consultar incidencias" 
-        (click)="navigateTo('orbit reader 20')" role="button" class="flex-item">
-          Orbit Reader 20
-        </button>
+      <summary>Anotadores Electrónicos</summary>
+      <ul class="flex-container">
+        <li>
+          <button aria-label="Orbit Reader 20, pulsa para consultar incidencias" 
+          (click)="navigateTo('orbit reader 20')" class="flex-item">
+            Orbit Reader 20
+          </button>
+        </li>
   
-        <button aria-label="Braille Hablado, pulsa para consultar incidencias" (click)="navigateTo('braille hablado')" role="button" class="flex-item">
-          Braille Hablado
-        </button>
+        <li>
+          <button aria-label="Braille Hablado, pulsa para consultar incidencias" (click)="navigateTo('braille hablado')" class="flex-item">
+            Braille Hablado
+          </button>
+        </li>
   
-        <button aria-label="Brailliant BI, pulsa para consultar incidencias" (click)="navigateTo('brailliant bi')" role="button" class="flex-item">
-          Brailliant BI
-        </button>
+        <li>
+          <button aria-label="Brailliant BI, pulsa para consultar incidencias" (click)="navigateTo('brailliant bi')" class="flex-item">
+            Brailliant BI
+          </button>
+        </li>
 
-        <button aria-label="Braille Lite, pulsa para consultar incidencias" (click)="navigateTo('braille lite')" role="button" class="flex-item">
-          Braille Lite
-        </button>
+        <li>
+          <button aria-label="Braille Lite, pulsa para consultar incidencias" (click)="navigateTo('braille lite')" class="flex-item">
+            Braille Lite
+          </button>
+        </li>
 
-        <button aria-label="Braille Sense, pulsa para consultar incidencias" 
-        (click)="navigateTo('braille sense')" role="button" class="flex-item">
-          Braille Sense
-        </button>
+        <li>
+          <button aria-label="Braille Sense, pulsa para consultar incidencias" 
+          (click)="navigateTo('braille sense')" class="flex-item">
+            Braille Sense
+          </button>
+        </li>
 
-        <button aria-label="BrailleNote Touch, pulsa para consultar incidencias" 
-        (click)="navigateTo('braille note touch')" role="button" class="flex-item">
-          BrailleNote Touch
-        </button>
+        <li>
+          <button aria-label="BrailleNote Touch, pulsa para consultar incidencias" 
+          (click)="navigateTo('braille note touch')" class="flex-item">
+            BrailleNote Touch
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- COMUNICADORES SORDOCEGUERA -->
     <details name="item">
-      <summary role="button">Comunicadores personas con Sordoceuera</summary>
+      <summary>Comunicadores personas con Sordoceguera</summary>
       <p>
-        No se ha reportado ninguan consulta sobre Comunicadores para Sordoceguera. Si quieres registrar una duda o aportar 
+        No se ha reportado ninguna consulta sobre Comunicadores para Sordoceguera. Si quieres registrar una duda o aportar 
         una solución a un problema detectado, <a href="/new-entry/colaboración" title="Ir a enviar una consulta">Ir a enviar una 
         nueva consulta</a>. 
       </p>
@@ -80,9 +72,9 @@
     
     <!-- CONVERSORES -->
     <details name="item">
-      <summary role="button">Conversores</summary>
+      <summary>Conversores</summary>
       <p>
-        No se ha reportado ninguan consulta sobre Conversores. Si quieres registrar una duda o aportar 
+        No se ha reportado ninguna consulta sobre Conversores. Si quieres registrar una duda o aportar 
         una solución a un problema detectado, <a href="/new-entry/colaboración" title="Ir a enviar una consulta">Ir a enviar una 
         nueva consulta</a>. 
       </p>
@@ -90,273 +82,387 @@
 
     <!-- IMPRESORAS -->
     <details name="item">
-      <summary role="button">Impresoras Braille</summary>
-      
-      <button (click)="navigateTo('portathiel')" aria-label="PortaThiel, pulsa para consultar incidencias" role="button" class="flex-item">
-        PortaThiel
-      </button>
+      <summary>Impresoras Braille</summary>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('portathiel')" aria-label="PortaThiel, pulsa para consultar incidencias" class="flex-item">
+            PortaThiel
+          </button>
+        </li>
 
-      <button (click)="navigateTo('index everest-d v5')" aria-label="Index Everest-D V5, pulsa para consultar incidencias" role="button" class="flex-item">
-        Everest
-      </button>
+        <li>
+          <button (click)="navigateTo('index everest-d v5')" aria-label="Index Everest-D V5, pulsa para consultar incidencias" class="flex-item">
+            Everest
+          </button>
+        </li>
 
-      <button (click)="navigateTo('impacto')" aria-label="Impacto, pulsa para consultar incidencias" role="button" class="flex-item">
-        Impacto
-      </button>
+        <li>
+          <button (click)="navigateTo('impacto')" aria-label="Impacto, pulsa para consultar incidencias" class="flex-item">
+            Impacto
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- LECTORES DE PANTALLA -->
     <details name="item">
-    <summary role="button">Lectores de Pantalla</summary>
-      <button (click)="navigateTo('jaws')" aria-label="Jaws, pulsa para consultar incidencias" role="button" class="flex-item">
-        <abbr title="Job Access With Speech">JAWS</abbr>
-      </button>
+    <summary>Lectores de Pantalla</summary>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('jaws')" aria-label="Jaws, pulsa para consultar incidencias" class="flex-item">
+            <abbr title="Job Access With Speech">JAWS</abbr>
+          </button>
+        </li>
 
-      <button (click)="navigateTo('narrador')" aria-label="Narrador, pulsa para consultar incidencias" role="button" class="flex-item">
-        Narrador
-      </button>
+        <li>
+          <button (click)="navigateTo('narrador')" aria-label="Narrador, pulsa para consultar incidencias" class="flex-item">
+            Narrador
+          </button>
+        </li>
 
-      <button (click)="navigateTo('nvda')" aria-label="NVDA, pulsa para consultar incidencias" role="button" class="flex-item">
-        <abbr title="NonVisual Desktop Access">NVDA</abbr>
-      </button>
+        <li>
+          <button (click)="navigateTo('nvda')" aria-label="NVDA, pulsa para consultar incidencias" class="flex-item">
+            <abbr title="NonVisual Desktop Access">NVDA</abbr>
+          </button>
+        </li>
 
-      <button (click)="navigateTo('talkback')" aria-label="TalkBack, pulsa para consultar incidencias" role="button" class="flex-item">
-        TalkBack
-      </button>
+        <li>
+          <button (click)="navigateTo('talkback')" aria-label="TalkBack, pulsa para consultar incidencias" class="flex-item">
+            TalkBack
+          </button>
+        </li>
 
-      <button (click)="navigateTo('voiceassistant')" aria-label="VoiceAssistant, pulsa para consultar incidencias" role="button" class="flex-item">
-        VoiceAssistant
-      </button>
+        <li>
+          <button (click)="navigateTo('voiceassistant')" aria-label="VoiceAssistant, pulsa para consultar incidencias" class="flex-item">
+            VoiceAssistant
+          </button>
+        </li>
 
-      <button (click)="navigateTo('voiceview')" aria-label="VoiceView, pulsa para consultar incidencias" role="button" class="flex-item">
-        VoiceView
-      </button>
+        <li>
+          <button (click)="navigateTo('voiceview')" aria-label="VoiceView, pulsa para consultar incidencias" class="flex-item">
+            VoiceView
+          </button>
+        </li>
 
-      <button (click)="navigateTo('voiceover')" aria-label="VoiceOver, pulsa para consultar incidencias" role="button" class="flex-item">
-        VoiceOver
-      </button>
+        <li>
+          <button (click)="navigateTo('voiceover')" aria-label="VoiceOver, pulsa para consultar incidencias" class="flex-item">
+            VoiceOver
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- LINEA / TECLADO BRAILLE -->
     <details name="item">
-      <summary role="button">Línea/Teclado Braille</summary>
-      <button (click)="navigateTo('alva')" aria-label="Alva, pulsa para consultar incidencias" role="button" class="flex-item">
-        Alva
-      </button>
-      
-      <button (click)="navigateTo('eco')" aria-label="ECO, pulsa para consultar incidencias" role="button" class="flex-item">
-        ECO
-      </button>
-      
-      <button (click)="navigateTo('focus')" aria-label="Focus, pulsa para consultar incidencias" role="button" class="flex-item">
-        Focus
-      </button>
+      <summary>Línea/Teclado Braille</summary>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('alva')" aria-label="Alva, pulsa para consultar incidencias" class="flex-item">
+            Alva
+          </button>
+        </li>
+        
+        <li>
+          <button (click)="navigateTo('eco')" aria-label="ECO, pulsa para consultar incidencias" class="flex-item">
+            ECO
+          </button>
+        </li>
+        
+        <li>
+          <button (click)="navigateTo('focus')" aria-label="Focus, pulsa para consultar incidencias" class="flex-item">
+            Focus
+          </button>
+        </li>
 
-      <button (click)="navigateTo('varioultra')" aria-label="VarioUltra, pulsa para consultar incidencias" role="button" class="flex-item">
-        VarioUltra
-      </button>
+        <li>
+          <button (click)="navigateTo('varioultra')" aria-label="VarioUltra, pulsa para consultar incidencias" class="flex-item">
+            VarioUltra
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- MAGNIFICADORES PANTALLA -->
     <details name="item">
-      <summary role="button">Magnificadores de pantalla</summary>
-      
-      <button (click)="navigateTo('ampliación android')" aria-label="Ampliación Android, pulsa para consultar incidencias" role="button" class="flex-item">
-        Android
-      </button>
+      <summary>Magnificadores de pantalla</summary>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('ampliación android')" aria-label="Ampliación Android, pulsa para consultar incidencias" class="flex-item">
+            Android
+          </button>
+        </li>
 
-      <button (click)="navigateTo('ampliación ios')" aria-label="Ampliación iOS, pulsa para consultar incidencias" role="button" class="flex-item">
-        <abbr title="iPhone Operation System">iOS</abbr>
-      </button>
+        <li>
+          <button (click)="navigateTo('ampliación ios')" aria-label="Ampliación iOS, pulsa para consultar incidencias" class="flex-item">
+            <abbr title="iPhone Operation System">iOS</abbr>
+          </button>
+        </li>
 
-      <button (click)="navigateTo('ampliación linux')" aria-label="Ampliación Linux, pulsa para consultar incidencias" role="button" class="flex-item">
-        Linux
-      </button>
-      
-      <button (click)="navigateTo('ampliación macos')" aria-label="Ampliación MacOS, pulsa para consultar incidencias" role="button" class="flex-item">
-        <abbr title="Machintosh Operation System">MacOS</abbr>
-      </button>
+        <li>
+          <button (click)="navigateTo('ampliación linux')" aria-label="Ampliación Linux, pulsa para consultar incidencias" class="flex-item">
+            Linux
+          </button>
+        </li>
+        
+        <li>
+          <button (click)="navigateTo('ampliación macos')" aria-label="Ampliación MacOS, pulsa para consultar incidencias" class="flex-item">
+            <abbr title="Machintosh Operation System">MacOS</abbr>
+          </button>
+        </li>
 
-      <button (click)="navigateTo('lupa windows')" aria-label="Lupa de Windows, pulsa para consultar incidencias" role="button" class="flex-item">
-        Windows
-      </button>
-      
-      <button (click)="navigateTo('zoomtext')" aria-label="ZoomText, pulsa para consultar incidencias" role="button" class="flex-item">
-        ZoomText
-      </button>
+        <li>
+          <button (click)="navigateTo('lupa windows')" aria-label="Lupa de Windows, pulsa para consultar incidencias" class="flex-item">
+            Lupa de Windows
+          </button>
+        </li>
+        
+        <li>
+          <button (click)="navigateTo('zoomtext')" aria-label="ZoomText, pulsa para consultar incidencias" class="flex-item">
+            ZoomText
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- TELEFONOS ADAPTADOS -->
     <details name="item">
-      <summary role="button">Teléfonos Adaptados</summary>
-      
-      <button (click)="navigateTo('blindshell')" aria-label="BlindShell, pulsa para mostrar incidencias" role="button" class="flex-item">
-        BlindShell
-      </button>
+      <summary>Teléfonos Adaptados</summary>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('blindshell')" aria-label="BlindShell, pulsa para mostrar incidencias" class="flex-item">
+            BlindShell
+          </button>
+        </li>
 
-      <button (click)="navigateTo('kapsys')" aria-label="Kapsys, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Kapsys
-      </button>
+        <li>
+          <button (click)="navigateTo('kapsys')" aria-label="Kapsys, pulsa para mostrar incidencias" class="flex-item">
+            Kapsys
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- SOFTWARE DIDATICO -->
     <details name="item">
-      <summary role="button">Software de Apoyo Didáctico</summary>
-      
-      <button (click)="navigateTo('bme')" aria-label="BME, pulsa para mostrar incidencias" role="button" class="flex-item">
-        <abbr title="Braille Music Editor">BME</abbr>
-      </button>
+      <summary>Software de Apoyo Didáctico</summary>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('bme')" aria-label="BME, pulsa para mostrar incidencias" class="flex-item">
+            <abbr title="Braille Music Editor">BME</abbr>
+          </button>
+        </li>
 
-      <button (click)="navigateTo('ebrai')" aria-label="Ebrai, pulsa para mostrar incidencias" role="button" class="flex-item">
-        <abbr title="Editor Braille">Ebrai</abbr>
-      </button>
+        <li>
+          <button (click)="navigateTo('ebrai')" aria-label="Ebrai, pulsa para mostrar incidencias" class="flex-item">
+            <abbr title="Editor Braille">Ebrai</abbr>
+          </button>
+        </li>
 
-      <button (click)="navigateTo('edico')" aria-label="Edico, pulsa para mostrar incidencias" role="button" class="flex-item">
-        <abbr title="Editor Cientifico ONCE">Edico</abbr>
-      </button>
+        <li>
+          <button (click)="navigateTo('edico')" aria-label="Edico, pulsa para mostrar incidencias" class="flex-item">
+            <abbr title="Editor Cientifico ONCE">Edico</abbr>
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- ASISTENTES INTELIGENTES -->
     <details name="item">
-      <summary role="button">Asistente Inteligente</summary>
-      
-      <button (click)="navigateTo('alexa')" aria-label="Alexa, pulsa prar mostrar incidencias" role="button" class="flex-item">
-        Alexa
-      </button>
+      <summary>Asistente Inteligente</summary>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('alexa')" aria-label="Alexa, pulsa para mostrar incidencias" class="flex-item">
+            Alexa
+          </button>
+        </li>
 
-      <button (click)="navigateTo('google assistant')" aria-label="Google Assistant, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Google Assistant
-      </button>
+        <li>
+          <button (click)="navigateTo('google assistant')" aria-label="Google Assistant, pulsa para mostrar incidencias" class="flex-item">
+            Google Assistant
+          </button>
+        </li>
 
-      <button (click)="navigateTo('siri')" aria-label="Siri, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Siri
-      </button>
+        <li>
+          <button (click)="navigateTo('siri')" aria-label="Siri, pulsa para mostrar incidencias" class="flex-item">
+            Siri
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- MECANOGRAFÍA -->
     <details name="item">
-      <summary role="button">Mecanografía</summary>
-      
-      <button (click)="navigateTo('dio')" aria-label="DIO, pulsa para mostrar incidencias" role="button" class="flex-item">
-        <abbr title="Dactirolografía Interactiva ONCE">DIO</abbr>
-      </button>
+      <summary>Mecanografía</summary>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('dio')" aria-label="DIO, pulsa para mostrar incidencias" class="flex-item">
+            <abbr title="Dactirolografía Interactiva ONCE">DIO</abbr>
+          </button>
+        </li>
 
-      <button (click)="navigateTo('mecanet')" aria-label="Mecanet, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Mecanet
-      </button>
+        <li>
+          <button (click)="navigateTo('mecanet')" aria-label="Mecanet, pulsa para mostrar incidencias" class="flex-item">
+            Mecanet
+          </button>
+        </li>
 
-      <button (click)="navigateTo('mekanta')" aria-label="Ir a consultas de Mekanta" role="button" class="flex-item">
-        Mekanta
-      </button>
-      
-      <button (click)="navigateTo('mio')" role="button" class="flex-item" aria-label="MIO, pulsa para mostrar incidencias">
-        <abbr title="Mecanografía Interactiva ONCE">MIO</abbr>
-      </button>
+        <li>
+          <button (click)="navigateTo('mekanta')" aria-label="Ir a consultas de Mekanta" class="flex-item">
+            Mekanta
+          </button>
+        </li>
+        
+        <li>
+          <button (click)="navigateTo('mio')" class="flex-item" aria-label="MIO, pulsa para mostrar incidencias">
+            <abbr title="Mecanografía Interactiva ONCE">MIO</abbr>
+          </button>
+        </li>
 
-      <button (click)="navigateTo('teclado 2.0')" aria-label="Teclado 2.0, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Teclado 2.0
-      </button>
+        <li>
+          <button (click)="navigateTo('teclado 2.0')" aria-label="Teclado 2.0, pulsa para mostrar incidencias" class="flex-item">
+            Teclado 2.0
+          </button>
+        </li>
+      </ul>
     </details>  
 
     <!-- OCR -->
     <details name="item">
-      <summary role="button">
+      <summary>
         <abbr title="Reconocedores Ópticos de Caracteres">OCR</abbr>
       </summary>
 
-      <button (click)="navigateTo('finereader')" aria-label="FineReader, pulsa para mostrar incidencias" role="button" class="flex-item">
-        FineReader
-      </button>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('finereader')" aria-label="FineReader, pulsa para mostrar incidencias" class="flex-item">
+            FineReader
+          </button>
+        </li>
 
-      <button (click)="navigateTo('omnipage')" aria-label="OmniPage, pulsa para mostrar incidencias" role="button" class="flex-item">
-        OmniPage
-      </button>
+        <li>
+          <button (click)="navigateTo('omnipage')" aria-label="OmniPage, pulsa para mostrar incidencias" class="flex-item">
+            OmniPage
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- REPRODUCTORES/GRABADORAS -->
     <details name="item">
-      <summary role="button">
+      <summary>
         Reproductores<span aria-hidden="true">/</span>Grabadoras Digitales
       </summary>
 
-      <button (click)="navigateTo('gestor once libros digitales')" aria-label="Gestor ONCE Libros Digitales, pulsa para mostrar incidencias" role="button" class="flex-item">
-        <abbr title="Gestor ONCE Libros Digitales">GOLD</abbr>
-      </button>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('gestor once libros digitales')" aria-label="Gestor ONCE Libros Digitales, pulsa para mostrar incidencias" class="flex-item">
+            <abbr title="Gestor ONCE Libros Digitales">GOLD</abbr>
+          </button>
+        </li>
 
-      <button (click)="navigateTo('milestone')" aria-label="Milestone, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Milestone
-      </button>
+        <li>
+          <button (click)="navigateTo('milestone')" aria-label="Milestone, pulsa para mostrar incidencias" class="flex-item">
+            Milestone
+          </button>
+        </li>
 
-      <button (click)="navigateTo('plextalk')" aria-label="PlexTalk, pulsa para mostrar incidencias" role="button" class="flex-item">
-        PlexTalk
-      </button>
+        <li>
+          <button (click)="navigateTo('plextalk')" aria-label="PlexTalk, pulsa para mostrar incidencias" class="flex-item">
+            PlexTalk
+          </button>
+        </li>
 
-      <button (click)="navigateTo('victor reader stratus')" aria-label="Victor Reader Stratus, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Stratus
-      </button>
+        <li>
+          <button (click)="navigateTo('victor reader stratus')" aria-label="Victor Reader Stratus, pulsa para mostrar incidencias" class="flex-item">
+            Stratus
+          </button>
+        </li>
 
-      <button (click)="navigateTo('victor reader stream 2')" aria-label="Victor Reader Stream 2, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Stream 2
-      </button>
+        <li>
+          <button (click)="navigateTo('victor reader stream 2')" aria-label="Victor Reader Stream 2, pulsa para mostrar incidencias" class="flex-item">
+            Stream 2
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- TELELUPAS -->
     <details name="item">
-      <summary role="button">Lupas Televisión</summary>
+      <summary>Lupas Televisión</summary>
       
-      <!--<button (click)="navigateTo('telelupa')" aria-label="Telelupa, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Lupa <abbr title="Televisión">TV</abbr>
-      </button>-->
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('student')" aria-label="Student, pulsa para mostrar incidencias" class="flex-item">
+            Student
+          </button>
+        </li>
 
-      <button (click)="navigateTo('student')" aria-label="Student, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Student
-      </button>
-
-      <button (click)="navigateTo('transformer')" aria-label="Transformer, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Transformer
-      </button>
+        <li>
+          <button (click)="navigateTo('transformer')" aria-label="Transformer, pulsa para mostrar incidencias" class="flex-item">
+            Transformer
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- SOFTWARE ONCE -->
     <details name="item">
-      <summary role="button">
+      <summary>
         Software <abbr title="Organización Nacional Ciegos Españoles">ONCE</abbr>
       </summary>
       
-      <button (click)="navigateTo('club once')" aria-label="ClubONCE, pulsa para mostrar incidencias" role="button" class="flex-item">
-        ClubONCE
-      </button>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('club once')" aria-label="ClubONCE, pulsa para mostrar incidencias" class="flex-item">
+            ClubONCE
+          </button>
+        </li>
 
-      <button (click)="navigateTo('portal once')" aria-label="PortalONCE, pulsa para mostrar incidencias" role="button" class="flex-item">
-        PortalONCE
-      </button>
+        <li>
+          <button (click)="navigateTo('portal once')" aria-label="PortalONCE, pulsa para mostrar incidencias" class="flex-item">
+            PortalONCE
+          </button>
+        </li>
 
-      <button (click)="navigateTo('apolo')" aria-label="Apolo ONCE, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Apolo <abbr title="Organización Nacional Ciegos Españoles">ONCE</abbr>
-      </button>
+        <li>
+          <button (click)="navigateTo('apolo')" aria-label="Apolo ONCE, pulsa para mostrar incidencias" class="flex-item">
+            Apolo <abbr title="Organización Nacional Ciegos Españoles">ONCE</abbr>
+          </button>
+        </li>
 
-      <button (click)="navigateTo('cti')" aria-label="CTI, pulsa para mostrar incidencias" role="button" class="flex-item">
-        <abbr title="Centro de Tecnología e Innovación">CTI</abbr>
-      </button>
+        <li>
+          <button (click)="navigateTo('cti')" aria-label="CTI, pulsa para mostrar incidencias" class="flex-item">
+            <abbr title="Centro de Tecnología e Innovación">CTI</abbr>
+          </button>
+        </li>
+      </ul>
     </details>
 
     <!-- MISCELANEOUS -->
     <details name="item">
-      <summary role="button">
+      <summary>
         Cajón de Sastre
       </summary>
       
-      <button (click)="navigateTo('aplicaciones')" aria-label="Aplicaciones, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Aplicaciones
-      </button>
+      <ul class="flex-container">
+        <li>
+          <button (click)="navigateTo('aplicaciones')" aria-label="Aplicaciones, pulsa para mostrar incidencias" class="flex-item">
+            Aplicaciones
+          </button>
+        </li>
 
-      <button (click)="navigateTo('dispositivos')" aria-label="Dispositivos, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Dispositivos
-      </button>
+        <li>
+          <button (click)="navigateTo('dispositivos')" aria-label="Dispositivos, pulsa para mostrar incidencias" class="flex-item">
+            Dispositivos
+          </button>
+        </li>
 
-      <button (click)="navigateTo('repositorio')" aria-label="Repositorio, pulsa para mostrar incidencias" role="button" class="flex-item">
-        Repositorio
-      </button>
+        <li>
+          <button (click)="navigateTo('repositorio')" aria-label="Repositorio, pulsa para mostrar incidencias" class="flex-item">
+            Repositorio
+          </button>
+        </li>
+      </ul>
     </details>
   </ion-list>
 </ion-content>

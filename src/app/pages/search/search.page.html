@@ -10,22 +10,24 @@
 <ion-content class="ion-padding">
   <ion-searchbar [(ngModel)]="searchValue" (ionInput)="onSearch()" placeholder="Buscar..." aria-label="Realizar consulta"></ion-searchbar>
 
-  <p *ngIf="resultsCount > 0">
-    Resultados encontrados: {{ resultsCount }}
-  </p>
-  <p *ngIf="resultsCount === 0">
-    No se encontraron resultados.
-  </p>
+  <div aria-live="polite">
+    <p *ngIf="resultsCount > 0">
+      Resultados encontrados: {{ resultsCount }}
+    </p>
+    <p *ngIf="resultsCount === 0 && searchValue !== ''">
+      No se encontraron resultados para su búsqueda.
+    </p>
 
-  <p *ngIf="resultsCount > 0">
-    Mostrando resultados del {{ page * pageSize + 1 }} al
-    {{
-      ((page + 1) * pageSize) > resultsCount
-        ? resultsCount
-        : ((page + 1) * pageSize)
-    }}
-    de {{ resultsCount }}
-  </p>
+    <p *ngIf="resultsCount > 0">
+      Mostrando resultados del {{ page * pageSize + 1 }} al
+      {{
+        ((page + 1) * pageSize) > resultsCount
+          ? resultsCount
+          : ((page + 1) * pageSize)
+      }}
+      de {{ resultsCount }}
+    </p>
+  </div>
 
   <ion-list *ngIf="resultsCount > 0">
     <ion-item *ngFor="let item of pagedItems; trackBy: trackByFn" class="item-bordered" button (click)="show(item.id)" detail="true">
@@ -35,43 +37,13 @@
     </ion-item>
   </ion-list>
 
-  <div class="pagination-controls" *ngIf="resultsCount > pageSize">
-    <ion-button *ngIf="page > 0" (click)="prevPage()" aria-label="Anterriores 10 resultados">
-      {{
-        ((page - 1) * pageSize + 1)
-      }} -
-      {{
-        ((page) * pageSize) > resultsCount
-          ? resultsCount
-          : ((page) * pageSize)
-      }}
-      {{
-        ((page - 1) * pageSize + 1)
-      }} -
-      {{
-        ((page) * pageSize) > resultsCount
-          ? resultsCount
-          : ((page) * pageSize)
-      }}
-    </ion-button>
+  <div class="pagination-controls flex-container" *ngIf="resultsCount > pageSize">
+    <button *ngIf="page > 0" (click)="prevPage()" [attr.aria-label]="'Anteriores ' + pageSize + ' resultados'">
+      {{ ((page - 1) * pageSize + 1) }} - {{ ((page) * pageSize) > resultsCount ? resultsCount : ((page) * pageSize) }}
+    </button>
 
-    <ion-button *ngIf="(page + 1) * pageSize < resultsCount" (click)="nextPage()" aria-label="Siguiente 10 resultados">
-      {{
-        ((page + 1) * pageSize + 1)
-      }} -
-      {{
-        ((page + 2) * pageSize) > resultsCount
-          ? resultsCount
-          : ((page + 2) * pageSize)
-      }}
-      {{
-        ((page + 1) * pageSize + 1)
-      }} -
-      {{
-        ((page + 2) * pageSize) > resultsCount
-          ? resultsCount
-          : ((page + 2) * pageSize)
-      }}
-    </ion-button>
+    <button *ngIf="(page + 1) * pageSize < resultsCount" (click)="nextPage()" [attr.aria-label]="'Siguientes ' + pageSize + ' resultados'">
+      {{ ((page + 1) * pageSize + 1) }} - {{ ((page + 2) * pageSize) > resultsCount ? resultsCount : ((page + 2) * pageSize) }}
+    </button>
   </div>
 </ion-content>

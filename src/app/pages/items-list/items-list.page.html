@@ -112,32 +112,32 @@
    
     <h2>Dudas sin resolver</h2>
   
-    <div role="list">
+    <ul class="items-ul">
       <ng-container *ngFor="let item of items; trackBy: trackByFn">
-        <div class="flex-container" *ngIf="item.item === cat && item.category !== 'Solución Propuesta' && item.answer === '' " role="listitem">
+        <li class="flex-container" *ngIf="item.item === cat && item.category !== 'Solución Propuesta' && item.answer === '' ">
           <p class="question">
             <abbr title="Pregunta">P</abbr>: {{ item.consult }}
             <!--<span *ngIf="item.answer == ''" class="super">Solución no disponible</span>-->
           </p>
-          <button (click)="show(item.id)" class="btn flex-btn">
+          <button (click)="show(item.id)" class="btn flex-btn" [attr.aria-label]="'Resolver duda: ' + item.consult">
             Resolver
           </button>
-        </div>
+        </li>
       </ng-container>
-    </div>
+    </ul>
   </ion-card>
   <!-- ONLY ADMIN -->
   <h2 *ngIf="cat === 'colaboración'">Nuevas propuestas para la Base de Datos</h2>
-  <div role="list">
+  <ul class="items-ul" *ngIf="cat === 'colaboración'">
     <ng-container *ngFor="let item of items; let i = index; trackBy: trackByFn"> 
-      <div *ngIf="item.category === cat && i !== 0" class="flex-container" role="listitem">
+      <li *ngIf="item.category === cat && i !== 0" class="flex-container">
         <p class="question">
           <abbr title="Pregunta">P</abbr>: {{ item.consult }}
         </p>
-        <button (click)="show(item.id)" class="btn">
+        <button (click)="show(item.id)" class="btn" [attr.aria-label]="'Consultar propuesta: ' + item.consult">
           Consultar
         </button>
-      </div>
+      </li>
     </ng-container>
-  </div>
+  </ul>
 </ion-content>

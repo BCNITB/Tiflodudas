@@ -23,59 +23,51 @@ ion-card {
     border-bottom: solid 0.1rem;
 }
 
+.items-ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
 .flex-container{
-    border-bottom: solid 0.1rem;
+    border-bottom: solid 0.1rem #d1d1d1;
     
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-
-}
-
-p{
-    width: 86%;
+    padding: 1em 0;
 }
 
 .flex-btn{
-    background-color: yellow;
- //   flex-grow: 0;
-}
-
-p{
-    //border-top: 0.05em solid black;
-    //margin-top: 0.5em;
-    //padding-top: 0.5em;
-    padding-bottom: 1em;
+    background-color: #ffd400; /* Darker yellow/amber for better visibility */
+    color: #000; /* Black text for high contrast */
+    font-weight: bold;
 }
 
 .btn{
-    //margin-top: 0;
-    background-color: green;
-    padding: 0.5em 0.5em;
+    background-color: #1a8344; /* Darker green */
+    color: #fff;
+    padding: 0.5em 1em;
     border-radius: 0.2rem;
+    border: none;
+    cursor: pointer;
 }
 
-/*img{
-    width: 100%;
-    height: auto;
-
-    margin-top: 0.5rem;
-    margin-left: 1em;
-}*/
-
 .back-btn{
-    height: 2em;
-    width: 2em;
+    height: 3em;
+    width: 3em;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
 
-    margin-left: 1em;
-
-    background-image: '../../../assets/left-arrow.png';
-    //background-image: "../../../assets/left-arrow.png";
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    //background-color: red;
+    img {
+        height: 2em;
+        width: 2em;
+    }
 }
 
 

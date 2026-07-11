@@ -41,13 +41,31 @@ form ion-item span{
 
 button{
     margin-top: 0;
-    background-color: green;
+    background-color: #1a8344; /* Darker green for contrast */
     color: #fff;
     padding: 1em 1em;
     border-radius: 0.2rem;
 }
 
 .danger{
-    background-color: red;
+    background-color: #c50000; /* Darker red for better contrast */
     color: #fff;
+}
+
+.field-info {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5em;
+
+  span[id^="hint"] {
+    font-size: 0.85rem;
+    color: var(--ion-color-medium);
+    margin-bottom: 0.25em;
+  }
+}
+
+.error-msg {
+  color: #c50000;
+  font-weight: bold;
+  margin-top: 0.25em;
 }

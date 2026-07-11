@@ -19,7 +19,7 @@ export class AssistantPage implements OnInit {
       description: 'Accede al cuaderno especializado en anotadores y dispositivos de toma de notas para personas con discapacidad visual.'
     },
     { 
-      label: 'Impresora braille', 
+      label: 'Impresoras braille', 
       value: 'impresoras', 
       url: 'https://notebooklm.google.com/notebook/321dce28-3cfb-4d86-bc17-a4952bf4719e',
       icon: 'print-outline',
@@ -33,14 +33,14 @@ export class AssistantPage implements OnInit {
       description: 'Toda la información sobre JAWS, NVDA, VoiceOver y otros lectores de pantalla.'
     },
     { 
-      label: 'L braille', 
+      label: 'Líneas braille', 
       value: 'braille', 
       url: 'https://notebooklm.google.com/notebook/945db17e-f099-4c0b-bfd6-764f5350493f',
       icon: 'ellipsis-horizontal-outline',
       description: 'Explora los diferentes modelos y configuraciones de líneas y terminales Braille.'
     },
     { 
-      label: 'Magnificador de pantalla', 
+      label: 'Magnificadores de pantalla', 
       value: 'magnificadores', 
       url: 'https://notebooklm.google.com/notebook/132824af-9c82-4b93-aa41-ece8862f633f',
       icon: 'search-outline',

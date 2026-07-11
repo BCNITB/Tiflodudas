@@ -105,26 +105,32 @@
       </ion-item>
 
       <ion-item>
-        <ion-label id="classLbl" for="classification" position="floating">
+        <ion-label id="classLbl" for="classification">
           Clasificación<abbr title="Campo obligatorio">*</abbr>
         </ion-label>
         
-        <ion-input labelledby="classLbl classification comment01" type="text" formControlName="classification" id="classification" name="classification"
+        <ion-input [attr.aria-labelledby]="'classLbl'" [attr.aria-describedby]="'comment01 hint01'" type="text" formControlName="classification" id="classification" name="classification"
         placeholder="ej: Voces" required class="txt" (keyup)="onKey($event, 1)"></ion-input> 
-        <div>
+        <div class="field-info">
+          <span id="hint01">Mínimo 3 caracteres.</span>
           <span>{{ counter1 }}/150</span>
-          <span *ngIf="formItem.invalid && counter1 < 3 && formItem.touched" id="comment01">La longitud mínima es de 3 caracteres</span>
+          <span *ngIf="formItem.get('classification')?.invalid && formItem.get('classification')?.touched" id="comment01" class="error-msg" role="alert">
+            {{ counter1 < 3 ? 'La longitud mínima es de 3 caracteres. Por favor, introduce un término más descriptivo.' : 'Campo requerido.' }}
+          </span>
         </div>
       </ion-item>
 
-      -<ion-item>
-        <ion-label for="consult" position="floating">Consulta<abbr title="Campo obligatorio">*</abbr></ion-label>
+      <ion-item>
+        <ion-label id="consultLbl" for="consult">Consulta<abbr title="Campo obligatorio">*</abbr></ion-label>
         
-        <ion-textarea aria-label="Consulta" type="text" formControlName="consult" id="consult" name="consult" type="text"
+        <ion-textarea [attr.aria-labelledby]="'consultLbl'" [attr.aria-describedby]="'comment02 hint02'" formControlName="consult" id="consult" name="consult"
         placeholder="Jaws o lee textos en inglés" (keyup)="onKey($event, 2)" class="txt"></ion-textarea>
-        <div>
+        <div class="field-info">
+          <span id="hint02">Mínimo 5 caracteres.</span>
           <span>{{ counter2 }}/300</span>
-          <span *ngIf="formItem.invalid && counter2 < 5 && formItem.touched" id="comment02">La longitud mínima es de 5 caracteres</span>
+          <span *ngIf="formItem.get('consult')?.invalid && formItem.get('consult')?.touched" id="comment02" class="error-msg" role="alert">
+            {{ counter2 < 5 ? 'La longitud mínima es de 5 caracteres. Describe tu duda con más detalle.' : 'Campo requerido.' }}
+          </span>
         </div>
       </ion-item>
 

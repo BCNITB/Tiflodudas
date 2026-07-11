@@ -1,6 +1,6 @@
 <ion-app>
-  <ion-content>
-    <ion-split-pane contentId="main-content" when="(min-width: 768px)">
+  <a href="#main-content" class="skip-link" (click)="skipToContent($event)">Saltar al contenido principal</a>
+  <ion-split-pane contentId="main-content" when="(min-width: 768px)">
       <ion-menu contentId="main-content" role="navigation" aria-label="Menú Principal" [class.menu-collapsed]="menuCollapsed">
         <ion-header>
           <ion-toolbar>
@@ -21,112 +21,98 @@
         <ion-content>
           <ion-list role="menu">
             <ion-menu-toggle auto-hide="false">
-              <ion-item *ngIf="!showTabs" [routerDirection]="'root'" [routerLink]="'/tabs/index'" role="menuitem">
+              <ion-item *ngIf="!showTabs" [routerDirection]="'root'" [routerLink]="'/tabs/index'" role="menuitem" [attr.aria-describedby]="menuCollapsed ? 'tooltip-home' : null">
                 <ion-icon slot="start" [name]="'home-outline'" aria-hidden="true"></ion-icon>
                 <ion-label>
                   Inicio
                 </ion-label>
-                <div *ngIf="menuCollapsed" class="custom-tooltip">Inicio</div>
+                <div *ngIf="menuCollapsed" id="tooltip-home" class="custom-tooltip" role="tooltip">Inicio</div>
               </ion-item>
 
-              <ion-item *ngIf="!showTabs" [routerDirection]="'root'" [routerLink]="'/tabs/consult'" role="menuitem">
+              <ion-item *ngIf="!showTabs" [routerDirection]="'root'" [routerLink]="'/tabs/consult'" role="menuitem" [attr.aria-describedby]="menuCollapsed ? 'tooltip-consult' : null">
                 <ion-icon slot="start" [name]="'cube-outline'" aria-hidden="true"></ion-icon>
                 <ion-label>
                   Consultar la Base de Datos
                 </ion-label>
-                <div *ngIf="menuCollapsed" class="custom-tooltip">Consultar la Base de Datos</div>
+                <div *ngIf="menuCollapsed" id="tooltip-consult" class="custom-tooltip" role="tooltip">Consultar la Base de Datos</div>
               </ion-item>
 
-              <ion-item *ngIf="!showTabs" [routerDirection]="'root'" [routerLink]="'/tabs/search'" role="menuitem">
+              <ion-item *ngIf="!showTabs" [routerDirection]="'root'" [routerLink]="'/tabs/search'" role="menuitem" [attr.aria-describedby]="menuCollapsed ? 'tooltip-search' : null">
                 <ion-icon slot="start" [name]="'search-outline'" aria-hidden="true"></ion-icon>
                 <ion-label>
                   Buscar en la Base de Datos
                 </ion-label>
-                <div *ngIf="menuCollapsed" class="custom-tooltip">Buscar en la Base de Datos</div>
+                <div *ngIf="menuCollapsed" id="tooltip-search" class="custom-tooltip" role="tooltip">Buscar en la Base de Datos</div>
               </ion-item>
 
               <!-- Menu item for "Pregunta a Tiflo IA" -->
-              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/assistant'" role="menuitem">
+              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/assistant'" role="menuitem" [attr.aria-describedby]="menuCollapsed ? 'tooltip-assistant' : null">
                 <ion-icon slot="start" [name]="'bulb-outline'" aria-hidden="true"></ion-icon>
                 <ion-label>
                   Pregunta a Tiflo IA
                 </ion-label>
-                <div *ngIf="menuCollapsed" class="custom-tooltip">Pregunta a Tiflo IA</div>
+                <div *ngIf="menuCollapsed" id="tooltip-assistant" class="custom-tooltip" role="tooltip">Pregunta a Tiflo IA</div>
               </ion-item>
 
-              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/new-entry/colaboración'" role="menuitem">
+              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/new-entry/colaboración'" role="menuitem" [attr.aria-describedby]="menuCollapsed ? 'tooltip-new' : null">
                 <ion-icon slot="start" [name]="'send-outline'" aria-hidden="true"></ion-icon>
                 <ion-label>
                   Enviar una consulta
                 </ion-label>
-                <div *ngIf="menuCollapsed" class="custom-tooltip">Enviar una consulta</div>
+                <div *ngIf="menuCollapsed" id="tooltip-new" class="custom-tooltip" role="tooltip">Enviar una consulta</div>
               </ion-item>
 
-             <!--<ion-item [routerDirection]="'root'" [routerLink]="'/tabs/gemini'" role="menuitem">
-                <ion-icon slot="start" [name]="'sparkles-outline'" aria-hidden="true"></ion-icon>
-                <ion-label>
-                  Gemini
-                </ion-label>
-                <div *ngIf="menuCollapsed" class="custom-tooltip">Gemini</div>
-              </ion-item>-->
-
-
-
-              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/contact'" role="menuitem">
+              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/contact'" role="menuitem" [attr.aria-describedby]="menuCollapsed ? 'tooltip-contact' : null">
                 <ion-icon slot="start" [name]="'mail-outline'" aria-hidden="true"></ion-icon>
                 <ion-label>
                   Contacto
                 </ion-label>
-                <div *ngIf="menuCollapsed" class="custom-tooltip">Contacto</div>
+                <div *ngIf="menuCollapsed" id="tooltip-contact" class="custom-tooltip" role="tooltip">Contacto</div>
               </ion-item>
 
-              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/accesibilidad'" role="menuitem">
+              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/accesibilidad'" role="menuitem" [attr.aria-describedby]="menuCollapsed ? 'tooltip-acc' : null">
                 <ion-icon slot="start" [name]="'accessibility-outline'" aria-hidden="true"></ion-icon>
                 <ion-label>
                   Accesibilidad
                 </ion-label>
-                <div *ngIf="menuCollapsed" class="custom-tooltip">Accesibilidad</div>
+                <div *ngIf="menuCollapsed" id="tooltip-acc" class="custom-tooltip" role="tooltip">Accesibilidad</div>
               </ion-item>
 
-                          <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/settings'" role="menuitem">
-                            <ion-icon slot="start" [name]="'settings-outline'" aria-hidden="true"></ion-icon>
-                            <ion-label>
-                              Configuración
-                            </ion-label>
-                            <div *ngIf="menuCollapsed" class="custom-tooltip">Configuración</div>
-                          </ion-item>
-              
-                          <ion-item *ngIf="isAdmin" [routerDirection]="'root'" [routerLink]="'/admin'" role="menuitem">
-                            <ion-icon slot="start" [name]="'cog-outline'" aria-hidden="true"></ion-icon>
-                            <ion-label>
-                              Administración
-                            </ion-label>
-                            <div *ngIf="menuCollapsed" class="custom-tooltip">Administración</div>
-                          </ion-item>
-              
+              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/settings'" role="menuitem" [attr.aria-describedby]="menuCollapsed ? 'tooltip-settings' : null">
+                <ion-icon slot="start" [name]="'settings-outline'" aria-hidden="true"></ion-icon>
+                <ion-label>
+                  Configuración
+                </ion-label>
+                <div *ngIf="menuCollapsed" id="tooltip-settings" class="custom-tooltip" role="tooltip">Configuración</div>
+              </ion-item>
+  
+              <ion-item *ngIf="isAdmin" [routerDirection]="'root'" [routerLink]="'/admin'" role="menuitem" [attr.aria-describedby]="menuCollapsed ? 'tooltip-admin' : null">
+                <ion-icon slot="start" [name]="'cog-outline'" aria-hidden="true"></ion-icon>
+                <ion-label>
+                  Administración
+                </ion-label>
+                <div *ngIf="menuCollapsed" id="tooltip-admin" class="custom-tooltip" role="tooltip">Administración</div>
+              </ion-item>
 
-              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/about'" role="menuitem">
+              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/about'" role="menuitem" [attr.aria-describedby]="menuCollapsed ? 'tooltip-about' : null">
                 <ion-icon slot="start" [name]="'information-circle-outline'" aria-hidden="true"></ion-icon>
                 <ion-label>
                   Acerca de
                 </ion-label>
-                <div *ngIf="menuCollapsed" class="custom-tooltip">Acerca de</div>
+                <div *ngIf="menuCollapsed" id="tooltip-about" class="custom-tooltip" role="tooltip">Acerca de</div>
               </ion-item>
 
-              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/login'" role="menuitem">
+              <ion-item [routerDirection]="'root'" [routerLink]="'/tabs/login'" role="menuitem" [attr.aria-describedby]="menuCollapsed ? 'tooltip-login' : null">
                 <ion-icon slot="start" [name]="'log-in-outline'" aria-hidden="true"></ion-icon>
                 <ion-label>
-                  Area Personal
+                  Área Personal
                 </ion-label>
-                <div *ngIf="menuCollapsed" class="custom-tooltip">Area Personal</div>
+                <div *ngIf="menuCollapsed" id="tooltip-login" class="custom-tooltip" role="tooltip">Área Personal</div>
               </ion-item>
             </ion-menu-toggle>
           </ion-list>
         </ion-content>
       </ion-menu> 
-      <ion-router-outlet id="main-content"></ion-router-outlet>
+      <ion-router-outlet id="main-content" tabindex="-1"></ion-router-outlet>
     </ion-split-pane>
-  </ion-content>
-
-
 </ion-app>

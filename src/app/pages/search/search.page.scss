@@ -1,23 +1,26 @@
 button{
     margin-top: 0;
-    background-color: green;
+    background-color: #1a8344; /* Darker green */
     color: #fff;
     padding: 1em 1em;
     border-radius: 0.2rem;
+    border: none;
+    cursor: pointer;
 }
 
 .btn{
-    background-color: green !important;
+    background-color: #1a8344 !important;
+    color: #fff !important;
     font-weight: 600;
 }
 
 .super{
     vertical-align: super;
-    font-size: 0.5rem;
+    font-size: 0.75rem; /* Slightly larger for readability */
 }
 
 .flex-container{
-    border-bottom: solid 0.1rem;
+    border-bottom: solid 0.1rem #d1d1d1;
     
     display: flex;
     flex-direction: row;
@@ -27,7 +30,7 @@ button{
 }
 
 .txt{
-    background-color: red;
+    background-color: #c50000; /* Darker red */
     color: #fff;
     width: 86%;
 }

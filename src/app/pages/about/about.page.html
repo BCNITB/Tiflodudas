@@ -37,7 +37,7 @@
       A continuación se muestran los atajos de teclado disponibles en la aplicación web:
       <ul>
         <li><b>Shift + Alt + I</b>: Navegar a la página de inicio.</li>
-        <li><b>Shift + Alt + C</b>: Consultar la Base de DAtos.</li>
+        <li><b>Shift + Alt + C</b>: Consultar la Base de Datos.</li>
         <li><b>Shift + Alt + B</b>: Buscar en la lista de dudas.</li>
         <li><b>Shift + Alt + O</b>: Ocultar o mostrar el Menú lateral.</li>
       </ul>
@@ -45,8 +45,10 @@
   </ion-card>
   <!---->
 
-  <ion-button expand="block" (click)="checkVersion()" [disabled]="isLoading">
-    <ion-spinner *ngIf="isLoading" name="crescent" slot="start"></ion-spinner>
-    {{ isLoading ? 'Comprobando...' : 'Comprobar Actualizaciones' }}
-  </ion-button>
+  <div class="flex-container">
+    <button (click)="checkVersion()" [disabled]="isLoading" [attr.aria-busy]="isLoading" aria-live="polite">
+      <ion-spinner *ngIf="isLoading" name="crescent" slot="start" aria-hidden="true"></ion-spinner>
+      {{ isLoading ? 'Comprobando...' : 'Comprobar Actualizaciones' }}
+    </button>
+  </div>
 </ion-content>
