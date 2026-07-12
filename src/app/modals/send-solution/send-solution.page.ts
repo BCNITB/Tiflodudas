@@ -64,6 +64,16 @@ export class SendSolutionPage implements OnInit {
           this.classification = i.classification;
           this.consult = i.consult;
           this.historic = i.historic;
+
+          this.formItem.patchValue({
+            category: i.category,
+            item: i.item,
+            classification: i.classification,
+            consult: i.consult,
+            answer: i.answer,
+            comments: i.comments,
+            historic: i.historic
+          });
         }
       }
     });
@@ -75,8 +85,13 @@ export class SendSolutionPage implements OnInit {
 
   initForm(){
     this.formItem = this.fbBuilder.group({
-      answer: new FormControl('', [Validators.required, Validators.minLength(5), Validators.maxLength(300)]),
-      comments: new FormControl('')
+      category: new FormControl(''),
+      item: new FormControl(''),
+      classification: new FormControl(''),
+      consult: new FormControl(''),
+      answer: new FormControl('', [Validators.minLength(5), Validators.maxLength(300)]),
+      comments: new FormControl(''),
+      historic: new FormControl(false)
     });
   }
 
@@ -87,35 +102,19 @@ export class SendSolutionPage implements OnInit {
   }
 
   onSubmit(){
-    this.formItem = this.fbBuilder.group({
-      category: new FormControl('Solución Propuesta', ),
-      item: new FormControl(this.item, ),
-      classification: new FormControl(this.classification, ),
-      consult: new FormControl(this.consult, ),
-      answer: new FormControl(this.formItem.get('answer')?.value, ),
-      comments: new FormControl(this.formItem.get('comments')?.value, ),
-      historic: new FormControl(this.historic, )
-    });
-
-    this.success();
+    const data = { 
+      ...this.formItem.value, 
+      category: 'Solución Propuesta' 
+    };
+    this.success(data);
   }
 
   modify(){
-    this.formItem = this.fbBuilder.group({
-      category: new FormControl(this.formItem.get('category')?.value, ),
-      item: new FormControl(this.formItem.get('item')?.value, ),
-      classification: new FormControl(this.formItem.get('classification')?.value, ),
-      consult: new FormControl(this.formItem.get('consult')?.value, ),
-      answer: new FormControl(this.formItem.get('answer')?.value, ),
-      comments: new FormControl(this.formItem.get('comments')?.value, ),
-      historic: new FormControl(this.historic, )
-    });
-
     this.edit();
   }
 
-  async success(){
-    const response = await this.itemsSrvc.addItem(this.formItem.value);
+  async success(data: any = this.formItem.value){
+    const response = await this.itemsSrvc.addItem(data);
 
     this.interactionSrvc.presentToast('Registro subido correctamente.', 2000);
     this.navCtrl.navigateForward('/index');

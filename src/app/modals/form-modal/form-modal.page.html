@@ -1,10 +1,10 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title id="modalTitle">¿Quieres añadir los siguientes datos a la Base de Datos?</ion-title>
+    <ion-title id="modalTitle">{{ isUpdate ? '¿Quieres actualizar los siguientes datos en la Base de Datos?' : '¿Quieres añadir los siguientes datos a la Base de Datos?' }}</ion-title>
   </ion-toolbar>
 </ion-header>
-  
-<ion-content [fullscreen]="true" class="ion-padding" [fullscreen]="true" [autofocus]="true" tabindex="-1" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+
+<ion-content [fullscreen]="true" class="ion-padding" [autofocus]="true" tabindex="-1" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
   <p>
     <b>Categoría:</b> {{ category }}
   </p>
@@ -18,14 +18,17 @@
     <b>Consulta:</b> {{ consult }}
   </p>
   <p>
-    <b>Resolución:</b> {{ answer }}
+    <b>Solución:</b> {{ answer }}
   </p>
   <p>
-    <b>Histórico:</b> {{ historic }}
+    <b>Comentarios:</b> {{ comments }}
+  </p>
+  <p>
+    <b>Histórico:</b> {{ historic ? 'Sí' : 'No' }}
   </p>
 
   <div class="flex-container">
-    <button role="button" title="Aceptar" (click)="success()" id="success">Aceptar</button>
-    <button role="button" title="Cancelar" (click)="dismiss()" class="danger" id="cancel" class="danger">Cancelar</button>
+    <button role="button" title="Aceptar" (click)="success()" id="success">{{ isUpdate ? 'Actualizar' : 'Aceptar' }}</button>
+    <button role="button" title="Cancelar" (click)="dismiss()" class="danger" id="cancel">Cancelar</button>
   </div>
 </ion-content>

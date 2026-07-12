@@ -1,0 +1,99 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Actualizar entrada</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="formItem" (submit)="onSubmit()">
+    <ion-list>
+      <ion-item>
+        <ion-select label="Selecciona una categoría" 
+          aria-label="Selecciona una categoría para la consulta" required="true" 
+          labelPlacement="floating" 
+          formControlName="category" [(ngModel)]="category"><abbr title="Campo obligatorio">*</abbr> 
+          <ion-select-option [value]="'anotadores electrónicos'" >Anotadores Electrónicos</ion-select-option>
+          <ion-select-option [value]="'comunicadores personas con sordoceguera'" >Comunicadores personas con sordoceguera</ion-select-option>
+          <ion-select-option [value]="'conversores'" >Conversores</ion-select-option>
+          <ion-select-option [value]="'impresoras braille'">Impresoras Braille</ion-select-option>
+          <ion-select-option [value]="'lectores de pantalla'">Lectores de Pantalla</ion-select-option>
+          <ion-select-option [value]="'línea/teclado braille'">Línea<span aria-hidden="true">/</span>Teclado Braille</ion-select-option>
+          <ion-select-option [value]="'magnificadores de pantalla'">Magnificadores de Pantalla</ion-select-option>
+          <ion-select-option [value]="'asistente inteligente'">Asistente Inteligente</ion-select-option>
+          <ion-select-option [value]="'software de apoyo didáctico'">Software de Apoyo Dicáctico</ion-select-option>
+          <ion-select-option [value]="'mecanografía'">Mecanografía</ion-select-option>
+          <ion-select-option [value]="'telefonía'">Telefonía</ion-select-option>
+          <ion-select-option [value]="'reconocedores ópticos de caracteres'">Reconocedores Ópticos de Caracteres (OCR)</ion-select-option>
+          <ion-select-option [value]="'reproductores/grabadoras digitales'">Reproductores<span aria-hidden="true">/</span>Grabadoras Digitales</ion-select-option>
+          <ion-select-option [value]="'telelupa'">Telelupa</ion-select-option>
+          <ion-select-option [value]="'software once'">Software ONCE</ion-select-option>
+          <ion-select-option [value]="'cajon sastre'">Cajón de Sastre</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-select label="Selecciona una colección de la consulta" 
+        aria-label="Selecciona una colección de la consulta" required="true" 
+        labelPlacement="floating" 
+        formControlName="item"><abbr title="Campo obligatorio">*</abbr>
+          <div *ngFor="let cat of categories">
+            <ion-select-option *ngIf="cat.category === category" [value]="cat.value">{{ cat.item }}</ion-select-option>
+          </div>
+          </ion-select>
+      </ion-item>
+      
+      <ion-item>
+        <ion-label id="classLbl" for="classification">
+          Clasificación<abbr title="Campo obligatorio">*</abbr>
+        </ion-label>
+        <ion-input [attr.aria-labelledby]="'classLbl'" type="text" formControlName="classification" id="classification"
+        placeholder="ej: Voces" required class="txt" (keyup)="onKey($event, 1)"></ion-input> 
+        <div class="field-info">
+          <span>{{ counter1 }}/150</span>
+          <span *ngIf="formItem.get('classification')?.invalid && formItem.get('classification')?.touched" class="error-msg" role="alert">
+            Campo requerido o longitud insuficiente.
+          </span>
+        </div>
+      </ion-item>
+
+      <ion-item>
+        <ion-label id="consultLbl" for="consult">Consulta<abbr title="Campo obligatorio">*</abbr></ion-label>
+        <ion-textarea [attr.aria-labelledby]="'consultLbl'" formControlName="consult" id="consult"
+        placeholder="Jaws o lee textos en inglés" (keyup)="onKey($event, 2)" class="txt"></ion-textarea>
+        <div class="field-info">
+          <span>{{ counter2 }}/300</span>
+          <span *ngIf="formItem.get('consult')?.invalid && formItem.get('consult')?.touched" class="error-msg" role="alert">
+            Campo requerido o longitud insuficiente.
+          </span>
+        </div>
+      </ion-item>
+
+      <ion-item>
+        <ion-label for="answer" position="floating">Solución</ion-label>
+        <ion-textarea aria-label="Solución" type="text" formControlName="answer" id="answer"
+        placeholder="Reinstalar las voces en inglés" (keyup)="onKey($event, 3)" class="txt"></ion-textarea>
+        <span>{{ counter3 }}/800</span>
+      </ion-item>
+
+      <ion-item>
+        <ion-label for="comments" position="floating">Comentarios</ion-label>
+        <ion-textarea aria-label="Comentarios" type="text" formControlName="comments" id="comments"
+        placeholder="Solución temporal" (keyup)="onKey($event, 4)" class="txt"></ion-textarea>
+        <span>{{ counter4 }}/800</span>
+      </ion-item>
+
+      <ion-item>
+        <ion-checkbox justify="start" role="checkbox" formControlName="historic" id="checkLbl">Histórico</ion-checkbox>
+        <ion-label for="checkLbl">Histórico</ion-label>
+      </ion-item>
+    </ion-list>
+    
+    <ion-row>
+      <ion-col class="flex-container">
+        <button class="felx-item" type="submit" name="submit" [disabled]="formItem.invalid" id="success">Actualizar</button>
+        <button type="reset" class="danger"  id="reset">Borrar</button>
+        <button type="button" id="cancel" (click)="dismiss()">Cancelar</button>
+      </ion-col>
+    </ion-row>
+  </form>
+</ion-content>

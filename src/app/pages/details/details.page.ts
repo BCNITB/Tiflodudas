@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ItemService } from 'src/app/services/item.service';
+import { FirebaseUpdateService } from 'src/app/services/firebase-update.service';
 import { Items } from 'src/app/interfaces/items';
 import { AlertController, ModalController, NavController, ToastController } from '@ionic/angular';
 
 import { SendSolutionPage } from 'src/app/modals/send-solution/send-solution.page';
+import { EditEntryModalPage } from 'src/app/modals/edit-entry-modal/edit-entry-modal.page';
 
 @Component({
   selector: 'app-details',
@@ -20,6 +22,7 @@ export class DetailsPage implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private itemsSrvc: ItemService,
+    private updateSrvc: FirebaseUpdateService,
     private navCtrl: NavController,
     private alertCtrl: AlertController,
     private modalCtrl: ModalController,
@@ -29,6 +32,7 @@ export class DetailsPage implements OnInit {
     this.cat = String(this.route.snapshot.paramMap.get('id'));
     this.logged = String(localStorage.getItem('state'));
    }
+
 
   ngOnInit() {
     this.itemsSrvc.getItems().subscribe(items =>{
@@ -45,15 +49,22 @@ export class DetailsPage implements OnInit {
   }
 
  async  edit(id: any){
-    const modal = await this.modalCtrl.create({
-      component: SendSolutionPage,
-      componentProps: {
-        'id': id
-      }
-    });
+   const item = this.items.find(i => i.id === id);
+   if (!item) {
+     this.presentToast('No se encontró el registro.', 'danger');
+     return;
+   }
 
-    return await modal.present();
-  }
+   const modal = await this.modalCtrl.create({
+     component: EditEntryModalPage,
+     componentProps: {
+       'id': id,
+       'item': item
+     }
+   });
+
+   return await modal.present();
+ }
 
   async erase(item: Items){
     const alert = await this.alertCtrl.create({
@@ -87,23 +98,15 @@ export class DetailsPage implements OnInit {
   }
 
   async update(item: Items){
-    const alert = await this.alertCtrl.create({
-      header: 'Actualizar registro',
-      message: '¿Quieres actualizar este registro?',
-      buttons: [
-        {
-          text: 'No',
-        },
-        {
-          text: 'Sí',
-          handler: () => {
-            this.itemsSrvc.updateCollection(item, { state: 'solved' });
-          }
-        }
-      ]
+    const modal = await this.modalCtrl.create({
+      component: EditEntryModalPage,
+      componentProps: {
+        'id': item.id,
+        'item': item
+      }
     });
 
-    await alert.present();
+    return await modal.present();
   }
 
   async shareItem() {
