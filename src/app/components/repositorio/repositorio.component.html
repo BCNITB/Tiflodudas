@@ -2,6 +2,7 @@
   <ion-item>
     <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
       <ion-select-option value="aplicaciones">Aplicaciones</ion-select-option>
+      <ion-select-option value="cuentos">Cuentos</ion-select-option>
       <ion-select-option value="juegos">Juegos</ion-select-option>
       <ion-select-option value="outlook">Outlook</ion-select-option>
       <ion-select-option value="all">Todo</ion-select-option>
@@ -48,7 +49,7 @@
     <div class="txt-content">
       <p>
         Enlace al cuento de <a href="https://office365once-my.sharepoint.com/personal/rcs_once_es/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Frcs%5Fonce%5Fes%2FDocuments%2FCASETA%5FTRES%5FBESSONES%2Ezip&parent=%2Fpersonal%2Frcs%5Fonce%5Fes%2FDocuments&ga=1" 
-        target="_blank" aria-label="La casita de las 3 mellizas, se abre en una nueva ventana">La casita de las 3 mellizas<span class="scr-only">(se abre en una nueva ventana)</span></a>.
+        target="_blank">La casita de las 3 mellizas<span class="scr-only">(se abre en una nueva ventana)</span></a>.
       </p>
       <p>
         Cuento interactivo y accesible de Las 3 mellizas.
@@ -80,9 +81,34 @@
     </summary>
     <div class="txt-content">
       <p>
-        Enlace al <a href="https://nvda.es/files/get.php?file=edico" target="_blank" aria-label="Complemento de NVDA, se abre en una nueva ventana">
+        Enlace al <a href="https://nvda.es/files/get.php?file=edico" target="_blank">
           Complemento de <abbr lang="en" title="Non Visual Desk acceible">NVDA</abbr><span class="scr-only">(se abre en una nueva ventana)</span></a>.
       </p>
+    </div>
+  </details>
+
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
+    <summary role="button">
+      Hacer que JAWS verbalice con distintas voces el texto con formatos de 
+      negrita, subrayado y cursiva. 
+    </summary>
+    <div class="txt-content">
+      <p>
+        Seguir el siguiente procedimiento:
+      </p>
+      <ol>
+        <li>Gestor de Configuraciones.</li>
+        <li>Configuración por defecto.</li>
+        <li>Perfiles de Voz.</li>
+        <li>Crear tres perfiles nuevos, que se llamen negrita, cursiva y subrayado, asignándole a cada uno una persona, tono y velocidad.</li>
+        <li>Gestor de Configuraciones (por defecto o solo Word).</li>
+        <li>Esquemas de Voces y Sonidos.</li>
+        <li>Modificar esquemas - editar.</li>
+        <li>Pestaña Atributos.</li>
+        <li>Agregar, y añadimos los tres atributos asociados a los perfiles de voz.</li>
+        <li>Guardar esquema seleccionado, y te creará otro nuevo.</li>
+        <li>Aceptas.</li>
+      </ol>
     </div>
   </details>
 </div>

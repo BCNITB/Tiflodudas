@@ -19,18 +19,18 @@
 <div role="list">
   <details name="category" role="listitem" *ngIf="category==='all' || category==='actualizcion' || category==='configuracion'">
     <summary role="button">
-      El menú contextual completo no aparece en la aplicación de Editor. Solo aparecen las opciones: Menú de archivos, Menú de edición, Menú de marcadores y Cerrar.
+      El menú contextual completo no aparece en la aplicación Editor. Solo aparecen las opciones: Menú de archivos, Menú de edición, Menú de marcadores y Cerrar.
     </summary>
     <div class="txt-content">
       <p>
         A continuación se detalla cómo proceder para que el menú contextual esté completo:
       </p>
         <ol>
-        <li>Desde el menú principal acceder a Opciones 8<i>Espacio + O</i>.</li>
+        <li>Desde el menú principal acceder a Opciones (<i>Espacio + O</i>).</li>
         <li>Buscar el elemento <b>Cambiar Idioma</b>.</li>
-        <li>Seleccionar el idioma <b>English North America</b>.</li>
+        <li>Seleccionar el idioma <b lang="en">English North America</b>.</li>
         <li>Pulsar el botón Cerrar.</li>
-        <li>ceptar cuando se pregunta si se quiere reemplazar el perfil Braille por defecto.</li>
+        <li>Aceptar cuando se pregunta si se quiere reemplazar el perfil Braille por defecto.</li>
         <li>Aceptar la pregunta para reiniciar.</li>
       </ol>
       <p>
@@ -66,9 +66,9 @@
         estén verificadas las casillas de:
       </p>
       <ul>
-        <li>Verbalizar palabra del cursor.
-        <li>Verbalizar el contenido mostrado al desplazarse.
-        <li>Eco de borado.
+        <li>Verbalizar palabra del cursor.</li>
+        <li>Verbalizar el contenido mostrado al desplazarse.</li>
+        <li>Eco de borrado.
         <li>Eco del teclado en cualquiera de los parámetros que vienen menos en el apagado.</li>
       </ul>
       <p>
@@ -120,19 +120,35 @@
   
   <details name="category" role="listitem" *ngIf="category==='all' || category==='compatibilidad'">
     <summary role="button">
-      Abrir un fichero BRA desde los editores del Brailliant BI.
+      Abrir un fichero *.bra desde los editores de Brailliant BI.
     </summary>
     <div class="txt-content">
       <p>
-        Debe convertirse el fichero bra a txt para abrirse como txt.
+        Debe convertirse el fichero *.bra a *.txt para abrirse como *.txt.
       </p>
       <p>
         <span class="emphasy">Nota</span>:
-        No se recomienda la conexión mediante cable porque, al estar conectado al puerto de carga del móvil.
+        No se recomienda la conexión mediante cable porque, al estar conectado 
+        al puerto de carga del móvil este se va descargando.
       </p>
       <p>
-          El formato Bra de Braille Hablado no es compatible con el de Brailliant, tampoco coincide con el formato que maneja el 
+          El formato *.bra de Braille Hablado no es compatible con el de 
+          Brailliant, tampoco coincide con el formato que maneja el 
           editor braille de Brailliant.
+      </p>
+    </div>
+  </details>
+
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos' || category==='linea braille'">
+    <summary role="button">
+      Al pulsar el comando coor + 6 para aumentar velocidad el Braillant emite un pitido pero no modifica la velocidad de refresco de la línea braille.
+    </summary>
+    <div class="txt-content">
+      <p>
+        Si se está utilizando braille computerizado debe añadirse el espacio.
+      </p>
+      <p>
+        En caso de que siga ocurriendo lo mismo, puede utilizarse el menú contextual (<i>coor m</i>) para aumentar o disminuir la velocidad de refresco de la línea braille.
       </p>
     </div>
   </details>

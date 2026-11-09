@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ItemService } from 'src/app/services/item.service';
 import { Items } from 'src/app/interfaces/items';
 import { AlertController, ModalController, NavController, ToastController } from '@ionic/angular';
@@ -19,6 +19,7 @@ export class DetailsPage implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private itemsSrvc: ItemService,
     private navCtrl: NavController,
     private alertCtrl: AlertController,
@@ -44,15 +45,8 @@ export class DetailsPage implements OnInit {
     this.navCtrl.back();
   }
 
- async  edit(id: any){
-    const modal = await this.modalCtrl.create({
-      component: SendSolutionPage,
-      componentProps: {
-        'id': id
-      }
-    });
-
-    return await modal.present();
+  async edit(id: any){
+    this.router.navigate(['/tabs/new-entry/admin'], { queryParams: { editId: id } });
   }
 
   async erase(item: Items){

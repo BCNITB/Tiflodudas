@@ -82,8 +82,9 @@ import { ClubOnceComponent } from './club-once/club-once.component';
 import { PortalOnceComponent } from './portal-once/portal-once.component';
 import { ApoloComponent } from './apolo/apolo.component';
 import { CtiComponent } from './cti/cti.component';
+import { FichappComponent } from './fichapp/fichapp.component';
 
-/* MISCELANEOUS */
+1/* MISCELANEOUS */
 import { AplicacionesComponent } from './aplicaciones/aplicaciones.component';
 import { RepositorioComponent } from './repositorio/repositorio.component';
 import { DispositivosComponent } from './dispositivos/dispositivos.component';
@@ -146,6 +147,7 @@ import { BrailleTouchComponent } from './braille-touch/braille-touch.component';
     PortalOnceComponent,
     ApoloComponent,
     CtiComponent,
+    FichappComponent,
     AplicacionesComponent,
     RepositorioComponent,
     DispositivosComponent

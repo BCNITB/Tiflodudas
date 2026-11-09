@@ -12,6 +12,7 @@
       <ion-select-option value="gold">Gestor <abbr title="Organización Nacional Ciegos Españoles">ONCE</abbr> Libros Digitales</ion-select-option>
       <ion-select-option value="icloud">iCloud</ion-select-option>
       <ion-select-option value="ipad">iPad</ion-select-option>
+      <ion-select-option value="llamadas">Llamadas</ion-select-option>
       <ion-select-option value="macbook">Mac</ion-select-option>
       <ion-select-option value="portalonce">PortalONCE</ion-select-option>
       <ion-select-option value="siri">Siri</ion-select-option>
@@ -241,17 +242,19 @@
 
   <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='cookies'">
     <summary role="button">
-      Activar/desactivar cokies.
+      Activar o desactivar cookies.
     </summary>
     <div class="txt-content">
       <p>
         Seguir los siguientes pasos:
       </p>
       <ol>
-        <li>Borrar las cokies del teléfono.</li>
-        <li>Cerrar de multitareas Safari.</li>
-        <li>Ajustes.</li>
-        <li>Activar/Desactivar las Cokies.</li>
+        <li>Borrar las cookies del teléfono.</li>
+        <li>Cerrar las multitareas de Safari.</li>
+        <ol>
+          <li>Ajustes.</li>
+          <li>Activar/Desactivar Cookies.</li>
+        </ol>
       </ol>
     </div>
   </details>
@@ -669,7 +672,7 @@
     </summary>
     <div class="txt-content">
       <p>
-        Las possibles configuraciones para hacer un gestor de correos más accesibles para lectores de pantalla son:
+        Las posibles configuraciones para hacer un gestor de correos más accesibles para lectores de pantalla son:
       </p>
       <ul>
         <li>
@@ -719,6 +722,29 @@
       <p>
         <span class="emphasy">Nota:</span>
         La configurar descrita permite que se configure para caracteres o para palabras.
+      </p>
+    </div>
+  </details>
+
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='gestos' || category==='configuracion'">
+    <summary role="button">
+      El teléfono no se cuelga al pulsar dos veces con dos dedos.
+    </summary>
+    <div class="txt-content">
+      <p>
+        El protector de pantalla no está bien colocado.
+      </p>
+    </div>
+  </details>
+
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='gestos' || category==='llamadas'">
+    <summary role="button">
+      VoiceOver habla durante una llamada y no deja escuchar a la otra persona.
+    </summary>
+    <div class="txt-content">
+      <p>
+        Es un bug de Apple, descativar el habla antes de descolgar y volver a 
+        activarla una vez descolgado.
       </p>
     </div>
   </details>

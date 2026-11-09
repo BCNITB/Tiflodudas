@@ -4,16 +4,17 @@
 <ion-list>
   <ion-item>
     <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="descarga">Llamadas</ion-select-option>
+      <ion-select-option value="llamadas">Llamadas</ion-select-option>
+      <ion-select-option value="whatsapp">WhatsApp</ion-select-option>
       <ion-select-option value="all">Todo</ion-select-option>
     </ion-select>
   </ion-item>
 </ion-list>
 
 <div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='llamadas'">
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='llamadas' || category==='whatsapp'">
     <summary role="button">
-      Al pedirle al asistente de google que llame a un contacto, lo hacemediante whasapp.
+      Al pedirle al asistente de google que llame a un contacto, lo hace mediante whasapp.
     </summary>
     <div class="txt-content">
       <p>
@@ -38,5 +39,31 @@
         <li>Desactivar <b>usar contexto de pantalla</b>.</li>
       </ol>
     </div>
-  </details> 
+  </details>
+  
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='whatsapp'">
+    <summary role="button">
+      El asistente de Google al intentar enviar un WhatsApp informa que no encuentra el contacto o que éste no existe.
+    </summary>
+    <div class="txt-content">
+      <p>
+        Existen diferenmtes causas que pueden provocar este error. A continuación se detallan las más comunes:
+      </p>
+      <ol>
+        <li>Actualiza la aplicación de WhatsApp.</li>
+        <li>Mirar si los contactos están copiados en la cuenta de gmail.</li>
+        <li>Si el dispositivo es unSamsung, se debe activar los permisos. Para ello:
+          <ol>
+            <li>Icono de telefono (llamadas).</li>
+            <li>En la parte inferior pulsamos sobre contactos.</li>
+            <li>Menú (los 3 puntos de la parte superior derecha).</li>
+            <li>Configuración de contactos.</li>
+            <li>Acerca de Contactos.</li>
+            <li>Pulsamos 9 veces sobre contactos.</li>
+            <li>Se abrirá un menu oculto dónde tenemos que seleccionar whatsapp.</li>
+          </ol>
+        </li>
+      </ol>
+    </div>
+  </details>
 </div>

@@ -265,7 +265,7 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos' || category==='aplicaciones'">
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos' || category==='aplicaciones' || category==='vpn'">
     <summary role="button">
       Pasar de remoto a local.
     </summary>
@@ -513,7 +513,7 @@
     </summary>
     <div class="txt-content">
       <p>
-        Las possibles configuraciones para hacer un gestor de correos más accesibles para lectores de pantalla son:
+        Las posibles configuraciones para hacer un gestor de correos más accesibles para lectores de pantalla son:
       </p>
       <ul>
         <li>
@@ -1006,9 +1006,72 @@
       </p>
     </div>
   </details>
+
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='lectura' || category==='aplicaciones'">
+    <summary role="button">
+      Al crearse y guardarse un fichero con Write JAWS lee perfectamente el fichero, 
+      pero al cerrarlo y abrirlo JAWS lee una línea sí y otra no.
+    </summary>
+    <div class="txt-content">
+      <p>
+        Realizar una copia del fichero con extensión *,rtf y renombrarlo.
+      </p>
+    </div>
+  </details>
+
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='word'">
+    <summary role="button">
+      Al escribir JAWS dice la letra y una palabra. Por ejemplo: A alfa.
+    </summary>
+    <div class="txt-content">
+      <p>
+        Existen dos soluicones.
+      </p>
+      <ul>
+         <li>Ir a Gestor de configuraciones > Procesamiento de textos > anunciar 
+          carácter fonéticamente y desactivar la opción.
+        </li>
+        <li>
+          Pulsar el número 5 del teclado numérico.
+        </li>
+      </ul>
+    </div>
+  </details>
+
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='instalacion'">
+    <summary role="button">
+      No es posible instalar JAWS 2019 y 2020 en Windows 11.
+    </summary>
+    <div class="txt-content">
+      <p>
+        Comprobar que la configuración del equipo cumple los requisitos mínimos
+        de instalación.
+      </p>
+    </div>
+  </details>
+
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='instalacion'">
+    <summary role="button">
+      Exportar configuración de JAWS a otro equipo
+    </summary>
+    <div class="txt-content">
+      <p>
+        Los perfiles creados se guardan en el fichero SettingsCenter.ini 
+        y los esquemas de voces y sonidos en archivos con extensión *.smf y el 
+        nombre que hayamos elegido, por ejemplo, Classic (Modificado).SMF.
+      </p>
+      <p>
+        El esquema a utilizar por defecto se guarda en el fichero Default.JCF 
+        o en el .jcf de la aplicación que hayamos elegido al crearlo (ejemplo 
+        WORD.JCF). 
+      </p>
+      <p>
+        En este caso, en lugar de copiar el archivo, puede ser conveniente hacer 
+        el cambio manualmente para no perder otros cambios que puedan contener 
+        esos archivos. Solo hay que ir al Gestor de configuraciones > esquemas de 
+        voces y sonidos y elegir el el esquema a utilizar (tiene el mismo nombre 
+        que el fichero *.smf).
+      </p>
+    </div>
+  </details>
 </div>
-
-  
-  
-
-  

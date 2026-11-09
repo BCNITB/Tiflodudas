@@ -88,7 +88,7 @@ export class LoginPage implements OnInit {
       if(this.mail != "bcn4itb@gmail.com"){
         this.interactionSrvc.presentToast('Ha habido problemas al iniciar la sesión', 2000);
         this.submitAttempt = true;
-        this.msgLabel = "El Correo Electrónico es incorrecto."
+        this.msgLabel = "El Correo Electrónico es incorrecto.";
       } else {
         this.interactionSrvc.presentToast('Ha habido problemas al iniciar la sesión', 2000);
         this.submitAttempt = true;

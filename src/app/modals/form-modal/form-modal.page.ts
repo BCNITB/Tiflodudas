@@ -64,11 +64,16 @@ export class FormModalPage implements OnInit {
   }
 
   async success(){
-    const response = await this.itemSrvc.addItem(this.formItem.value);
+    let response;
+    if (this.id) {
+      response = await this.itemSrvc.updateItem(this.id, this.formItem.value);
+      this.interactionSrvc.presentToast('Registro actualizado correctamente.', 2000);
+    } else {
+      response = await this.itemSrvc.addItem(this.formItem.value);
+      this.interactionSrvc.presentToast('Registro subido correctamente.', 2000);
+    }
 
-    this.interactionSrvc.presentToast('Registro subido correctamente.', 2000);
     this.navCtrl.navigateForward('/index');
-
     this.dismiss();
   }
 }

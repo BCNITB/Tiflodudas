@@ -8,6 +8,7 @@
       <ion-select-option value="comandos">Comandos</ion-select-option>
       <ion-select-option value="configuracion">Configuración</ion-select-option>
       <ion-select-option value="forticlient">FortiClient</ion-select-option>
+      <ion-select-option value="licencia">Licencia</ion-select-option>
       <ion-select-option value="no funciona">No funciona</ion-select-option>
       <ion-select-option value="office">Office</ion-select-option>
       <ion-select-option value="ztfusion">ZoomText Fusion</ion-select-option>
@@ -105,16 +106,16 @@
         Dependiendo de la versión de ZoomText tealizar lo siguiente en el programa:
       </p>
       <ul>
+        <li>En versiones posteriores a ZoomText 2022:</li>
+        <ol>
+          <li>Dedicar una terjeta de vídeo.</li>
+        </ol>
         <li>ZoomText anterior a 2022: </li>
         <ol>
           <li>Ayuda de ZoomText.</li>
           <li>Apoyo Técnico.</li>
           <li>FixIt.</li>
           <li>mageng=comp.</li>
-        </ol>
-        <li>En versiones posteriores a ZoomText 2022:</li>
-        <ol>
-          <li>Dedicar una terjeta de vídeo.</li>
         </ol>
       </ul>
       <p>Fuera de Zoomtext:</p>
@@ -123,12 +124,16 @@
         <li>Bajar la escala de la pantalla de 150%.</li>
         <li>Desactivar/Deshabilitar todas las terjetas gráficas menos una.</li>
       </ul>
+      <p>
+        <span class="emphasy">Comentarios</span>:
+        El problema que apareció en una versión de 2026 se arreglo en una actualización. 
+      </p>
     </div>
   </details>
 
   <details name="category" role="listitem" *ngIf="category==='all' || category==='forticlient'">
     <summary role="button">
-      Al intentar leeer el correo el foco se queda en la barra de tareas.
+      Al intentar leer el correo el foco se queda en la barra de tareas.
     </summary>
     <div class="txt-content">
       <p>
@@ -269,6 +274,33 @@
         <li>abril. 2025.2504.25.</li>
         <li>diciembre. 2025.2412.25.</li>
       </ol>
+    </div>
+  </details>
+
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicacione' || category==='office'">
+    <summary role="button">
+      Microsoft Word 2016 se cierra inesperadamente si se muestra el menú contextual en 
+      un error ortográfico para su corrección.
+    </summary>
+    <div class="txt-content">
+      <p>
+        Hay que volver al icono de la bandeja de sistema a “Abrir consola” en el 
+        contextual para que se vuelva a abrir la ventana y la tarea porque si no, al 
+        rato vuelve a repetir los mensajes. 
+      </p>
+    </div>
+  </details>
+
+  <details name="category" role="listitem" *ngIf="category==='all' || category==='licencia'">
+    <summary role="button">
+      Al activar ZoomText la pantalla de registro del programa por internet 
+      está en negro, pero se escucha la síntesis de voz.
+    </summary>
+    <div class="txt-content">
+      <p>
+        Salir del programa e ir directamente a la aplicación de <span lang="en">
+          Start activation</span> en las utilidades de ZoomText. 
+      </p>
     </div>
   </details>
 </div>

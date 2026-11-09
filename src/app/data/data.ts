@@ -271,6 +271,11 @@ export const CATEGORIES = [
         value:      'cti once'
     },
     {
+        category:   'software once',
+        item:       'FichApp',
+        value:      'fichapp'
+    },
+    {
         category:   'cajon sastre',
         item:       'Aplicaciones',
         value:      'aplicaciones'

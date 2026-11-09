@@ -9,6 +9,7 @@ import { CATEGORIES } from 'src/app/data/data';
 import { ModalController } from '@ionic/angular';
 import { FormModalPage } from 'src/app/modals/form-modal/form-modal.page';
 import { ActivatedRoute } from '@angular/router';
+import { ItemService } from 'src/app/services/item.service';
 
 @Component({
   selector: 'app-new-entry',
@@ -31,11 +32,14 @@ export class NewEntryPage implements OnInit {
   counter3: number;
   counter4: number;
 
+  editId: string | null = null;
+
   constructor(
     private fbBuilder: FormBuilder,
     private modalCtrl: ModalController,
     private route: ActivatedRoute,
-    private title: Title
+    private title: Title,
+    private itemSrvc: ItemService
   ) { 
 
     title.setTitle('Tiflodudas | Consulta');
@@ -52,7 +56,35 @@ export class NewEntryPage implements OnInit {
   }
 
   ngOnInit() {
-    this.initForm();
+    this.route.queryParams.subscribe(params => {
+      this.editId = params['editId'] || null;
+      this.initForm();
+      if (this.editId) {
+        this.loadItemData(this.editId);
+      }
+    });
+  }
+
+  loadItemData(id: string) {
+    this.itemSrvc.getItems().subscribe(items => {
+      const item = items.find(i => i.id === id);
+      if (item) {
+        this.category = item.category;
+        this.formItem.patchValue({
+          category: item.category,
+          item: item.item,
+          classification: item.classification,
+          consult: item.consult,
+          answer: item.answer,
+          comments: item.comments,
+          historic: item.historic
+        });
+        this.counter1 = item.classification.length;
+        this.counter2 = item.consult.length;
+        this.counter3 = item.answer.length;
+        this.counter4 = item.comments.length;
+      }
+    });
   }
 
   ionViewWillEnter(){
@@ -71,25 +103,25 @@ export class NewEntryPage implements OnInit {
    }
 
   initForm(){
-    if(this.logged == 'Sí'){
+    if(this.logged == 'connected' || this.logged == 'Sí'){
       this.formItem = this.fbBuilder.group({
         category: new FormControl('', Validators.required),
         item: new FormControl('', Validators.required),
-        classification: new FormControl('', [Validators.required, Validators.minLength(5), Validators.maxLength(150)]),
+        classification: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(150)]),
         consult: new FormControl('', [Validators.required, Validators.minLength(5), Validators.maxLength(300)]),
         answer: new FormControl(''),
         comments: new FormControl(''),
-        historic: new FormControl('')
+        historic: new FormControl(true)
       });
     } else {
       this.formItem = this.fbBuilder.group({
         category: new FormControl('colaboración'),
         item: new FormControl('', Validators.required),
-        classification: new FormControl('', [Validators.required, Validators.minLength(5), Validators.maxLength(150)]),
+        classification: new FormControl('', [Validators.required, Validators.minLength(3), Validators.maxLength(150)]),
         consult: new FormControl('', [Validators.required, Validators.minLength(5), Validators.maxLength(500)]),
         answer: new FormControl(''),
         comments: new FormControl(''),
-        historic: new FormControl('')
+        historic: new FormControl(true)
       })
     }
   }
@@ -110,6 +142,7 @@ export class NewEntryPage implements OnInit {
     const modal = await this.modalCtrl.create({
       component: FormModalPage,
       componentProps: {
+        'iid': this.editId,
         'category': this.formItem.get('category')?.value,
         'item': this.formItem.get('item')?.value,
         'classification': this.formItem.get('classification')?.value,
