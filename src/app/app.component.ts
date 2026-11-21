@@ -1,8 +1,11 @@
-import { Component, HostListener } from '@angular/core';
-import { Platform, AlertController } from '@ionic/angular';
+import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
+import { Platform, AlertController, MenuController } from '@ionic/angular';
+import { Title } from '@angular/platform-browser';
+import { Router, NavigationEnd } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
 import { ThemeService } from './services/theme.service';
 import { UpdateService } from './services/update.service';
-import { Router } from '@angular/router';
 import { PushNotificationService } from './services/push-notification.service';
 
 @Component({
@@ -10,92 +13,219 @@ import { PushNotificationService } from './services/push-notification.service';
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
 })
-export class AppComponent {
+export class AppComponent implements OnInit, OnDestroy {
   
-  logged: string;
-  isMobileView: boolean;
-  isAdmin: boolean = false; // TODO: Implement logic to check if the user is an admin
-  showTabs: boolean;
-  menuCollapsed: boolean = false;
+  isMobileView: boolean = false;
+  isMenuOpen: boolean = false;
+  private lastFocusedElement: HTMLElement | null = null;
+  private routerSub?: Subscription;
 
   constructor(
     private platform: Platform, 
     private themeService: ThemeService, 
     private updateService: UpdateService, 
     private alertController: AlertController, 
+    private menuCtrl: MenuController,
     private router: Router,
+    private titleService: Title,
     private pushNotificationService: PushNotificationService
   ) {
+    this.checkPlatform();
     this.initializeApp();
+  }
+
+  ngOnInit() {
+    this.setupRouteListener();
+  }
+
+  ngOnDestroy() {
+    this.routerSub?.unsubscribe();
+  }
+
+  @HostListener('window:resize')
+  onResize() {
     this.checkPlatform();
   }
 
   @HostListener('window:keydown', ['$event'])
   handleKeyDown(event: KeyboardEvent) {
+    // Si el menú está abierto en móvil y se pulsa Esc, se cierra y devuelve el foco
+    if (event.key === 'Escape' && this.isMenuOpen && this.isMobileView) {
+      event.preventDefault();
+      this.closeMenu();
+      return;
+    }
+
+    // Atajos de teclado accesibles existentes
     if (event.shiftKey && event.altKey && event.key === 'I') {
-      this.router.navigate(['/']);
+      this.router.navigate(['/tabs/index']);
     } else if (event.shiftKey && event.altKey && event.key === 'C') {
       this.router.navigate(['/tabs/consult']);
     } else if (event.shiftKey && event.altKey && event.key === 'B') {
       this.router.navigate(['/tabs/search']);
     } else if (event.shiftKey && event.altKey && event.key === 'O') {
-      this.toggleMenuCollapse();
-    } else if (event.key === 'Tab' && !event.shiftKey) {
-      // Handle Tab from the last menu item to the main content
-      this.handleTabFromMenu(event);
+      this.toggleMenu();
     }
   }
 
-  initializeApp() {
+  private checkPlatform() {
+    // Breakpoint estricto de la especificación: >= 992px fijo, < 992px panel desplegable
+    this.isMobileView = this.platform.width() < 992;
+  }
+
+  private initializeApp() {
     this.platform.ready().then(async () => {
       this.checkPlatform();
       this.pushNotificationService.initPush();
-      // Check for updates after platform is ready
-      // const updateInfo = await this.updateService.checkForUpdates();
-      // if (updateInfo) {
-      //   this.presentUpdateAlert(updateInfo.newVersion, updateInfo.downloadUrl);
-      // }
     });
   }
 
-  async presentUpdateAlert(newVersion: string, downloadUrl: string) {
-    const alert = await this.alertController.create({
-      header: 'Nueva Versión Disponible',
-      message: `Hay una nueva versión (${newVersion}) de la aplicación disponible. ¿Deseas descargarla ahora?`,
-      buttons: [
-        {
-          text: 'Más Tarde',
-          role: 'cancel',
-          handler: () => {
-            console.log('Update deferred');
-          },
-        },
-        {
-          text: 'Descargar',
-          handler: () => {
-            window.open(downloadUrl, '_system');
-          },
-        },
-      ],
-    });
+  /**
+   * Escucha de cambios de ruta:
+   * 1. Actualiza el título del documento según la página activa.
+   * 2. Mueve el foco accesible al encabezado h1 de la nueva página.
+   * 3. Cierra el menú desplegable en móvil.
+   */
+  private setupRouteListener() {
+    this.routerSub = this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: any) => {
+        const url = event.urlAfterRedirects || event.url;
+        this.updatePageTitle(url);
+        this.moveFocusToNewContent();
 
-    await alert.present();
+        if (this.isMobileView) {
+          this.menuCtrl.close('main-menu');
+        }
+      });
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    this.checkPlatform();
+  private updatePageTitle(url: string) {
+    const pageTitle = this.getPageTitleFromUrl(url);
+    this.titleService.setTitle(`${pageTitle} — Tiflodudas`);
   }
 
-  private checkPlatform() {
-    this.isMobileView = this.platform.width() < 768;
-    const isApp = this.platform.is('hybrid');
-    const isMobileWeb = this.isMobileView && !isApp;
-    this.showTabs = isApp || isMobileWeb;
+  private getPageTitleFromUrl(url: string): string {
+    if (url.includes('/tabs/index') || url === '/') return 'Inicio';
+    if (url.includes('/tabs/consult')) return 'Consultar base de datos';
+    if (url.includes('/tabs/search')) return 'Buscar en base de datos';
+    if (url.includes('/tabs/assistant')) return 'Preguntar a Tiflo IA';
+    if (url.includes('/tabs/gemini')) return 'Preguntar a Gemini';
+    if (url.includes('/tabs/new-entry')) return 'Enviar una consulta';
+    if (url.includes('/tabs/contact')) return 'Contacto';
+    if (url.includes('/tabs/accesibilidad')) return 'Accesibilidad';
+    if (url.includes('/tabs/settings')) return 'Configuración';
+    if (url.includes('/tabs/about')) return 'Acerca de';
+    if (url.includes('/tabs/login')) return 'Área Personal';
+    if (url.includes('/items-list')) return 'Incidencias';
+    if (url.includes('/details')) return 'Detalle de incidencia';
+    return 'Tiflodudas';
   }
 
-  toggleMenuCollapse() {
-    this.menuCollapsed = !this.menuCollapsed;
+  private moveFocusToNewContent() {
+    setTimeout(() => {
+      const mainContent = document.getElementById('main-content');
+      if (mainContent) {
+        const h1 = mainContent.querySelector('h1, [role="heading"][aria-level="1"]');
+        if (h1) {
+          (h1 as HTMLElement).setAttribute('tabindex', '-1');
+          (h1 as HTMLElement).focus();
+        } else {
+          const anyHeading = mainContent.querySelector('h2, ion-title, [role="heading"]');
+          if (anyHeading) {
+            (anyHeading as HTMLElement).setAttribute('tabindex', '-1');
+            (anyHeading as HTMLElement).focus();
+          } else {
+            mainContent.focus();
+          }
+        }
+      }
+    }, 150);
+  }
+
+  isCurrentRoute(routePath: string): boolean {
+    const currentUrl = this.router.url;
+    if (routePath === '/tabs/index') {
+      return currentUrl === '/' || currentUrl.startsWith('/tabs/index');
+    }
+    return currentUrl.startsWith(routePath);
+  }
+
+  onMenuItemClick() {
+    if (this.isMobileView) {
+      this.closeMenu();
+    }
+  }
+
+  async toggleMenu() {
+    const isOpen = await this.menuCtrl.isOpen('main-menu');
+    if (isOpen) {
+      await this.closeMenu();
+    } else {
+      await this.openMenu();
+    }
+  }
+
+  async openMenu() {
+    this.lastFocusedElement = document.activeElement as HTMLElement;
+    this.isMenuOpen = true;
+    await this.menuCtrl.open('main-menu');
+  }
+
+  async closeMenu() {
+    this.isMenuOpen = false;
+    await this.menuCtrl.close('main-menu');
+  }
+
+  onMenuOpened() {
+    this.isMenuOpen = true;
+    if (this.isMobileView) {
+      setTimeout(() => {
+        const closeBtn = document.querySelector('.menu-close-button') as HTMLElement;
+        if (closeBtn) {
+          closeBtn.focus();
+        } else {
+          const firstLink = document.querySelector('.menu-nav-link') as HTMLElement;
+          if (firstLink) firstLink.focus();
+        }
+      }, 100);
+    }
+  }
+
+  onMenuClosed() {
+    this.isMenuOpen = false;
+    // Devolver el foco al elemento que activó el menú
+    setTimeout(() => {
+      if (this.lastFocusedElement && typeof this.lastFocusedElement.focus === 'function') {
+        this.lastFocusedElement.focus();
+      } else {
+        const menuBtn = document.querySelector('ion-menu-button, .mobile-menu-btn') as HTMLElement;
+        if (menuBtn) menuBtn.focus();
+      }
+    }, 50);
+  }
+
+  /**
+   * Atrapa el foco dentro del menú lateral cuando está abierto como panel en móvil (Focus Trap)
+   */
+  handleMenuKeydown(event: KeyboardEvent) {
+    if (!this.isMobileView || !this.isMenuOpen) return;
+    if (event.key === 'Tab') {
+      const menuEl = document.querySelector('ion-menu[menuId="main-menu"]');
+      if (!menuEl) return;
+      const focusable = Array.from(menuEl.querySelectorAll('button:not(:disabled), [href], input, [tabindex]:not([tabindex="-1"])')) as HTMLElement[];
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   }
 
   skipToContent(event: Event) {
@@ -103,68 +233,10 @@ export class AppComponent {
     const mainContent = document.getElementById('main-content');
     if (mainContent) {
       mainContent.focus();
-      // Try to find the first heading or title and focus it
-      const firstHeading = mainContent.querySelector('ion-title, h1, h2, [role="heading"]');
+      const firstHeading = mainContent.querySelector('h1, h2, ion-title, [role="heading"]');
       if (firstHeading) {
         (firstHeading as HTMLElement).setAttribute('tabindex', '-1');
         (firstHeading as HTMLElement).focus();
-      }
-    }
-  }
-
-  private handleTabFromMenu(event: KeyboardEvent) {
-    const menu = document.querySelector('ion-menu');
-    if (!menu) return;
-
-    // Check if the current focus is within the last item of the menu
-    const menuItems = Array.from(menu.querySelectorAll('ion-item'));
-    const lastMenuItem = menuItems[menuItems.length - 1];
-
-    if (lastMenuItem && (document.activeElement === lastMenuItem || lastMenuItem.contains(document.activeElement))) {
-      // Find the first visible focusable element outside the menu
-      const focusableSelector = [
-        'button', '[href]', 'input', 'select', 'textarea', '[tabindex]:not([tabindex="-1"])',
-        'ion-button', 'ion-menu-button', 'summary', 'a', 'ion-select', 'ion-checkbox',
-        'ion-radio', 'ion-toggle', 'ion-searchbar', 'ion-segment-button', 'ion-item[button]',
-        'ion-datetime', 'ion-range'
-      ].join(', ');
-
-      const allFocusable = Array.from(document.querySelectorAll(focusableSelector)) as HTMLElement[];
-      const firstOutsideMenu = allFocusable.find(el => {
-        // Skip if inside menu
-        if (menu.contains(el)) return false;
-        
-        // Skip the accessibility skip link as we want to go to the page content
-        if (el.classList.contains('skip-link')) return false;
-
-        // Skip if it's the menu button on desktop (already open)
-        if (el.tagName.toLowerCase() === 'ion-menu-button' && !this.isMobileView) return false;
-
-        const rect = el.getBoundingClientRect();
-        const style = window.getComputedStyle(el);
-        
-        // Broaden the visibility check to catch elements that might have 0 height 
-        // but are still focusable (like some Ionic component hosts)
-        const isVisible = (rect.width > 0 || rect.height > 0) && style.display !== 'none' && style.visibility !== 'hidden';
-        
-        return isVisible;
-      });
-
-      if (firstOutsideMenu) {
-        event.preventDefault();
-        firstOutsideMenu.focus();
-        // Force focus for Ionic components if necessary
-        if (firstOutsideMenu.tagName.toLowerCase().startsWith('ion-')) {
-          setTimeout(() => {
-            firstOutsideMenu.focus();
-            // Deep focus into shadow DOM if available
-            const shadowRoot = firstOutsideMenu.shadowRoot;
-            if (shadowRoot) {
-              const innerButton = shadowRoot.querySelector('button, a, input, [tabindex]:not([tabindex="-1"])') as HTMLElement;
-              if (innerButton) innerButton.focus();
-            }
-          }, 50);
-        }
       }
     }
   }

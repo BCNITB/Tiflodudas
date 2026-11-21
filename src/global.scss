@@ -449,6 +449,45 @@ table.tiflo-table {
 }
 
 /* --------------------------------------------------------------------------
+   Toolbars y Botón de Menú Accesible
+   -------------------------------------------------------------------------- */
+ion-toolbar {
+  --background: var(--tiflo-color-navy);
+  --color: #FFFFFF;
+  --border-color: rgba(255, 255, 255, 0.15);
+  font-family: var(--tiflo-font-family);
+
+  ion-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  ion-buttons ion-button,
+  ion-menu-button {
+    --color: #FFFFFF;
+    color: #FFFFFF;
+  }
+}
+
+html[color-theme="dark"] ion-toolbar {
+  --background: #0B1320;
+  --color: #F1F5F9;
+
+  ion-title {
+    color: #F1F5F9;
+  }
+}
+
+ion-menu-button {
+  --color: #FFFFFF;
+  font-family: var(--tiflo-font-family);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  min-height: 44px;
+}
+
+/* --------------------------------------------------------------------------
    Flex Container Helpers (existentes en la app)
    -------------------------------------------------------------------------- */
 .flex-container {
