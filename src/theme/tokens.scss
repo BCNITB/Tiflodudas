@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Design Tokens — Tiflodudas Accessible Design System (WCAG 2.2 AA)
+   ========================================================================== */
+
+:root {
+  /* Pila tipográfica accesible */
+  --tiflo-font-family: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --tiflo-font-size-base: 1.125rem; /* 18px */
+  --tiflo-line-height-base: 1.5;
+  --tiflo-max-line-length: 75ch; /* Menos de 80 caracteres por línea */
+
+  /* Jerarquía de títulos (móvil por defecto, escritorio en media query) */
+  --tiflo-h1-size: 1.875rem; /* 30px móvil */
+  --tiflo-h1-line-height: 1.25;
+  --tiflo-h2-size: 1.5rem;    /* 24px */
+  --tiflo-h2-line-height: 1.3;
+  --tiflo-h3-size: 1.25rem;   /* 20px */
+  --tiflo-h3-line-height: 1.35;
+
+  /* Paleta base (Tema Claro) — Contrastes >= 4.5:1 */
+  --tiflo-color-navy: #0B2E6B;        /* Azul marino principal y menú */
+  --tiflo-color-navy-rgb: 11, 46, 107;
+  --tiflo-color-navy-hover: #1D4590;  /* Hover azul */
+  --tiflo-color-amber: #FFC933;       /* Ámbar acción principal y activa */
+  --tiflo-color-amber-rgb: 255, 201, 51;
+  --tiflo-color-amber-hover: #EBB21C;
+  --tiflo-color-text: #14213D;        /* Texto principal */
+  --tiflo-color-text-rgb: 20, 33, 61;
+  --tiflo-color-text-secondary: #4A5568; /* Texto secundario */
+  --tiflo-color-bg: #F6F8FC;          /* Fondo de la app */
+  --tiflo-color-surface: #FFFFFF;     /* Fondo de tarjetas y paneles */
+  --tiflo-color-border: #C9D3E3;      /* Borde de tarjetas y separadores */
+  --tiflo-color-border-control: #5B6B88; /* Borde de controles (inputs/selects) */
+  --tiflo-color-focus: #FFB000;       /* Anillo de foco */
+  --tiflo-color-focus-halo: #0B2E6B;  /* Halo de foco exterior */
+
+  /* Estados accesibles (texto + fondo + borde) */
+  --tiflo-state-success-text: #0E5B2B;
+  --tiflo-state-success-bg: #E8F5EC;
+  --tiflo-state-success-border: #7FC29B;
+
+  --tiflo-state-warning-text: #7A4700;
+  --tiflo-state-warning-bg: #FFF6E0;
+  --tiflo-state-warning-border: #FFD280;
+
+  --tiflo-state-error-text: #9E101D;
+  --tiflo-state-error-bg: #FDF0F1;
+  --tiflo-state-error-border: #F39AA1;
+
+  /* Dimensiones de componentes accesibles */
+  --tiflo-control-height: 3.25rem;     /* 52px */
+  --tiflo-control-border-width: 2px;
+  --tiflo-control-radius: 0.5rem;      /* 8px */
+  --tiflo-card-radius: 0.75rem;        /* 12px */
+  --tiflo-touch-target-min: 2.75rem;   /* 44px mínimo para WCAG 2.5.8 */
+  --tiflo-checkbox-size: 1.5rem;       /* 24px */
+
+  /* Enlace a variables CSS de Ionic */
+  --ion-font-family: var(--tiflo-font-family);
+  --ion-background-color: var(--tiflo-color-bg);
+  --ion-background-color-rgb: 246, 248, 252;
+  --ion-text-color: var(--tiflo-color-text);
+  --ion-text-color-rgb: 20, 33, 61;
+  --ion-color-primary: var(--tiflo-color-navy);
+  --ion-color-primary-rgb: var(--tiflo-color-navy-rgb);
+  --ion-color-primary-contrast: #FFFFFF;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0a295e;
+  --ion-color-primary-tint: #23437a;
+
+  --ion-color-secondary: var(--tiflo-color-amber);
+  --ion-color-secondary-rgb: var(--tiflo-color-amber-rgb);
+  --ion-color-secondary-contrast: #14213D;
+  --ion-color-secondary-contrast-rgb: 20, 33, 61;
+  --ion-color-secondary-shade: #e0b12d;
+  --ion-color-secondary-tint: #ffce47;
+
+  --ion-item-background: var(--tiflo-color-surface);
+  --ion-card-background: var(--tiflo-color-surface);
+  --ion-toolbar-background: var(--tiflo-color-navy);
+  --ion-toolbar-color: #FFFFFF;
+  --ion-border-color: var(--tiflo-color-border);
+}
+
+/* Títulos en escritorio (>= 992px) */
+@media (min-width: 992px) {
+  :root {
+    --tiflo-h1-size: 2.5rem; /* 40px escritorio */
+    --tiflo-h1-line-height: 1.2;
+    --tiflo-h2-size: 1.75rem; /* 28px */
+    --tiflo-h3-size: 1.375rem; /* 22px */
+  }
+}
+
+/* ==========================================================================
+   Tema Oscuro (WCAG 2.2 AA)
+   ========================================================================== */
+html[color-theme="dark"] {
+  --tiflo-color-navy: #15397A;
+  --tiflo-color-navy-hover: #224C9E;
+  --tiflo-color-amber: #FFC933;
+  --tiflo-color-text: #F1F5F9;
+  --tiflo-color-text-secondary: #CBD5E1;
+  --tiflo-color-bg: #0E1726;
+  --tiflo-color-surface: #17243B;
+  --tiflo-color-border: #2D3E5D;
+  --tiflo-color-border-control: #8CA0C4;
+  --tiflo-color-focus: #FFC933;
+  --tiflo-color-focus-halo: #0E1726;
+
+  --tiflo-state-success-text: #68D391;
+  --tiflo-state-success-bg: #113322;
+  --tiflo-state-success-border: #276749;
+
+  --tiflo-state-warning-text: #F6E05E;
+  --tiflo-state-warning-bg: #3B2D05;
+  --tiflo-state-warning-border: #744210;
+
+  --tiflo-state-error-text: #FC8181;
+  --tiflo-state-error-bg: #3C1217;
+  --tiflo-state-error-border: #9B2C2C;
+
+  /* Mapeo Ionic en modo oscuro */
+  --ion-background-color: var(--tiflo-color-bg);
+  --ion-background-color-rgb: 14, 23, 38;
+  --ion-text-color: var(--tiflo-color-text);
+  --ion-text-color-rgb: 241, 245, 249;
+  --ion-color-primary: var(--tiflo-color-navy);
+  --ion-color-primary-contrast: #FFFFFF;
+  --ion-color-secondary: var(--tiflo-color-amber);
+  --ion-color-secondary-contrast: #14213D;
+
+  --ion-item-background: var(--tiflo-color-surface);
+  --ion-card-background: var(--tiflo-color-surface);
+  --ion-toolbar-background: #0B1320;
+  --ion-toolbar-color: #F1F5F9;
+  --ion-border-color: var(--tiflo-color-border);
+}
+
+/* ==========================================================================
+   Tema Personalizado (Ajustes definidos por el usuario)
+   ========================================================================== */
+html[color-theme="custom"] {
+  --ion-background-color: var(--custom-background-color, #FFFFFF);
+  --ion-text-color: var(--custom-text-color, #000000);
+  --ion-item-background: var(--custom-background-color, #FFFFFF);
+  --ion-card-background: var(--custom-background-color, #FFFFFF);
+  --ion-toolbar-background: var(--custom-background-color, #FFFFFF);
+  --ion-toolbar-color: var(--custom-text-color, #000000);
+
+  --tiflo-color-bg: var(--custom-background-color, #FFFFFF);
+  --tiflo-color-surface: var(--custom-background-color, #FFFFFF);
+  --tiflo-color-text: var(--custom-text-color, #000000);
+}

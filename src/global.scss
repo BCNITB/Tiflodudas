@@ -1,156 +1,475 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+/* ==========================================================================
+   Tiflodudas WebApp — Global Styles (WCAG 2.2 Nivel A y AA)
+   ========================================================================== */
 
-/* Core CSS required for Ionic components to work properly */
+/* Core CSS de Ionic */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
-@import '@ionic/angular/css/display.css';
+@import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Utilidades CSS opcionales */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-ion-input,
-ion-textarea,
-ion-select,
-input,
-textarea {
-  color: var(--ion-text-color) !important;
-}
+/* Tokens y fuentes */
+@import "./theme/fonts.scss";
+@import "./theme/tokens.scss";
 
-body {
-  font-size: 1rem;
+/* --------------------------------------------------------------------------
+   Tipografía base y reseteos globales
+   -------------------------------------------------------------------------- */
+html, body {
+  font-family: var(--tiflo-font-family);
+  font-size: var(--tiflo-font-size-base); /* 18px (1.125rem) */
+  line-height: var(--tiflo-line-height-base); /* 1.5 */
   background-color: var(--ion-background-color);
   color: var(--ion-text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-html[color-theme="dark"] .alert-radio-label {
-    color: var(--ion-text-color);
+/* Restricción de longitud de línea para lectura accesible (< 80 caracteres) */
+p, li, article, details, summary {
+  max-width: var(--tiflo-max-line-length);
 }
 
-.alert-radio-group .alert-radio-button[aria-checked="true"] .alert-radio-label {
-  color: var(--ion-text-color);
-  font-weight: bold;
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
 }
 
-.alert-radio-group .alert-radio-button[aria-checked="true"] .alert-radio-icon {
-  border-color: var(--ion-text-color);
-  background: var(--ion-text-color);
-}
-
-html[color-theme="custom"] {
-}
-
-.flex-container{
-    margin-top: 1em;
-    margin-bottom: 1em;
-  
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    align-content: space-around;
-}
-
-button:disabled{
-    opacity: 0.5;
-}
-
-button {
-  cursor: pointer;
-  display: inline-flex;
-  font-size: 1rem;
+/* Jerarquía de encabezados */
+h1, .h1 {
+  font-size: var(--tiflo-h1-size);
+  line-height: var(--tiflo-h1-line-height);
   font-weight: 700;
-  justify-content: center;
-  line-height: normal;
-  max-width: 100%;
-  padding: 1.5em 1.5em;
-  text-align: center;
-  text-transform: none;
-  border-radius: 0.2rem;
-  border: none;
-  background-color: #4a6834;
-  color: #fff;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  user-select: none;
-  touch-action: manipulation;
+  color: var(--tiflo-color-navy);
+  margin-top: 1.25rem;
+  margin-bottom: 1rem;
 }
 
-button:active {
-  transform: scale(0.98);
+html[color-theme="dark"] h1,
+html[color-theme="dark"] .h1 {
+  color: var(--tiflo-color-text);
 }
 
-button:disabled {
-  background-color: #ccc;
-  color: #666;
-  cursor: not-allowed;
-  opacity: 0.7;
+h2, .h2 {
+  font-size: var(--tiflo-h2-size);
+  line-height: var(--tiflo-h2-line-height);
+  font-weight: 700;
+  color: var(--tiflo-color-text);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
 }
 
-/* 
- * Homogeneous Focus Style (WCAG 2.1/2.2 Level A/AA Compliant)
- * Applied to both keyboard focus (:focus-visible) and pointer focus (:focus)
- */
-*:focus,
-*:focus-visible,
-.focus:focus-visible {
-    outline: 3px solid #000000 !important;
-    outline-offset: 2px !important;
-    box-shadow: 0 0 0 4px #ffffff !important;
-    z-index: 9999 !important; /* Ensure focus indicator is not hidden by other elements */
+h3, .h3 {
+  font-size: var(--tiflo-h3-size);
+  line-height: var(--tiflo-h3-line-height);
+  font-weight: 700;
+  color: var(--tiflo-color-text);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
 }
 
-/* Adjust for Dark Mode to maintain high contrast */
-html[color-theme="dark"] *:focus,
-html[color-theme="dark"] *:focus-visible {
-    outline: 3px solid #ffffff !important;
-    box-shadow: 0 0 0 4px #000000 !important;
+/* Enlaces */
+a {
+  color: var(--tiflo-color-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+
+  &:hover {
+    color: var(--tiflo-color-navy-hover);
+  }
 }
 
-/* Ensure main content doesn't show focus ring when focused programmatically by skip link */
+html[color-theme="dark"] a {
+  color: var(--tiflo-color-amber);
+
+  &:hover {
+    color: #FFE082;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Foco Visible Universal (WCAG 2.4.7 y 2.4.11)
+   Anillo ámbar de 3px con halo exterior azul marino
+   -------------------------------------------------------------------------- */
+:focus-visible,
+.focus:focus-visible,
+ion-button:focus-visible,
+ion-item:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--tiflo-color-focus) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px var(--tiflo-color-focus-halo) !important;
+  z-index: 9999 !important;
+}
+
+/* Foco dentro del menú lateral (fondo azul marino): anillo blanco */
+ion-menu :focus-visible,
+.menu-sidebar :focus-visible {
+  outline: 3px solid #FFFFFF !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px var(--tiflo-color-navy) !important;
+}
+
+/* Foco en modo oscuro */
+html[color-theme="dark"] :focus-visible,
+html[color-theme="dark"] .focus:focus-visible {
+  outline: 3px solid var(--tiflo-color-focus) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px #0E1726 !important;
+}
+
+/* Evitar contorno al enfocar programáticamente el landmark principal */
 #main-content:focus {
-    outline: none !important;
-    box-shadow: none !important;
+  outline: none !important;
+  box-shadow: none !important;
 }
 
-.danger{
-    background-color: red;
-}
-
-/*.web{
-    display: none;
-}*/
-
+/* --------------------------------------------------------------------------
+   Enlace «Saltar al contenido principal»
+   -------------------------------------------------------------------------- */
 .skip-link {
   position: absolute;
-  top: -100px;
-  left: 0;
-  background: var(--ion-color-primary);
-  color: var(--ion-color-primary-contrast);
-  padding: 12px 24px;
-  z-index: 9999;
+  top: -120px;
+  left: 1rem;
+  background-color: var(--tiflo-color-amber);
+  color: #14213D;
+  padding: 0.875rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
   text-decoration: none;
-  font-weight: bold;
-  border-radius: 0 0 8px 0;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-  transition: top 0.2s ease;
+  border: 2px solid var(--tiflo-color-navy);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 10000;
+  transition: top 0.2s ease-in-out;
+
+  &:focus,
+  &:focus-visible {
+    top: 0;
+    outline: 3px solid var(--tiflo-color-navy) !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 2px var(--tiflo-color-amber) !important;
+  }
 }
 
-.skip-link:focus {
-  top: 0;
+/* --------------------------------------------------------------------------
+   Botones (Principal, Secundario, Peligro)
+   -------------------------------------------------------------------------- */
+button,
+.btn-primary,
+button#success,
+button[type="submit"] {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tiflo-control-height); /* 52px */
+  padding: 0.75rem 1.5rem;
+  font-family: var(--tiflo-font-family);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  border-radius: var(--tiflo-control-radius);
+  border: 2px solid transparent;
+  background-color: var(--tiflo-color-amber);
+  color: #14213D;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  user-select: none;
+  touch-action: manipulation;
+
+  &:hover:not(:disabled) {
+    background-color: var(--tiflo-color-amber-hover);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #D3D8E2;
+    color: #4A5568;
+  }
+}
+
+/* Botón secundario: blanco con borde azul marino de 2px */
+button.btn-secondary,
+button.secondary,
+button#cancel,
+button[type="cancelar"],
+button.contract-btn,
+button.back-btn {
+  background-color: var(--tiflo-color-surface);
+  color: var(--tiflo-color-navy);
+  border: 2px solid var(--tiflo-color-navy);
+
+  &:hover:not(:disabled) {
+    background-color: #EBF1FA;
+  }
+}
+
+html[color-theme="dark"] button.btn-secondary,
+html[color-theme="dark"] button.secondary,
+html[color-theme="dark"] button#cancel {
+  background-color: transparent;
+  color: var(--tiflo-color-amber);
+  border: 2px solid var(--tiflo-color-amber);
+
+  &:hover:not(:disabled) {
+    background-color: rgba(255, 201, 51, 0.1);
+  }
+}
+
+/* Botón de acción peligrosa / reset (WCAG contraste 4.5:1) */
+button.danger,
+button#reset,
+.btn-danger {
+  background-color: var(--tiflo-color-danger); /* #9E101D */
+  color: #FFFFFF;
+  border: 2px solid transparent;
+
+  &:hover:not(:disabled) {
+    background-color: #7D0B16;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Campos de formulario (Inputs, Textareas, Selects)
+   -------------------------------------------------------------------------- */
+input,
+textarea,
+select,
+ion-input,
+ion-textarea,
+ion-select {
+  font-family: var(--tiflo-font-family);
+  font-size: 1.125rem;
+  color: var(--tiflo-color-text) !important;
+}
+
+input.txt,
+textarea.txt,
+.input-bordered {
+  min-height: var(--tiflo-control-height); /* 52px */
+  border: var(--tiflo-control-border-width) solid var(--tiflo-color-border-control);
+  border-radius: var(--tiflo-control-radius);
+  padding: 0.75rem 1rem;
+  background-color: var(--tiflo-color-surface);
+  width: 100%;
+  box-sizing: border-box;
+
+  &:hover {
+    border-color: var(--tiflo-color-navy);
+  }
+}
+
+/* Etiquetas visibles de formulario */
+label,
+ion-label.field-label {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--tiflo-color-text);
+  margin-bottom: 0.375rem;
+}
+
+.field-help,
+.field-info {
+  font-size: 0.9375rem;
+  color: var(--tiflo-color-text-secondary);
+  margin-top: 0.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas (Cards)
+   -------------------------------------------------------------------------- */
+ion-card,
+.tiflo-card {
+  background: var(--tiflo-color-surface);
+  border: 2px solid var(--tiflo-color-border);
+  border-radius: var(--tiflo-card-radius); /* 12px */
+  box-shadow: 0 2px 8px rgba(11, 46, 107, 0.06);
+  padding: 1.25rem;
+  margin: 1rem 0;
+  box-sizing: border-box;
+
+  /* Tarjeta entera como enlace */
+  &.card-link,
+  &[button] {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--tiflo-color-navy);
+      box-shadow: 0 4px 16px rgba(11, 46, 107, 0.12);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Casillas de verificación y Radios
+   -------------------------------------------------------------------------- */
+ion-checkbox,
+ion-radio,
+input[type="checkbox"],
+input[type="radio"] {
+  --size: var(--tiflo-checkbox-size); /* 24px */
+  min-height: var(--tiflo-touch-target-min); /* 44px */
+}
+
+/* --------------------------------------------------------------------------
+   Etiquetas de Estado (Texto + Color)
+   -------------------------------------------------------------------------- */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+
+  &.badge-operativa,
+  &.badge-respondida,
+  &.badge-success {
+    background-color: var(--tiflo-state-success-bg);
+    color: var(--tiflo-state-success-text);
+    border: 1px solid var(--tiflo-state-success-border);
+  }
+
+  &.badge-pendiente,
+  &.badge-warning {
+    background-color: var(--tiflo-state-warning-bg);
+    color: var(--tiflo-state-warning-text);
+    border: 1px solid var(--tiflo-state-warning-border);
+  }
+
+  &.badge-error {
+    background-color: var(--tiflo-state-error-bg);
+    color: var(--tiflo-state-error-text);
+    border: 1px solid var(--tiflo-state-error-border);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Resumen y Mensajes de Error (WCAG 3.3.1 y 3.3.3)
+   -------------------------------------------------------------------------- */
+.error-summary {
+  background-color: var(--tiflo-state-error-bg);
+  border: 2px solid var(--tiflo-state-error-border);
+  border-radius: var(--tiflo-control-radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+
+  h2 {
+    font-size: 1.25rem;
+    color: var(--tiflo-state-error-text);
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+
+  a {
+    color: var(--tiflo-state-error-text);
+    font-weight: 700;
+  }
+}
+
+.error-msg,
+.error-message {
+  display: block;
+  color: var(--tiflo-state-error-text);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-top: 0.25rem;
+
+  &::before {
+    content: "Error: ";
+    font-weight: 700;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablas Accesibles
+   -------------------------------------------------------------------------- */
+table.tiflo-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background-color: var(--tiflo-color-surface);
+
+  caption {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: left;
+    padding-bottom: 0.75rem;
+    color: var(--tiflo-color-text);
+  }
+
+  th, td {
+    padding: 0.875rem 1rem;
+    text-align: left;
+    border: 1px solid var(--tiflo-color-border);
+    vertical-align: top;
+  }
+
+  th {
+    background-color: #EBF1FA;
+    color: var(--tiflo-color-navy);
+    font-weight: 700;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Flex Container Helpers (existentes en la app)
+   -------------------------------------------------------------------------- */
+.flex-container {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-flow: row wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   Respeto a prefers-reduced-motion (WCAG 2.3.3)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
