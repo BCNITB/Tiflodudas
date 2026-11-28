@@ -1,19 +1,18 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="llamadas">Llamadas</ion-select-option>
-      <ion-select-option value="whatsapp">WhatsApp</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="llamadas">Llamadas</option>
+    <option value="whatsapp">WhatsApp</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='llamadas' || category==='whatsapp'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='llamadas' || category==='whatsapp'">
+    <summary>
       Al pedirle al asistente de google que llame a un contacto, lo hace mediante whasapp.
     </summary>
     <div class="txt-content">
@@ -23,8 +22,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Google Assistant graba lo que verbaliza Voice Assistant.
     </summary>
     <div class="txt-content">
@@ -41,8 +40,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='whatsapp'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='whatsapp'">
+    <summary>
       El asistente de Google al intentar enviar un WhatsApp informa que no encuentra el contacto o que éste no existe.
     </summary>
     <div class="txt-content">

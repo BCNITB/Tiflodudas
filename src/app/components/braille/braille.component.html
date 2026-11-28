@@ -1,20 +1,19 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="actualizcion">Acualización</ion-select-option>
-      <ion-select-option value="comandos">Comandos</ion-select-option>
-      <ion-select-option value="error">Error</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="actualizcion">Acualización</option>
+    <option value="comandos">Comandos</option>
+    <option value="error">Error</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='actualizcion'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='actualizcion'">
+    <summary>
       Mensaje: reloj no preparado.
     </summary>
     <div class="txt-content">
@@ -29,8 +28,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos'">
+    <summary>
       Obtener el número de serie de Braille Hablado 2000.
     </summary>
     <div class="txt-content">
@@ -46,8 +45,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos' || category==='error'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos' || category==='error'">
+    <summary>
       Error “File system”.
     </summary>
     <div class="txt-content">
@@ -60,8 +59,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos'">
+    <summary>
       Comandos para reaizar una copia de seguridad en Braille hablado 2000 (del BH a la Unidad de disco).
     </summary>
     <div class="txt-content">
@@ -77,8 +76,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos'">
+    <summary>
       ¿Los Comandos copia de seguridad con el Braille hablado 2000 son los mismos en el Braille hablado clásico 2000?
     </summary>
     <div class="txt-content">

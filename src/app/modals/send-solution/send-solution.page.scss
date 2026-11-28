@@ -1,12 +1,30 @@
-button{
-    margin-top: 1em;
-    background-color: green;
-    color: #fff;
-    padding: 1em 1em;
-    border-radius: 0.2rem;
+.context-card {
+  h1 {
+    margin-top: 0;
+  }
 }
 
-.danger{
-    background-color: red;
-    color: #fff;
+.consult-quote {
+  padding: 0.875rem 1rem;
+  border-left: 4px solid var(--tiflo-color-accent);
+  background-color: var(--tiflo-color-bg);
+  border-radius: 0 var(--tiflo-control-radius) var(--tiflo-control-radius) 0;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-actions {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
 }

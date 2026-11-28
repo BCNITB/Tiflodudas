@@ -1,23 +1,55 @@
-<form [formGroup]="formLogin" (submit)="onSubmit()" >
-  <ion-list>
-    <ion-item  class="l-txt">
-      <ion-label for="email" position="floating">Introduce el correo electrónico</ion-label>
-      <ion-input id="email" name="email" formControlName="email"></ion-input>
-    </ion-item>
+<form [formGroup]="formLogin" (ngSubmit)="onSubmit()" novalidate class="auth-form">
+  <div *ngIf="submitAttempt" class="error-summary" role="alert">
+    <h3>Error al iniciar sesión</h3>
+    <p>{{ msgLabel }}</p>
+  </div>
 
-    <ion-item  class="normal-txt">
-      <ion-label for="password" position="floating">Contraseña</ion-label>
-      <ion-input id="password" name="password" formControlName="password" type="password"></ion-input>
-    </ion-item>
+  <div class="form-field">
+    <label for="login-email" class="field-label">
+      Correo electrónico <abbr title="Campo obligatorio">*</abbr>
+    </label>
+    <input
+      id="login-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      class="input-bordered"
+      formControlName="email"
+      placeholder="admin@ejemplo.com"
+      required
+      aria-describedby="login-email-error"
+      [attr.aria-invalid]="formLogin.get('email')?.invalid && formLogin.get('email')?.touched"
+    />
+    <span *ngIf="formLogin.get('email')?.invalid && formLogin.get('email')?.touched" id="login-email-error" class="error-msg" role="alert">
+      Introduce tu correo electrónico.
+    </span>
+  </div>
 
-    <ion-item *ngIf="submitAttempt">
-      <p class="error">{{ msgLabel }}</p>
-    </ion-item>
-  </ion-list>
-  <ion-row>
-    <ion-col class="flex-container"> 
-      <button type="submit" name="submit" [disabled]="formLogin.invalid" id="success">Enviar</button>
-      <button type="reset" class="danger" id="cancel">Borrar</button>
-    </ion-col>
-  </ion-row>
+  <div class="form-field">
+    <label for="login-password" class="field-label">
+      Contraseña <abbr title="Campo obligatorio">*</abbr>
+    </label>
+    <input
+      id="login-password"
+      name="password"
+      type="password"
+      autocomplete="current-password"
+      class="input-bordered"
+      formControlName="password"
+      required
+      aria-describedby="login-password-hint login-password-error"
+      [attr.aria-invalid]="formLogin.get('password')?.invalid && formLogin.get('password')?.touched"
+    />
+    <span id="login-password-hint" class="field-help">Entre 5 y 15 caracteres.</span>
+    <span *ngIf="formLogin.get('password')?.invalid && formLogin.get('password')?.touched" id="login-password-error" class="error-msg" role="alert">
+      La contraseña debe tener entre 5 y 15 caracteres.
+    </span>
+  </div>
+
+  <div class="flex-container form-actions">
+    <button type="submit" name="submit" class="btn-primary">
+      Iniciar sesión
+    </button>
+    <button type="reset" class="btn-secondary">Borrar</button>
+  </div>
 </form>

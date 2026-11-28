@@ -1,19 +1,18 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="aplicaciones">Aplicaciones</ion-select-option>
-      <ion-select-option value="correo electronico">Correo electrónico</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="aplicaciones">Aplicaciones</option>
+    <option value="correo electronico">Correo electrónico</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='instalacion' || category==='configuracion'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='instalacion' || category==='configuracion'">
+    <summary>
       Aplicación de firma digital accesible para lectores de pantalla.
     </summary>
     <div class="txt-content">
@@ -27,8 +26,8 @@
      </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrpnico'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrpnico'">
+    <summary>
       Configuración para que el gestor de correoa Thunderbird sea más accesible.
     </summary>
     <div class="txt-content">
@@ -46,7 +45,6 @@
         </li>
         <li>
           En Herramientas > Ajustes (pueden ser <i>preferences</i> dependiendo de la versión instalada) hacer lo siguiente:
-        </li>
         <ul>
           <li>
             Pestaña <i>General</i>, desmarcar la opción <i>Al iniciarse Thunderbird, mostrar la página de inicio en el área 
@@ -60,6 +58,7 @@
           <li>
             Cerrar la ventana de <i>Ajustes</i> con <abbr title="Control">CTRL</abbr> + W para cerrar y guardar las modificaciones.
         </ul>
+        </li>
         <li>
           Tras crear un mensaje nuevo, enviar con <abbr title="Control">CTRL</abbr> <abbr title="más">+</abbr> Intro” y marco la casilla de “No mostrar más este mensaje” para que no me lo solicite en ocasiones sucesivas.
         </li>

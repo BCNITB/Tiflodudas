@@ -105,8 +105,9 @@ export class SettingsPage implements OnInit {
   async presentToast(message: string, color: string = 'primary') {
     const toast = await this.toastController.create({
       message: message,
-      duration: 3000,
+      duration: 6000,
       color: color,
+      buttons: [{ text: 'Cerrar', role: 'cancel' }],
     });
     toast.present();
   }
@@ -120,8 +121,6 @@ export class SettingsPage implements OnInit {
   }
 
   changeCustomColor() {
-    localStorage.setItem('customBackgroundColor', this.customBackgroundColor);
-    localStorage.setItem('customTextColor', this.customTextColor);
     this.calculateContrastRatio();
     if (this.selectedTheme === 'custom') {
       this.themeService.setTheme('custom', this.customBackgroundColor, this.customTextColor);
@@ -157,40 +156,7 @@ export class SettingsPage implements OnInit {
   }
 
   calculateContrastRatio() {
-    const bgRgb = this.hexToRgb(this.customBackgroundColor);
-    const textRgb = this.hexToRgb(this.customTextColor);
-
-    if (!bgRgb || !textRgb) {
-      this.contrastRatio = 0;
-      return;
-    }
-
-    const L1 = this.getLuminance(textRgb.r, textRgb.g, textRgb.b);
-    const L2 = this.getLuminance(bgRgb.r, bgRgb.g, bgRgb.b);
-
-    this.contrastRatio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
-  }
-
-  hexToRgb(hex: string) {
-    const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
-    hex = hex.replace(shorthandRegex, function (m, r, g, b) {
-      return r + r + g + g + b + b;
-    });
-
-    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-    return result ? {
-      r: parseInt(result[1], 16),
-      g: parseInt(result[2], 16),
-      b: parseInt(result[3], 16)
-    } : null;
-  }
-
-  getLuminance(r: number, g: number, b: number) {
-    const a = [r, g, b].map(function (v) {
-      v /= 255;
-      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-    });
-    return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+    this.contrastRatio = this.themeService.getContrastRatio(this.customBackgroundColor, this.customTextColor);
   }
 
 }

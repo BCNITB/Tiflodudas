@@ -39,12 +39,17 @@ export class AccesComponent  implements OnInit {
   }
 
   onSubmit(){
+    if (this.formLogin.invalid) {
+      this.formLogin.markAllAsTouched();
+      setTimeout(() => (document.querySelector('app-acces [aria-invalid="true"]') as HTMLElement | null)?.focus());
+      return;
+    }
     this.userSrvc.login(this.formLogin.value)
       .then(Response => {
         localStorage.setItem('state', "connected");
         this.interactionSrvc.presentToast('La sesión se ha iniciado de forma correcta', 2000);
         this.saveState();
-        this.router.navigate(['/new-entry']);
+        this.router.navigate(['/tabs/new-entry/admin']);
       })
       .catch(Error => {
         this.interactionSrvc.presentToast('Ha habido problemas al iniciar la sesión', 2000);

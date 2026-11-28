@@ -1,29 +1,28 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="instalacion">instalación</ion-select-option>
-      <ion-select-option value="errores">Errores</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-      <!--<ion-select-option value="correo">Correo Electrónico</ion-select-option>
-      <ion-select-option value="gestos">Gestos</ion-select-option>
-      <ion-select-option value="gold">Gestor <abbr title="Organización Nacional Ciegos Españoles">ONCE</abbr> Libros Digitales</ion-select-option>
-      <ion-select-option value="icloud">iCloud</ion-select-option>
-      <ion-select-option value="ipad">iPad</ion-select-option>
-      <ion-select-option value="macbook">MacBook</ion-select-option>
-      <ion-select-option value="portalonce">PortalONCE</ion-select-option>
-      <ion-select-option value="siri">Siri</ion-select-option>
-      <ion-select-option value="vincular">Vincular</ion-select-option>
-      <ion-select-option value="whatsapp">WhatsApp</ion-select-option>-->
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="instalacion">instalación</option>
+    <option value="errores">Errores</option>
+    <option value="all">Todo</option>
+    <!--<option value="correo">Correo Electrónico</option>
+    <option value="gestos">Gestos</option>
+    <option value="gold">Gestor <abbr title="Organización Nacional Ciegos Españoles">ONCE</abbr> Libros Digitales</option>
+    <option value="icloud">iCloud</option>
+    <option value="ipad">iPad</option>
+    <option value="macbook">MacBook</option>
+    <option value="portalonce">PortalONCE</option>
+    <option value="siri">Siri</option>
+    <option value="vincular">Vincular</option>
+    <option value="whatsapp">WhatsApp</option>-->
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='instalacion' || category==='errores'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='instalacion' || category==='errores'">
+    <summary>
       Problemas al instalar el controlador de Magnilink Student, no se detecta el dispositivo, da error 14 y error 70.
     </summary>
     <div class="txt-content">

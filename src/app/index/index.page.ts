@@ -12,7 +12,7 @@ export class IndexPage implements OnInit {
 
   constructor(private title: Title) {
     
-    title.setTitle('Tiflodudas');
+    title.setTitle('Inicio — Tiflodudas');
     
     if(localStorage.getItem('state') == undefined){
       localStorage.setItem('state', 'no connected');

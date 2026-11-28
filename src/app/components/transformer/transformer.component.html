@@ -1,18 +1,17 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="compatibilidad">Compatibilidad</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="compatibilidad">Compatibilidad</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" id="consult_1" role="listitem" *ngIf="category==='all' || category==='compatibilidad'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='compatibilidad'">
+    <summary>
       La lupa transformer vga y su compatinilidad con Windows 11.
     </summary>
     <div class="txt-content">
@@ -22,8 +21,8 @@
     </div>
   </details>
 
-  <details name="category" id="consult_1" role="listitem" *ngIf="category==='all' || category==='errores'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='errores'">
+    <summary>
       A los diez segundos de activar la aplicación y ver la imagen que capta la lupa, si está diez segundos nactiva se 
       desactiva la imagen y muestra la pantalla inicial de conexión.
     </summary>

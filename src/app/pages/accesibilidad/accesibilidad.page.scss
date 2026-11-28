@@ -1,8 +1,95 @@
-head{
-    font-weight: 500;
+.page-header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-intro {
+    color: var(--tiflo-color-text-secondary);
+    margin-bottom: 0;
+  }
 }
 
-article{
-    padding-left: 2vw;
-    padding-right: 2vw;
+.hub-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
 }
+
+@media (min-width: 768px) {
+  .hub-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  height: 100%;
+
+  p {
+    color: var(--tiflo-color-text-secondary);
+    flex: 1 1 auto;
+    margin-bottom: 1rem;
+  }
+}
+
+.hub-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.625rem;
+
+  h3 {
+    margin: 0;
+    color: var(--tiflo-color-accent);
+  }
+}
+
+.hub-icon {
+  font-size: 1.75rem;
+  color: var(--tiflo-color-accent);
+  flex-shrink: 0;
+}
+
+.hub-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 700;
+  color: var(--tiflo-color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.settings-callout {
+  margin-top: 1.5rem;
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+a.action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--tiflo-control-height);
+  padding: 0.75rem 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--tiflo-control-radius);
+  background-color: var(--tiflo-color-surface);
+  color: var(--tiflo-color-accent);
+  border: 2px solid var(--tiflo-color-accent);
+
+  &:hover {
+    background-color: var(--tiflo-color-hover-bg);
+  }
+}
+

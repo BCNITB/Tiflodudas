@@ -1,24 +1,50 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button class="focus" autoHide="false" aria-label="Abrir menú principal"></ion-menu-button>
+    </ion-buttons>
     <ion-title>Pregunta a Gemini</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <ion-item>
-    <ion-textarea label="Escribe tu mensaje:" [(ngModel)]="userInput" rows="5"></ion-textarea>
-  </ion-item>
+  <div class="page-container">
+    <header class="page-header">
+      <h1>Pregunta a Gemini</h1>
+      <p class="page-intro">
+        Escribe tu duda sobre tiflotecnología para obtener orientación rápida mediante inteligencia artificial.
+      </p>
+    </header>
 
-  <ion-button expand="block" (click)="sendPrompt()" [disabled]="!userInput.trim()">
-    Enviar a Gemini
-  </ion-button>
+    <form class="tiflo-card prompt-card" (ngSubmit)="sendPrompt()" aria-labelledby="gemini-prompt-label">
+      <label id="gemini-prompt-label" for="gemini-input" class="field-label">
+        Escribe tu mensaje
+      </label>
+      <textarea
+        id="gemini-input"
+        name="userInput"
+        [(ngModel)]="userInput"
+        rows="5"
+        class="input-bordered"
+        placeholder="Ej.: ¿Cómo configuro una línea braille Focus en NVDA?"
+      ></textarea>
 
-  <ion-card *ngIf="geminiResponse">
-    <ion-card-header>
-      <ion-card-title>Respuesta de Gemini:</ion-card-title>
-    </ion-card-header>
-    <ion-card-content>
-      <p>{{ geminiResponse }}</p>
-    </ion-card-content>
-  </ion-card>
+      <div class="flex-container prompt-actions">
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="!userInput.trim()"
+        >
+          Enviar a Gemini
+        </button>
+      </div>
+    </form>
+
+    <div aria-live="polite">
+      <section class="tiflo-card response-card" *ngIf="geminiResponse" aria-labelledby="gemini-response-title">
+        <h2 id="gemini-response-title">Respuesta de Gemini</h2>
+        <p class="response-text">{{ geminiResponse }}</p>
+      </section>
+    </div>
+  </div>
 </ion-content>

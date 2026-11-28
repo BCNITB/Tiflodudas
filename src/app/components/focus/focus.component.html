@@ -1,23 +1,22 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="comandos">Comandos</ion-select-option>
-      <ion-select-option value="configuracion">Configuración</ion-select-option>
-      <ion-select-option value="edico">Edico</ion-select-option>
-      <ion-select-option value="talkback" lang="en">TalkBack</ion-select-option>
-      <ion-select-option value="vincular">Vinculación</ion-select-option>
-      <ion-select-option value="voiceover" lang="en">VoiceOver</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="comandos">Comandos</option>
+    <option value="configuracion">Configuración</option>
+    <option value="edico">Edico</option>
+    <option value="talkback" lang="en">TalkBack</option>
+    <option value="vincular">Vinculación</option>
+    <option value="voiceover" lang="en">VoiceOver</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos' || category==='configuracion'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='comandos' || category==='configuracion'">
+    <summary>
       Configurar entrada y salida con un comando.
     </summary>
     <div class="txt-content">
@@ -31,8 +30,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos'">
+    <summary>
       Escribir línea nueva.
     </summary>
     <div class="txt-content">
@@ -42,8 +41,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       La línea braille dejó de funcionar en el equipo. Cuando se conecta la línea braille al ordenador por puerto USB y se accede
       a Opciones > braille (em Jaws), el mensaje es: <i>La línea braille activa es ninguna línea</i>. Se verifica que todas las 
       opciones están bien configuradas, que se ha agregado en más de una ocasión la línea. Se reinicia Jaws, ... 
@@ -72,7 +71,7 @@
       <p>
         <span class="emphasy">Mota</span>:
         <details>
-          <summary role="button">
+          <summary>
             Otra posible solución para este problema.
           </summary>
           <p>
@@ -100,8 +99,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Al utilizar una línea braille Focus blue 40 para escribir en Word no se escribe el texto hasta pulsar la tecla espacio.
     </summary>
     <div class="txt-content">
@@ -111,8 +110,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='comandos'">
+    <summary>
       Cambiar la configuración del teclado de una línea focus a una mano.
     </summary>
     <div class="txt-content">
@@ -135,8 +134,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='talkback' || category==='vincular'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='talkback' || category==='vincular'">
+    <summary>
       Conexión línea braille con TalkBack.
     </summary>
     <div class="txt-content">
@@ -147,12 +146,13 @@
       <ol>
         <li>Activar la conexión mediante Bluetooth.</li>
         <li>Vicular la línea braille.</li>
-        <li>Ir a:</li>
+        <li>Ir a:
         <ol>
           <li>Ajustes.</li>
           <li>Accesibilidad.</li>
           <li>BrailleBack.</li>
         </ol>
+        </li>
         <li>Comprobar que la línea braille está enlazada, si no lo est´´a pulsar sobre el desplegable y seleccionarla.</li>
       </ol>
       <p class="emphasy">Nota</p>:
@@ -163,8 +163,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='talkback' || category==='vincular'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='talkback' || category==='vincular'">
+    <summary>
       El iPhone no detecta la línea Braille.
     </summary>
     <div class="txt-content">
@@ -174,8 +174,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='vincular'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='vincular'">
+    <summary>
       Como conectar una línea Braille a un Apple Watch.
     </summary>
     <div class="txt-content">
@@ -193,8 +193,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       La línea Focus está bloqueada.
     </summary>
     <div class="txt-content">
@@ -208,8 +208,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='edico' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='edico' || category==='configuracion'">
+    <summary>
       Cuando se pulsa un sensor de la línea braille para posicionarse en un lugar determinado de la  misma, el cursor sube 3 líneas.
     </summary>
     <div class="txt-content">
@@ -227,8 +227,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='edico' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='edico' || category==='configuracion'">
+    <summary>
       En Word la línea braille Focus al escribir un "punto", con la tecla 3, y configurada en braille español grado 1, escribe apóstrofe.
     </summary>
     <div class="txt-content">
@@ -238,8 +238,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='word'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='word'">
+    <summary>
       Al escribir un punto con la línea braille (punto 3), si se pulsa después el espacio el punto se cambia automáticamente por un apóstrofe, tanto en WORD como en la línea braille.
     </summary>
     <div class="txt-content">
@@ -251,19 +251,19 @@
         <li>
           Sustituir la tabla de braille, que al menos en el JAWS 2021 viene predefinida liblouis 3.15, por liblouis 3.9.
           en el gestor de configuraciones de:
-        </li>
         <ol> 
           <li>JAWS.</li>
           <li>Braille.</li>
           <li>Opciones avanzadas.</li>
           <li>Transcriptor a braille.</li>
         </ol>
+        </li>
       </ul>
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos'">
+    <summary>
       La línea Focus está bloqueada, no escribe.
     </summary>
     <div class="txt-content">

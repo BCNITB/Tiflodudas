@@ -17,7 +17,9 @@ export class InteractionService {
   async presentToast(msg: string, time: number){
     const toast = await this.toastCtrl.create({
       message: msg,
-      duration: time,
+      // Al menos 6 s y con botón de cierre para que dé tiempo a leerlo
+      duration: Math.max(time, 6000),
+      buttons: [{ text: 'Cerrar', role: 'cancel' }],
     });
 
     toast.present();

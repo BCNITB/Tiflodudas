@@ -1,19 +1,37 @@
-.center p{
-    padding-left: 10%;
+.tiflo-card h1 {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
 }
 
-#modalTitle{
-    text-align: center;
+.summary-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-button{
-    margin-top: 0;
-    background-color: green;
-    color: #fff;
-    padding: 1em 1em;
-    border-radius: 0.2rem;
+.summary-row {
+  padding: 0.75rem 1rem;
+  border-radius: var(--tiflo-control-radius);
+  border: 1px solid var(--tiflo-color-border);
+  background-color: var(--tiflo-color-bg);
+
+  dt {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tiflo-color-accent);
+    margin-bottom: 0.25rem;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--tiflo-color-text);
+  }
 }
 
-.danger{
-    background-color: red;
+.modal-actions {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
 }

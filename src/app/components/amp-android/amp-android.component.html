@@ -1,19 +1,18 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="aplicaciones">Aplicaciones</ion-select-option>
-      <ion-select-option value="configuracion">Configuración</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="aplicaciones">Aplicaciones</option>
+    <option value="configuracion">Configuración</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       La aplicación Big Font no funciona correctamente.
     </summary>
     <div class="txt-content">
@@ -23,8 +22,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Configurar el teclado de Android para que diga la tecla que se pulsa sin tener el lector de pantalla activado.
     </summary>
     <div class="txt-content">
@@ -44,8 +43,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Al activar la ampliación en un móvil android One Plus, la ampliación no permite llegar al dock. Tampoco permite llegar a la parte inferior en whatsapp y aplicaciones.
     </summary>
     <div class="txt-content">

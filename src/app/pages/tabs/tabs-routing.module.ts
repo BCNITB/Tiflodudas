@@ -44,6 +44,14 @@ const routes: Routes = [
         loadChildren: () => import('../accesibilidad/accesibilidad.module').then( m => m.AccesibilidadPageModule)
       },
       {
+        path: 'keyboard-shortcuts',
+        loadChildren: () => import('../keyboard-shortcuts/keyboard-shortcuts.module').then( m => m.KeyboardShortcutsPageModule)
+      },
+      {
+        path: 'accessibility-statement',
+        loadChildren: () => import('../accessibility-statement/accessibility-statement.module').then( m => m.AccessibilityStatementPageModule)
+      },
+      {
         path: 'settings',
         loadChildren: () => import('../settings/settings.module').then( m => m.SettingsPageModule)
       },

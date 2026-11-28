@@ -1,82 +1,93 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
+      <ion-menu-button class="focus" autoHide="false" aria-label="Abrir menú principal"></ion-menu-button>
     </ion-buttons>
     <ion-buttons slot="end">
-      <!-- TODO ADMIN USER -->
       <ion-button (click)="logout()" aria-label="Cerrar sesión" *ngIf="logged === 'connected'" fill="clear">
-        <ion-icon name="log-out-outline" aria-hidden="true" slot="icon-only"></ion-icon>
+        <ion-icon name="log-out-outline" aria-hidden="true" slot="start"></ion-icon>
+        <span>Salir</span>
       </ion-button>
     </ion-buttons>
-    <ion-title>Iniciar Sesión</ion-title>
+    <ion-title>Área Personal</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Iniciar Sesión</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="page-container">
+    <header class="page-header">
+      <h1>{{ logged === 'connected' ? 'Panel de administración' : 'Área Personal' }}</h1>
+      <p class="page-intro">
+        Para iniciar sesión debes estar registrado como administrador de la aplicación. Si eres administrador podrás editar entradas y crear nuevas; si no lo eres, puedes consultar y enviar dudas o aportar soluciones desde el menú principal.
+      </p>
+    </header>
 
-  <p>
-    Para poder iniciar sesión debes de estar registrado como administrador de la apliación.
-  </p>
-  <p>
-    Si eres administrados podrás modificar las entradas y crear nuevas. Si no eres administrador podrás realizar consultas
-    y enviar dudas, así como colaborar con las consultas aún no solucionadas o aportar nuevas soluciones.
-  </p>
+    <!-- Acceso para administradores -->
+    <section class="tiflo-card" *ngIf="logged === 'no connected'" aria-labelledby="login-card-title">
+      <h2 id="login-card-title">Iniciar sesión</h2>
+      <app-acces></app-acces>
+    </section>
 
-  <!-- TODO: ADMIN USER -->
-  <app-acces *ngIf="logged === 'no connected'"></app-acces>
+    <!-- Panel de administrador conectado -->
+    <div *ngIf="logged === 'connected'" class="admin-dashboard">
+      <section class="tiflo-card" aria-labelledby="admin-summary-title">
+        <h2 id="admin-summary-title">Resumen de revisiones pendientes</h2>
 
-  <!-- TODO: ADMIN USER -->
-  <div *ngIf="logged === 'connected'">
-   
-    <app-register></app-register>
-    
-    <p *ngIf="count === 0">
-      No hay soluciones propuestas.
-    </p>
-    <p *ngIf="count > 0">
-      Hay {{ count }} 
-      <span *ngIf="count > 1">soluciones proupuestas.</span>
-      <span *ngIf="count === 1">solución proupuesta.</span> 
-      para revisar.
-    </p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="badge-status" [ngClass]="count > 0 ? 'badge-pendiente' : 'badge-operativa'">
+              {{ count }}
+            </span>
+            <p>
+              <ng-container *ngIf="count === 0">No hay soluciones propuestas.</ng-container>
+              <ng-container *ngIf="count === 1">1 solución propuesta para revisar.</ng-container>
+              <ng-container *ngIf="count > 1">{{ count }} soluciones propuestas para revisar.</ng-container>
+            </p>
+            <button type="button" class="btn-primary" (click)="seeSol(1)" *ngIf="count > 0">
+              {{ count === 1 ? 'Ver propuesta' : 'Ver propuestas' }}
+            </button>
+          </div>
 
-    <p *ngIf="countNew === 0">
-      No hay nuevas aportaciones.
-    </p>
-    <p *ngIf="countNew > 0">
-      Hay {{ countNew }} 
-      <span *ngIf="countNew > 1">nuevas aportaciones.</span>
-      <span *ngIf="countNew === 1">nueva aportación.</span> 
-      para revisar.
-    </p>
+          <div class="stat-box">
+            <span class="badge-status" [ngClass]="countNew > 0 ? 'badge-pendiente' : 'badge-operativa'">
+              {{ countNew }}
+            </span>
+            <p>
+              <ng-container *ngIf="countNew === 0">No hay nuevas aportaciones.</ng-container>
+              <ng-container *ngIf="countNew === 1">1 nueva aportación para revisar.</ng-container>
+              <ng-container *ngIf="countNew > 1">{{ countNew }} nuevas aportaciones para revisar.</ng-container>
+            </p>
+            <button type="button" class="btn-primary" (click)="seeSol(2)" *ngIf="countNew > 0">
+              {{ countNew === 1 ? 'Ver aportación' : 'Ver aportaciones' }}
+            </button>
+          </div>
 
-    <p *ngIf="countContact === 0">
-      No hay mensajes nuevos.
-    </p>
-    <p *ngIf="countContact > 0">
-      Hay {{ countContact }} 
-      <span *ngIf="countContact > 1">mensjes nuevos.</span>
-      <span *ngIf="countContact === 1">mensaje nuevo.</span> 
-      para revisar.
-    </p>
+          <div class="stat-box">
+            <span class="badge-status" [ngClass]="countContact > 0 ? 'badge-pendiente' : 'badge-operativa'">
+              {{ countContact }}
+            </span>
+            <p>
+              <ng-container *ngIf="countContact === 0">No hay mensajes nuevos.</ng-container>
+              <ng-container *ngIf="countContact === 1">1 mensaje nuevo para revisar.</ng-container>
+              <ng-container *ngIf="countContact > 1">{{ countContact }} mensajes nuevos para revisar.</ng-container>
+            </p>
+            <button type="button" class="btn-primary" (click)="seeSol(3)" *ngIf="countContact > 0">
+              {{ countContact === 1 ? 'Ver mensaje' : 'Ver mensajes' }}
+            </button>
+          </div>
+        </div>
 
-    <div class="flex-container">
-      <button (click)="seeSol(1)" *ngIf="count === 1">Ver Propuesta</button>
-      <button (click)="seeSol(1)" *ngIf="count > 1">Ver Propuestas</button>
+        <div class="flex-container admin-actions">
+          <a routerLink="/tabs/new-entry/admin" class="btn-primary action-link" id="new">
+            Nueva entrada
+          </a>
+        </div>
+      </section>
 
-      <button (click)="seeSol(2)" *ngIf="countNew === 1">Ver Aportación</button>
-      <button (click)="seeSol(2)" *ngIf="countNew > 1">Ver Aportaciones</button>
-
-      <button (click)="seeSol(3)" *ngIf="countContact === 1">Ver Mensje</button>
-      <button (click)="seeSol(3)" *ngIf="countContact > 1">Ver Mensajes</button>
-
-      <button routerLink="../new-entry/admin" id="new">Nueva Entrada</button>
+      <section class="tiflo-card" aria-labelledby="register-admin-title">
+        <h2 id="register-admin-title">Gestión de administradores</h2>
+        <app-register></app-register>
+      </section>
     </div>
   </div>
 </ion-content>

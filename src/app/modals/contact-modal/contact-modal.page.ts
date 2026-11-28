@@ -67,7 +67,7 @@ export class ContactModalPage implements OnInit {
     const response = await this.itemSrvc.addItem(this.formItem.value);
 
     this.interactionSrvc.presentToast('Mensaje enviado de forma satisfactoria.', 2000);
-    this.navCtrl.navigateForward('/index');
+    this.navCtrl.navigateForward('/tabs/index');
 
     this.dismiss();
   }

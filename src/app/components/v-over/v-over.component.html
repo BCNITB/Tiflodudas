@@ -1,31 +1,30 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="aplicaciones">Aplicaciones</ion-select-option>
-      <ion-select-option value="configuracion">Configuración</ion-select-option>
-      <ion-select-option value="cookies">Cookies</ion-select-option>
-      <ion-select-option value="correo">Correo Electrónico</ion-select-option>
-      <ion-select-option value="gestos">Gestos/Comandos</ion-select-option>
-      <ion-select-option value="gold">Gestor <abbr title="Organización Nacional Ciegos Españoles">ONCE</abbr> Libros Digitales</ion-select-option>
-      <ion-select-option value="icloud">iCloud</ion-select-option>
-      <ion-select-option value="ipad">iPad</ion-select-option>
-      <ion-select-option value="llamadas">Llamadas</ion-select-option>
-      <ion-select-option value="macbook">Mac</ion-select-option>
-      <ion-select-option value="portalonce">PortalONCE</ion-select-option>
-      <ion-select-option value="siri">Siri</ion-select-option>
-      <ion-select-option value="vincular">Vincular</ion-select-option>
-      <ion-select-option value="whatsapp">WhatsApp</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="aplicaciones">Aplicaciones</option>
+    <option value="configuracion">Configuración</option>
+    <option value="cookies">Cookies</option>
+    <option value="correo">Correo Electrónico</option>
+    <option value="gestos">Gestos/Comandos</option>
+    <option value="gold">Gestor <abbr title="Organización Nacional Ciegos Españoles">ONCE</abbr> Libros Digitales</option>
+    <option value="icloud">iCloud</option>
+    <option value="ipad">iPad</option>
+    <option value="llamadas">Llamadas</option>
+    <option value="macbook">Mac</option>
+    <option value="portalonce">PortalONCE</option>
+    <option value="siri">Siri</option>
+    <option value="vincular">Vincular</option>
+    <option value="whatsapp">WhatsApp</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='vincular'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='vincular'">
+    <summary>
       El iPhone no detecta la línea Braille.
     </summary>
     <div class="txt-content">
@@ -35,8 +34,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='gestos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='gestos'">
+    <summary>
         El iphone no reconoce los flicks.
     </summary>
     <div class="txt-content">
@@ -46,8 +45,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
         Evitar que Voice Over diga: <b>pantalla bloqueada</b>.
     </summary>
     <div class="txt-content">
@@ -57,8 +56,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
         El iPhone no deja modificar la velocidad de la voz.
     </summary>
     <div class="txt-content">
@@ -68,8 +67,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
         El botón de dictado aparece atenuado, aunque puede activarse desde la línea braille.
     </summary>
     <div class="txt-content">
@@ -79,8 +78,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
         Al recibir una llamada y descolgar, si se separa el terminal de la oreja salta automáticamente el altavoz.
     </summary>
     <div class="txt-content">
@@ -97,8 +96,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
         Cuando se consulta una notificación y entra una llamada o un mensaje, el nuevo elemento se superpone al antiguo.
     </summary>
     <div class="txt-content">
@@ -124,8 +123,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='ipad'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='ipad'">
+    <summary>
       Conectar por acceso remoto con un iPad.
     </summary>
     <div class="txt-content">
@@ -139,8 +138,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='whatsapp'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='whatsapp'">
+    <summary>
       VoiceOver no verbaliza la letra al escribirla, ni la palabra cuando en 
       el rotor se seleccionan navegación por palabras para realizar una corrección (por ejemplo).
     </summary>
@@ -151,8 +150,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='potalonce'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='potalonce'">
+    <summary>
       No se puede utilizar la aplicación de PortalONCE.
     </summary>
     <div class="txt-content">
@@ -170,8 +169,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='gold'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='gold'">
+    <summary>
       VoiceOver tiene un mal funcionamiento al leer un libro, no responde a 
       los gestos o lo hace tarde y el terminal se sobrecalienta.
     </summary>
@@ -182,8 +181,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='gold'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='gold'">
+    <summary>
       Error en la aplicación con iPod touch; las listas de búsqueda salen vacías.
     </summary>
     <div class="txt-content">
@@ -193,8 +192,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       El teléfono vibra al realizar un flick.
     </summary>
     <div class="txt-content">
@@ -218,8 +217,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='siri'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='siri'">
+    <summary>
       Hay contactos que no aparecen en la agenda pero Siri si que los reconoce.
     </summary>
     <div class="txt-content">
@@ -229,8 +228,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='macbook' || category==='vincular'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='macbook' || category==='vincular'">
+    <summary>
       Como conectar un iPhone con un MAC sin utilizar iTunes.
     </summary>
     <div class="txt-content">
@@ -240,8 +239,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='cookies'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='cookies'">
+    <summary>
       Activar o desactivar cookies.
     </summary>
     <div class="txt-content">
@@ -250,17 +249,18 @@
       </p>
       <ol>
         <li>Borrar las cookies del teléfono.</li>
-        <li>Cerrar las multitareas de Safari.</li>
+        <li>Cerrar las multitareas de Safari.
         <ol>
           <li>Ajustes.</li>
           <li>Activar/Desactivar Cookies.</li>
         </ol>
+        </li>
       </ol>
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='icloud'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='icloud'">
+    <summary>
       Como gestionar el espacio de <span lang="en">iCloud.</span>.
     </summary>
     <div class="txt-content">
@@ -272,8 +272,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='vincular'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='vincular'">
+    <summary>
       El teléfono no se cuelga al pulsar dos veces con dos dedos.
     </summary>
     <div class="txt-content">
@@ -283,8 +283,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='correo'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='correo'">
+    <summary>
       No entran las notificaciones de correo nuevo.
     </summary>
     <div class="txt-content">
@@ -300,8 +300,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Como asignar un acceso a dictado.
     </summary>
     <div class="txt-content">
@@ -324,8 +324,8 @@
     </div>
   </details>
         
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='macbook'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='macbook'">
+    <summary>
       Ir a inicio y final del documento con un teclado de MacBook Pro.
     </summary>
     <div class="txt-content">
@@ -341,8 +341,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='vincular'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='vincular'">
+    <summary>
       Como conectar una línea Braille a un <span lang="en">Apple Watch</span>.
     </summary>
     <div class="txt-content">
@@ -352,8 +352,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='vincular'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='vincular'">
+    <summary>
       Como conectar una línea Braille a un <span lang="en">Apple Watch</span>.
     </summary>
     <div class="txt-content">
@@ -371,8 +371,8 @@
     </div>
   </details>
     
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='whatsapp'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='whatsapp'">
+    <summary>
       Evitar que VvoiceOver, en los grupos de WhassApp, diga: <b>información del contacto</b> al lado de cada mensaje.
     </summary>
     <div class="txt-content">
@@ -382,8 +382,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='imagenes'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='imagenes'">
+    <summary>
       VoiceOver no puede ver las fotos de la galería haciendo flick, las ve deslizando el dedo por la pantalla (rastreo).
     </summary>
     <div class="txt-content">
@@ -394,8 +394,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Si se trata de acceder a un enlace para unirse a una reunión de Zoom no resulta posible, no se abre la aplicación Zoom. 
       Si desactivas VoiceOver el enlace sí se abre. Si el enlace se le envía por correo electrónico, en el mismo iPhone, sí se 
       puede abrir estando VoiceOver activado.
@@ -411,8 +411,8 @@
     </div>
   </details>
       
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       VoiceOver verbaliza todos los signos de puntuación: Puntos, comas, dos puntos, <abbr title="etcétera">etc</abbr>. Y lo hace
       en cualquier lugar.
     </summary>
@@ -423,8 +423,8 @@
     </div>
   </details>
         
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Cómo obtener las teclas de función de un MarcBook Pro con TouchBar en un Windows cargado utlizando BoothCamp.
     </summary>
     <div class="txt-content">
@@ -442,8 +442,8 @@
     </div>
   </details>
           
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Hacer que VoiceOver hable más bajo mientras se tiene una conversación telefónica.
     </summary>
     <div class="txt-content">
@@ -460,8 +460,8 @@
     </div>
   </details>
         
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Al añadir un contacto con VoiceOver marcando el número, si se valuego a la opción de añadir contacto, la opción del 
       dictado se queda inhabilitada y no deja ni con pulsación mágica ni con el botón de dictado del teclado.
     </summary>
@@ -473,8 +473,8 @@
     </div>
   </details>
     
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       No se puede hacer un bizum con la app de la Caixa utilizando VoiceOver al estar oculto el botón <i>Continuar</i>.
     </summary>
     <div class="txt-content">
@@ -484,8 +484,8 @@
     </div>
   </details>
       
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Seleccionar un rango de fila o columna en una hoja de cálculo con VoiceOver en la aplicación hojas de Cálculo de Google.
     </summary>
     <div class="txt-content">
@@ -509,8 +509,8 @@
     </div>
   </details>
     
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       VoiceOver dice <i>muiriel</i> cuando debería decir <b>muriel</b>.
     </summary>
     <div class="txt-content">
@@ -524,8 +524,8 @@
     </div>
   </details>
           
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='aplicaciones'">
+    <summary>
       VoiceOver verbaliza el logo, otros, y la hora a la que le han enviado el audio de WhatsApp.
     </summary>
     <div class="txt-content">
@@ -535,8 +535,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='aplicaciones'">
+    <summary>
       Al pulsar el botón suprimir en WhatsappVoiceOver verbaliza: suprimir <b>feliz navidad</b>.
     </summary>
     <div class="txt-content">
@@ -547,8 +547,8 @@
     </div>
   </details>
           
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Lee de forma descoordinada la pantalla.
     </summary>
     <div class="txt-content">
@@ -566,8 +566,8 @@
     </div>
   </details>
     
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='macbook'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='macbook'">
+    <summary>
       Seleccionar un fragmento de texto de un <abbr title="Portable Document Format" lang="en">PDF</abbr>.
     </summary>
     <div class="txt-content">
@@ -577,8 +577,8 @@
     </div>
   </details>
           
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Al intentar escribir no se despliega el teclado para poder utilizarlo.
     </summary>
     <div class="txt-content">
@@ -594,8 +594,8 @@
     </div>
   </details>
     
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       La asistencia remota con TeamViewer a un iPhone finaliza en un minuto.
     </summary>
     <div class="txt-content">
@@ -606,8 +606,8 @@
     </div>
 </details>
       
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='gestos' || category==='macbook'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='gestos' || category==='macbook'">
+    <summary>
       Comando para activar o desactivar el habla de VoiceOver en un Mac.
     </summary>
     <div class="txt-content">
@@ -630,8 +630,8 @@
     </div>
   </details>
     
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='portalonce'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='portalonce'">
+    <summary>
       No se puede utilizar la aplicación de PortalONCE.
     </summary>
     <div class="txt-content">
@@ -649,8 +649,8 @@
     </div>
   </details>
     
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Aplicación de firma digital accesible para lectores de pantalla.
     </summary>
     <div class="txt-content">
@@ -666,8 +666,8 @@
     </div>
 </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrpnico'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrpnico'">
+    <summary>
       Configuración para que el gestor de correoa Thunderbird sea más accesible.
     </summary>
     <div class="txt-content">
@@ -685,7 +685,6 @@
         </li>
         <li>
           En Herramientas > Ajustes (pueden ser <i>preferences</i> dependiendo de la versión instalada) hacer lo siguiente:
-        </li>
         <ul>
           <li>
             Pestaña <i>General</i>, desmarcar la opción <i>Al iniciarse Thunderbird, mostrar la página de inicio en el área 
@@ -699,6 +698,7 @@
           <li>
             Cerrar la ventana de <i>Ajustes</i> con <abbr title="Control">CTRL</abbr> + W para cerrar y guardar las modificaciones.
         </ul>
+        </li>
         <li>
           Tras crear un mensaje nuevo, enviar con <abbr title="Control">CTRL</abbr> <abbr title="más">+</abbr> Intro” y marco la casilla de “No mostrar más este mensaje” para que no me lo solicite en ocasiones sucesivas.
         </li>
@@ -706,8 +706,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrpnico'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrpnico'">
+    <summary>
       No se puede saltar de contenedor realizando un flick con un dedo.
     </summary>
     <div class="txt-content">
@@ -726,8 +726,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='gestos' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='gestos' || category==='configuracion'">
+    <summary>
       El teléfono no se cuelga al pulsar dos veces con dos dedos.
     </summary>
     <div class="txt-content">
@@ -737,8 +737,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='gestos' || category==='llamadas'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='gestos' || category==='llamadas'">
+    <summary>
       VoiceOver habla durante una llamada y no deja escuchar a la otra persona.
     </summary>
     <div class="txt-content">

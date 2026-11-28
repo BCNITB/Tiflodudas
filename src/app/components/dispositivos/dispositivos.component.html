@@ -1,15 +1,14 @@
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="cajeros">Cajeros Automáticos</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="cajeros">Cajeros Automáticos</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" *ngIf="category==='all' || category==='outlook'" role="listitem">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='outlook'">
+    <summary>
       Como activar la accesibilidad de los cajeros automáticos de CaixaBank.
     </summary>
     <div class="txt-content">

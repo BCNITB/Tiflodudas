@@ -1,74 +1,143 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
-    </ion-buttons>  
-    <ion-title>Formulario de contacto</ion-title>
+      <ion-menu-button class="focus" autoHide="false" aria-label="Abrir menú principal"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Contacto</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Formulario de contacto</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-container">
+    <header class="page-header">
+      <h1>Formulario de contacto</h1>
+      <p class="page-intro">
+        Si tienes alguna duda sobre el uso del sitio web o de la aplicación, o alguna sugerencia sobre su accesibilidad o contenidos, rellena el siguiente formulario y te responderemos a la mayor brevedad.
+      </p>
+      <p class="page-intro">
+        Los campos marcados con asterisco (<abbr title="obligatorio">*</abbr>) son obligatorios.
+      </p>
+    </header>
 
-  <p class="only-web">
-    Si tiene alguna duda sobre el uso del sitio web, o tiene alguna queja sobre la accesiblidad o sobre alguna 
-    sección del sitio web, por favor rellene el siguiente formulario y se le responderá con la mayor brevedad posible. 
-  </p>
+    <form [formGroup]="formItem" (ngSubmit)="onSubmit()" novalidate>
+      <!-- Resumen de errores accesible -->
+      <div
+        *ngIf="submitAttempted && formItem.invalid"
+        class="error-summary"
+        role="group"
+        tabindex="-1"
+        aria-labelledby="contact-error-summary-title"
+      >
+        <h2 id="contact-error-summary-title">Revisa los siguientes campos</h2>
+        <ul>
+          <li *ngIf="formItem.get('mail')?.invalid">
+            <a href="#mail" (click)="focusField($event, 'mail')">Introduce una dirección de correo electrónico válida.</a>
+          </li>
+          <li *ngIf="formItem.get('msg')?.invalid">
+            <a href="#msg" (click)="focusField($event, 'msg')">Escribe tu consulta con al menos 5 caracteres.</a>
+          </li>
+          <li *ngIf="formItem.get('consent')?.invalid">
+            <a href="#consent-checkbox" (click)="focusField($event, 'consent-checkbox')">Acepta el tratamiento de datos para poder enviar el mensaje.</a>
+          </li>
+        </ul>
+      </div>
 
-  <p class="only-phone">
-    Si tiene alguna duda sobre el uso de la aplicación, o tiene alguna queja sobre la accesiblidad o sobre alguna 
-    sección de la aplicación, por favor rellene el siguiente formulario y se le responderá con la mayor brevedad posible. 
-  </p>
-
-  <form [formGroup]="formItem" (submit)="onSubmit()">
-    <ion-list>
-      <ion-item>
-        <ion-label for="mail" position="floating">
-          Corrreo electrónico<abbr title="Campo obligatorio">*</abbr>
-        </ion-label>
-        
-        <ion-input type="email" formControlName="mail" id="mail" name="mail"
-        placeholder="John@Doe.com" required class="txt" (keyup)="onKey($event, 1)" aria-describedby="comment01"></ion-input> 
-        <div>
-          <span>{{ counter1 }}/150</span>
-          <span *ngIf="formItem.invalid && formItem.touched" id="comment01">Introduce una dirección válida.</span>
+      <div class="tiflo-card form-card">
+        <div class="form-field">
+          <label for="mail" class="field-label">
+            Correo electrónico <abbr title="Campo obligatorio">*</abbr>
+          </label>
+          <input
+            type="email"
+            formControlName="mail"
+            id="mail"
+            name="mail"
+            class="input-bordered"
+            placeholder="ejemplo@correo.com"
+            required
+            maxlength="150"
+            autocomplete="email"
+            aria-describedby="contact-mail-hint contact-mail-error"
+            [attr.aria-invalid]="formItem.get('mail')?.invalid && (formItem.get('mail')?.touched || submitAttempted)"
+            (input)="updateCounter(1, $any($event.target).value)"
+          />
+          <div class="field-info">
+            <span id="contact-mail-hint">Formato válido: nombre&#64;dominio.com</span>
+            <span>{{ counter1 }}/150</span>
+          </div>
+          <span
+            *ngIf="formItem.get('mail')?.invalid && (formItem.get('mail')?.touched || submitAttempted)"
+            id="contact-mail-error"
+            class="error-msg"
+            role="alert"
+          >
+            Introduce una dirección de correo electrónico válida.
+          </span>
         </div>
-      </ion-item>
 
-      <ion-item>
-        <ion-label for="msg" position="floating">
-          Consulta<abbr title="Campo obligatorio">*</abbr>
-        </ion-label>
-
-        <ion-textarea formControlName="msg" id="msg" name="msg"
-         (keyup)="onKey($event, 2)" class="txt" aria-describedby="comment02"></ion-textarea>
-        <div>
-          <span>{{ counter2 }}</span>
-          <span *ngIf="formItem.invalid && counter2 < 5 && formItem.touched" id="comment02">La longitud mínima es de 5 caracteres</span>
+        <div class="form-field">
+          <label for="msg" class="field-label">
+            Consulta <abbr title="Campo obligatorio">*</abbr>
+          </label>
+          <textarea
+            formControlName="msg"
+            id="msg"
+            name="msg"
+            rows="5"
+            class="input-bordered"
+            placeholder="Escribe aquí tu duda o sugerencia..."
+            required
+            maxlength="1500"
+            aria-describedby="contact-msg-hint contact-msg-error"
+            [attr.aria-invalid]="formItem.get('msg')?.invalid && (formItem.get('msg')?.touched || submitAttempted)"
+            (input)="updateCounter(2, $any($event.target).value)"
+          ></textarea>
+          <div class="field-info">
+            <span id="contact-msg-hint">Mínimo 5 caracteres.</span>
+            <span>{{ counter2 }}/1500</span>
+          </div>
+          <span
+            *ngIf="formItem.get('msg')?.invalid && (formItem.get('msg')?.touched || submitAttempted)"
+            id="contact-msg-error"
+            class="error-msg"
+            role="alert"
+          >
+            La longitud mínima es de 5 caracteres.
+          </span>
         </div>
-      </ion-item>
-    
-      <ion-item>
-        <ion-label for="consent-checkbox" class="ion-text-wrap">
-          Consiento el tratamiento del uso de los datos según la 
-          <a>
-            Política de Privacidad
-          </a>.
-        </ion-label>
-        <ion-checkbox id="consent-checkbox" slot="start" formControlName="consent"></ion-checkbox>
-      </ion-item>
-    </ion-list>
-  
-    <ion-row>
-      <ion-col class="flex-container">
-        <button class="felx-item" type="submit" name="submit" [disabled]="formItem.invalid" id="success">Enviar</button>
-        <button type="reset" class="danger"  id="reset">Borrar</button>
-        <button type="cancelar" id="cancel" routerLink="/index" >Cancelar</button>
-      </ion-col>
-    </ion-row>
-  </form>
+
+        <div class="form-field checkbox-field">
+          <div class="checkbox-row">
+            <input
+              type="checkbox"
+              id="consent-checkbox"
+              name="consent"
+              formControlName="consent"
+              required
+              aria-describedby="contact-consent-error"
+              [attr.aria-invalid]="formItem.get('consent')?.invalid && (formItem.get('consent')?.touched || submitAttempted)"
+            />
+            <label for="consent-checkbox">
+              Consiento el tratamiento de los datos enviados exclusivamente para responder a esta consulta.
+              <abbr title="Campo obligatorio">*</abbr>
+            </label>
+          </div>
+          <span
+            *ngIf="formItem.get('consent')?.invalid && (formItem.get('consent')?.touched || submitAttempted)"
+            id="contact-consent-error"
+            class="error-msg"
+            role="alert"
+          >
+            Debes aceptar el consentimiento para continuar.
+          </span>
+        </div>
+
+        <div class="flex-container form-actions">
+          <button type="submit" name="submit" class="btn-primary" id="success">Enviar</button>
+          <button type="button" class="btn-danger" id="reset" (click)="onReset()">Borrar</button>
+          <a routerLink="/tabs/index" class="btn-secondary action-link" id="cancel">Cancelar</a>
+        </div>
+      </div>
+    </form>
+  </div>
 </ion-content>

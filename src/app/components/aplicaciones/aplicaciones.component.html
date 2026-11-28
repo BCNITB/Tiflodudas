@@ -1,17 +1,16 @@
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="atajo">Atajos de teclado</ion-select-option>
-      <ion-select-option value="outlook">Outlook</ion-select-option>
-      <ion-select-option value="word">Word</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="atajo">Atajos de teclado</option>
+    <option value="outlook">Outlook</option>
+    <option value="word">Word</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" *ngIf="category==='all' || category==='outlook'" role="listitem">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='outlook'">
+    <summary>
       Outlook da el siguiente error: <b>Error de archivo en el convertidor Valores separados por comas al inicializar un convertidor para generar la información de campo.
         Compruebe que dispone del archivo correcto, que tiene permisos para abrirlo y que no está abierto en otro programa</b>.
     </summary>
@@ -25,8 +24,8 @@
       </div>
   </details>
 
-  <details name="category" *ngIf="category==='all' || category==='word'" role="listitem">>
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='word'">
+    <summary>
       Multicobra no desbrailla de forma correcta.
     </summary>
     <div class="txt-content">
@@ -36,8 +35,8 @@
     </div>
   </details>
 
-  <details name="category" *ngIf="category==='all' || category==='atajo'" role="listitem">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='atajo'">
+    <summary>
       El atajo está capturado por AMD. Para desactivarlo hay que entrar en AMD Softawre, ir a la pestaña Ataajos de Teclado, seleccionar el atajo Control + Shift + L y pulsar suprimir.
     </summary>
     <div class="txt-content">

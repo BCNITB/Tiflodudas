@@ -1,4 +1,7 @@
 <ion-app>
+  <!-- Región viva para anuncios globales de teclado/tema -->
+  <div class="sr-only" aria-live="polite" aria-atomic="true">{{ liveAnnouncement }}</div>
+
   <!-- Enlace accesible de salto al contenido -->
   <a href="#main-content" class="skip-link" (click)="skipToContent($event)">Saltar al contenido principal</a>
 
@@ -9,9 +12,8 @@
     <ion-menu 
       contentId="main-content" 
       menuId="main-menu" 
-      side="start"
-      role="navigation" 
       aria-label="Menú principal"
+      side="start"
       (ionDidOpen)="onMenuOpened()"
       (ionDidClose)="onMenuClosed()"
       (keydown)="handleMenuKeydown($event)">
@@ -35,7 +37,7 @@
 
       <!-- Contenido y Enlaces de Navegación -->
       <ion-content class="menu-content" id="menu-content-scroll">
-        <nav aria-label="Menú principal" class="menu-nav-container">
+        <div class="menu-nav-container">
 
           <!-- GRUPO 1: Tiflodudas -->
           <div class="menu-group">
@@ -168,7 +170,7 @@
               </li>
             </ul>
           </div>
-        </nav>
+        </div>
       </ion-content>
     </ion-menu>
 

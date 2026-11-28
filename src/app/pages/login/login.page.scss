@@ -1,41 +1,70 @@
-button{
-    margin-top: 0;
-    background-color: green;
-    color: #fff;
-    padding: 1em 1em;
-    border-radius: 0.2rem;
-}
+.page-header {
+  margin-bottom: 1.25rem;
 
-.danger{
-    background-color: red;
-    color: #fff;
-}
-
-.flex-form{
-    margin-top: 1em;
-    margin-bottom: 1em;
-    margin-left: 15vw;
-    margin-right: 15vw;
-
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    align-content: space-around;
-}
-
-.flex-container{
-    margin-left: 15vw;
-    margin-right: 15vw;
-}
-
-@media (max-width: 800px) {
-    .flex-container{
-        margin-left: 2vw;
-        margin-right: 2vw;
-    }
-
-    #new{
-        margin-top: 2em;
-    }
+  h1 {
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
   }
+
+  .page-intro {
+    color: var(--tiflo-color-text-secondary);
+    margin-bottom: 0;
+  }
+}
+
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.stat-box {
+  padding: 1rem;
+  border-radius: var(--tiflo-control-radius);
+  border: 1px solid var(--tiflo-color-border);
+  background-color: var(--tiflo-color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+.admin-actions {
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+}
+
+a.action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tiflo-control-height);
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--tiflo-control-radius);
+  background-color: var(--tiflo-color-amber);
+  color: #14213D;
+
+  &:hover {
+    background-color: var(--tiflo-color-amber-hover);
+  }
+}

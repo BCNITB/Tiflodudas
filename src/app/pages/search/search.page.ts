@@ -1,14 +1,10 @@
-import { Component, OnInit, Injector } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NavController } from '@ionic/angular';
 import { Title } from '@angular/platform-browser';
 
 import { Items } from 'src/app/interfaces/items';
 import { ItemService } from 'src/app/services/item.service';
-
-import { PipesModule } from 'src/app/pipes/pipes.module';
-
 import { SearchService } from 'src/app/services/search.service';
-import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-search',
@@ -31,19 +27,19 @@ export class SearchPage implements OnInit {
     private itemSrvc: ItemService,
     private navCtrl: NavController,
   ) {
-    this.title.setTitle('Tiflodudas | Búsqueda');
+    this.title.setTitle('Buscar en base de datos — Tiflodudas');
   }
 
   ngOnInit() {
     this.itemSrvc.getItems().subscribe(items => {
       this.items = items;
-      this.filteredItems = items;
+      this.onSearch();
     });
   }
 
   onSearch() {
     const terms = this.searchValue.toLowerCase().split(' ').filter(t => t.trim() !== '');
-    this.page = 0; 
+    this.page = 0;
     if (terms.length === 0) {
       this.filteredItems = this.items;
       this.resultsCount = this.filteredItems.length;
@@ -56,9 +52,20 @@ export class SearchPage implements OnInit {
     this.resultsCount = this.filteredItems.length;
   }
 
-  get pagedItems() {
+  clearSearch() {
+    this.searchValue = '';
+    this.onSearch();
+    // El botón «Limpiar» desaparece: el foco vuelve al campo
+    document.getElementById('search-input')?.focus();
+  }
+
+  get pagedItems(): Items[] {
     const start = this.page * this.pageSize;
     return this.filteredItems.slice(start, start + this.pageSize);
+  }
+
+  get totalPages(): number {
+    return Math.max(1, Math.ceil(this.resultsCount / this.pageSize));
   }
 
   nextPage() {
@@ -73,11 +80,11 @@ export class SearchPage implements OnInit {
     }
   }
 
-  show(page: any){
-    this.navCtrl.navigateForward('/details/'+page);
+  show(page: any) {
+    this.navCtrl.navigateForward('/details/' + page);
   }
 
-  trackByFn(index: number, item: Items): string {
+  trackByFn(_: number, item: Items): string {
     return String(item.id);
   }
 }

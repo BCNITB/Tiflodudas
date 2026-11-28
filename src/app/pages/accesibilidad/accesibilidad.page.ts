@@ -9,7 +9,7 @@ import { Title } from '@angular/platform-browser';
 export class AccesibilidadPage implements OnInit {
 
   constructor(private title: Title) {
-    title.setTitle('Tiflodudas | Accesibilidad');
+    title.setTitle('Accesibilidad — Tiflodudas');
    }
 
   ngOnInit() {

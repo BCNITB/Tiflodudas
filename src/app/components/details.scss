@@ -1,24 +1,44 @@
-details[open] {
-    font-weight: 600;
-    background-color: var(--ion-item-background);
-}
+/* ==========================================================================
+   Estilos compartidos para acordeones de dudas resueltas (<details>)
+   ========================================================================== */
 
 details {
-    margin-bottom: 0.5em;
-    padding: 0.5em;
-    border-radius: 0.2rem;
-    border: solid 0.1rem;
-    border-color: #70b578;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  border-radius: var(--tiflo-control-radius);
+  border: 2px solid var(--tiflo-color-border);
+  background-color: var(--tiflo-color-bg);
+  color: var(--tiflo-color-text);
+  max-width: none;
+  transition: border-color 0.15s ease;
+
+  &[open] {
+    border-color: var(--tiflo-color-accent);
+    background-color: var(--tiflo-color-surface);
+  }
 }
 
 details summary {
-    font-weight: 400;
-    padding-top: 1em;
-    cursor: pointer;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  padding: 0.875rem 1rem;
+  min-height: var(--tiflo-touch-target-min);
+  cursor: pointer;
+  max-width: none;
+  color: var(--tiflo-color-text);
+  border-radius: calc(var(--tiflo-control-radius) - 2px);
+
+  &:hover {
+    background-color: var(--tiflo-color-hover-bg);
+  }
 }
 
 details .txt-content {
-    padding-left: 2em;
-    border-left: solid 0.25rem;
-    border-color: #70b578;
+  padding: 0.75rem 1.25rem 1rem;
+  margin: 0 0.75rem 0.75rem;
+  border-left: 4px solid var(--tiflo-color-accent);
+  font-weight: 400;
+  color: var(--tiflo-color-text);
 }
+

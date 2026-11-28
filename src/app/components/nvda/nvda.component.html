@@ -1,33 +1,32 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="aplicaciones">Aplicaciones</ion-select-option>
-      <ion-select-option value="complementos">Complementos</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="aplicaciones">Aplicaciones</option>
+    <option value="complementos">Complementos</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='complementos'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='complementos'">
+    <summary>
       Complemento para definiciones de la <abbr title="Real Academia Española">RAE</abbr>.
     </summary>
     <div class="txt-content">
       <p>
         Enlace de descarga de
-        <a href="https://nvda.es/2020/09/19/dle-checker/" title="C (se abre en una nueva pestaña)" target="_blank">
+        <a href="https://nvda.es/2020/09/19/dle-checker/" target="_blank">
           DLEChecker<span class="scr-only">(se abre en una nueva pestaña)</span>
         </a>.
       </p>
      </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       No se pueden leer archivos *.pdf que si se leen con Jaws.
     </summary>
     <div class="txt-content">
@@ -37,21 +36,21 @@
      </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='complementos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='complementos'">
+    <summary>
       Complemento para <abbr title="Editor Científico ONCE">Edico</abbr>.
     </summary>
     <div class="txt-content">
       <p>
-        Enlace de descarga del <a href="https://nvda.es/files/get.php?file=edico" title="C (se abre en una nueva pestaña)" target="_blank">
+        Enlace de descarga del <a href="https://nvda.es/files/get.php?file=edico" target="_blank">
           complemento para <abbr title="Editor Científico ONCE">Edico</abbr><span class="scr-only">(se abre en una nueva pestaña)</span>
         </a>.
       </p>
      </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Aplicación de firma digital accesible para lectores de pantalla.
     </summary>
     <div class="txt-content">
@@ -65,8 +64,8 @@
      </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrpnico'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrpnico'">
+    <summary>
       Configuración para que el gestor de correoa Thunderbird sea más accesible.
     </summary>
     <div class="txt-content">
@@ -84,7 +83,6 @@
         </li>
         <li>
           En Herramientas > Ajustes (pueden ser <i>preferences</i> dependiendo de la versión instalada) hacer lo siguiente:
-        </li>
         <ul>
           <li>
             Pestaña <i>General</i>, desmarcar la opción <i>Al iniciarse Thunderbird, mostrar la página de inicio en el área 
@@ -98,6 +96,7 @@
           <li>
             Cerrar la ventana de <i>Ajustes</i> con <abbr title="Control">CTRL</abbr> + W para cerrar y guardar las modificaciones.
         </ul>
+        </li>
         <li>
           Tras crear un mensaje nuevo, enviar con <abbr title="Control">CTRL</abbr> <abbr title="más">+</abbr> Intro” y marco la casilla de “No mostrar más este mensaje” para que no me lo solicite en ocasiones sucesivas.
         </li>

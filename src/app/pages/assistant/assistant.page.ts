@@ -71,7 +71,7 @@ export class AssistantPage implements OnInit {
       label: 'Mecanografía', 
       value: 'mecanografia', 
       url: 'https://notebooklm.google.com/notebook/934f91f3-0978-4cd6-87ec-b8758d53a56a',
-      icon: 'keyboard-outline',
+      icon: 'keypad-outline',
       description: 'Recursos y guías para el aprendizaje y perfeccionamiento de la mecanografía adaptada.'
     },
     { 
@@ -115,7 +115,7 @@ export class AssistantPage implements OnInit {
 
   openNotebook() {
     if (this.selectedOption) {
-      window.open(this.selectedOption.url, '_blank');
+      window.open(this.selectedOption.url, '_blank', 'noopener,noreferrer');
     }
   }
 

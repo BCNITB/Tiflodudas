@@ -1,18 +1,18 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="iphone">iPhone</ion-select-option>
-      <ion-select-option value="permisos">Permisos</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="iphone">iPhone</option>
+    <option value="permisos">Permisos</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='permisos' || category==='iphone'">
-      <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='permisos' || category==='iphone'">
+      <summary>
         La aplicación FichApp no tiene permisos en <abbr lang="en" title="iPhone Operative System">iOS</abbr>.
       </summary>
       <div class="txt-content">

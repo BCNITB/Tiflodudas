@@ -1,128 +1,180 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-menu-button class="focus"></ion-menu-button>
-    </ion-buttons>  
-    <!-- TODO: PHONE  ONLY -->
-  <!--
-    <ion-title>
-      Tiflodudas
-    </ion-title>
-  -->
+      <ion-menu-button class="focus" autoHide="false" aria-label="Abrir menú principal"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Inicio</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" role="main" class="ion-padding">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tiflodudas</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-container">
+    <!-- Hero Principal -->
+    <section class="tiflo-card hero-card" aria-labelledby="home-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="badge-status badge-operativa">Accesibilidad WCAG 2.2 AA</span>
+          <h1 id="home-title">Tiflodudas</h1>
+          <p class="hero-lead">
+            Referencia rápida y accesible para resolver dudas comunes sobre instalación, configuración y uso de herramientas de tiflotecnología.
+          </p>
 
-  <main>
-    <!-- TODO: ONLY WEB -->
-  <!---->
-    <h1>Tiflodudas</h1>
-  <!---->
-    <div id="img-container">
-      <img src="../../assets/image.png" alt="Android en una isla desértica rodeada de tiburones. El Andoid 
-      está buscando cobertura con un iPhone y detrás suyo hayn una gran Z con las letras sos escritas en braille."> 
-    </div>
-    
-    <article>
-      <h2>Novedades</h2>
-      <p>
-        En esta nueva versión de la aplicación se han añadido nuevas consultas y soluciones, se ha 
-        mejorado el diseño de la aplicación y se han corregido algunos errores. Además, se ha añadido la
-        seccion: Pregúntale a Tiflo IA. Esta sección está enlazada con diferentes cuadernos de Notebook
-        que contiene los manuales de aplicaciones y aparatps para poder realizar consultas y búsuqedas
-        mucho más rápidas ante posibles problemas cuyas solucioes no contiene la web.
-      </p>
-    </article>
-    <h2>¿Para qué sirve?</h2>
-    <p>
-      La presente aplicación web busca ser una referencia rápida para resolver algunos de los problemas más comunes que se han documentado durante la instalación o la 
-      ejecución de programas para facilitar la accesibilidad a diferentes aparatos:
-    </p>
-    <ul role="list">
-      <li role="listitem">Smartphones.</li>
-      <li role="listitem">Ordenadores.</li>
-      <li role="listitem">BlinsShells.</li>
-      <li role="listitem">Reproductores Daisy.</li>
-      <li role="listitem">Líneas braille.</li>
-      <li role="listitem">Etcétera.</li>
-    </ul>
-    
+          <div class="hero-actions" role="group" aria-label="Accesos principales">
+            <a routerLink="/tabs/consult" class="btn-primary action-link">
+              <ion-icon name="cube-outline" aria-hidden="true"></ion-icon>
+              <span>Consultar base de datos</span>
+            </a>
+            <a routerLink="/tabs/search" class="btn-secondary action-link">
+              <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+              <span>Buscar dudas</span>
+            </a>
+          </div>
+        </div>
 
-    <!-- TODO: ONLY WEB -->
-  <!---->
-    <article class="web">
-      <h2>Descarga de la <abbr title="aplicación">app</abbr></h2>
-      <p>
-        Si se quiere, se puede 
-        <a href="https://github.com/BCNITB/Tiflodudas/releases/download/v3.0.3/Tiflodudas.apk" 
-        target="_blank" aria-label="Descargar fichero apk de la aplicación para Android. Se abre en una pestaña nueva.">
-        descargar fichero apk de la aplicación para Android
-        </a> o <a href="https://github.com/BCNITB/Tiflodudas/releases/download/v3.0.3/Tiflodudas.aab" 
-        target="_blank" aria-label="Descargar fichero bundle de la aplicación para Android. Se abre en una pestaña nueva.">
-        descargar fichero bundle de la aplicación para Android
+        <div class="hero-media">
+          <img
+            src="../../assets/image.png"
+            alt="Ilustración de un androide en una isla desértica rodeada de tiburones buscando cobertura con un teléfono, junto a una Z con las letras SOS en braille."
+            class="hero-image"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Accesos Rápidos Secundarios -->
+    <section aria-labelledby="quick-access-heading" class="section-block">
+      <h2 id="quick-access-heading">¿Qué necesitas hacer hoy?</h2>
+      <div class="quick-grid">
+        <a routerLink="/tabs/consult" class="tiflo-card card-link quick-card">
+          <div class="quick-card-header">
+            <ion-icon name="cube-outline" aria-hidden="true" class="quick-icon"></ion-icon>
+            <h3>Explorar por dispositivo</h3>
+          </div>
+          <p>Accede a la base de datos organizada por categorías y consulta soluciones offline o documentadas.</p>
         </a>
-        para instalar la aplicación en un dispositivo de forma local. La versión actual de la aplicación es 
-        la 3.0.2 de octubre de 2025.
-      </p> 
-    </article> 
-    <!---->
 
-    <h2>Añadir a inicio</h2>
-    <p>
-      Al tratarse de una <span lang="en">Progressive Web Application</span> la página puede descargarse
-      en la pantalla de inicio de los terminales, tanto Android como <abbr lang="en" title="iPhone Operative System">
-      iOS</abbr>, y utilizarse como una aplicación nativa. Para ello, en Android se debe pulsar el menú de opciones del navegador y seleccionar
-      la opción <em>Añadir a pantalla de inicio</em>. En <abbr lang="en" title="iPhone Operative System">iOS</abbr>, 
-      se debe pulsar el botón de compartir y seleccionar la opción <em>Añadir a pantalla de inicio</em>.
-    </p>
+        <a routerLink="/tabs/search" class="tiflo-card card-link quick-card">
+          <div class="quick-card-header">
+            <ion-icon name="search-outline" aria-hidden="true" class="quick-icon"></ion-icon>
+            <h3>Buscar en todas las dudas</h3>
+          </div>
+          <p>Encuentra consultas resueltas y pendientes en tiempo real mediante palabras clave.</p>
+        </a>
 
-    <h2>¿Cómo funciona?</h2>
-    <p>
-      La aplicación dispone de una base de datos con diferentes consultas y sus soluciones. Estas consultas y soluciones
-      han sido aportadas por diferentes usuarios y revisadas por el equipo de desarrollo de la aplicación.
-    </p>  
-    <h3>¿Consultar o Buscar en la base de datos?</h3>
-    <p>
-      Tanto en la parte inferior de esta página como en el menú lateral existen dos opciones: Consultar la Base de Datos y 
-      Buscar en la Base de Datos. El comportamiento de dichas opciones es diferente.
-    </p>
+        <a routerLink="/tabs/assistant" class="tiflo-card card-link quick-card">
+          <div class="quick-card-header">
+            <ion-icon name="bulb-outline" aria-hidden="true" class="quick-icon"></ion-icon>
+            <h3>Preguntar a Tiflo IA</h3>
+          </div>
+          <p>Consulta cuadernos de NotebookLM con manuales oficiales de aplicaciones y dispositivos.</p>
+        </a>
 
-    <ul>
-      <li>
-        <b>Consultar la Base de Datos</b>: En este apartado se muestra la Base de datos entera, pero de forma local (si se ha 
-        descargado la aplicación) o mediante código <abbr title="Hypertext Markup Language">HTML</abbr> las consultas solucionadas.
-      </li>
-      <li>
-        <b>Buscar en la Base de Datos</b>: En esta apartado se muestran todas las consultas, con o sin solución desde una base de datos, y
-        sólo estarán disponibles si hay acceso a internet.
-      </li>
-    </ul>
-    <p>
-      La idea es actualizar la base de datos de forma bisemanal o mensual (dependiendo de las nuevas aportaciones), y actualizar la aplicación
-      cada seis meses (dependiendo de las aportaciones), para que las soluciones estén disponibles en la aplicación de forma local
-      y sin necesidad de acceder a internet.
-    </p>
-    
-    <h2>Diferentes apartados</h2>
-    <p>
-      Mediante el menú lateral podemos acceder a los diferentes componentes de la página:
-    </p>
-    <ul role="list">
-      <li role="listitem">Consultar incidencias.</li>
-      <li role="listitem">Buscador de incidencias.</li>
-      <li role="listitem">Enviar<span aria-hidden="true">/</span>Resolver incidencia.</li>
-      <li role="listitem">Enviar incidencias con su solución.</li>
-    </ul>
+        <a routerLink="/tabs/new-entry/colaboración" class="tiflo-card card-link quick-card">
+          <div class="quick-card-header">
+            <ion-icon name="send-outline" aria-hidden="true" class="quick-icon"></ion-icon>
+            <h3>Enviar una consulta</h3>
+          </div>
+          <p>Comparte una nueva duda o aporta una solución para ayudar a otros usuarios.</p>
+        </a>
+      </div>
+    </section>
 
-    <div class="flex-container">
-      <button routerLink="/consult">Consultar la Base de Datos</button>
-      <button routerLink="/search">Buscar en la Base de Datos</button>
+    <!-- Novedades y Propósito -->
+    <div class="info-columns">
+      <article class="tiflo-card" aria-labelledby="news-heading">
+        <h2 id="news-heading">Novedades</h2>
+        <p>
+          En esta versión se ha renovado el diseño con foco en la accesibilidad WCAG 2.2 AA, se han añadido nuevas consultas y soluciones y se han corregido errores.
+        </p>
+        <p>
+          Además, dispones de la sección <strong>Preguntar a Tiflo IA</strong>, enlazada con cuadernos de NotebookLM que recopilan manuales de aplicaciones y aparatos para agilizar tus búsquedas cuando una solución aún no está en la web.
+        </p>
+      </article>
+
+      <section class="tiflo-card" aria-labelledby="purpose-heading">
+        <h2 id="purpose-heading">¿Para qué sirve?</h2>
+        <p>
+          Esta aplicación web busca ser una guía práctica ante problemas frecuentes durante la instalación o el uso de tecnologías de apoyo en:
+        </p>
+        <ul class="styled-list">
+          <li>Smartphones y tabletas.</li>
+          <li>Ordenadores.</li>
+          <li>BlindShells.</li>
+          <li>Reproductores <abbr title="Digital Accessible Information System" lang="en">DAISY</abbr>.</li>
+          <li>Líneas y anotadores braille.</li>
+          <li>Software específico y utilidades.</li>
+        </ul>
+      </section>
     </div>
-  </main>
+
+    <!-- Cómo funciona: Consultar vs Buscar -->
+    <section class="tiflo-card" aria-labelledby="how-it-works-heading">
+      <h2 id="how-it-works-heading">¿Cómo funciona?</h2>
+      <p>
+        Las consultas y soluciones han sido aportadas por usuarios y revisadas por el equipo de desarrollo. Puedes elegir entre dos modos de acceso:
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h3>Consultar la base de datos</h3>
+          <p>
+            Muestra las categorías y fichas integradas en <abbr title="Hypertext Markup Language" lang="en">HTML</abbr> para consultar las dudas resueltas incluso de forma local sin conexión, junto con las dudas pendientes de la base de datos.
+          </p>
+        </div>
+        <div class="compare-box">
+          <h3>Buscar en la base de datos</h3>
+          <p>
+            Permite buscar por palabras clave entre todas las consultas (resueltas o sin solución) almacenadas en la base de datos en línea; requiere conexión a internet.
+          </p>
+        </div>
+      </div>
+
+      <p class="update-note">
+        La base de datos se actualiza periódicamente según las nuevas aportaciones y la aplicación incorpora estas soluciones de forma local en sus nuevas versiones.
+      </p>
+    </section>
+
+    <!-- Descarga Android y PWA -->
+    <div class="info-columns">
+      <article class="tiflo-card web" aria-labelledby="download-heading">
+        <h2 id="download-heading">Descarga de la <abbr title="aplicación">app</abbr></h2>
+        <p>
+          Si lo prefieres, puedes instalar la aplicación localmente en Android (versión 3.0.2 de octubre de 2025):
+        </p>
+        <div class="download-actions">
+          <a
+            href="https://github.com/BCNITB/Tiflodudas/releases/download/v3.0.3/Tiflodudas.apk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary action-link"
+            aria-label="Descargar APK (Android). Se abre en una pestaña nueva."
+          >
+            <ion-icon name="download-outline" aria-hidden="true"></ion-icon>
+            <span>Descargar APK (Android)</span>
+          </a>
+          <a
+            href="https://github.com/BCNITB/Tiflodudas/releases/download/v3.0.3/Tiflodudas.aab"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary action-link"
+            aria-label="Descargar AAB (Android). Se abre en una pestaña nueva."
+          >
+            <ion-icon name="cube-outline" aria-hidden="true"></ion-icon>
+            <span>Descargar AAB (Android)</span>
+          </a>
+        </div>
+      </article>
+
+      <section class="tiflo-card" aria-labelledby="pwa-heading">
+        <h2 id="pwa-heading">Añadir a inicio (<abbr title="Progressive Web Application" lang="en">PWA</abbr>)</h2>
+        <p>
+          Al ser una <span lang="en">Progressive Web Application</span>, puedes añadirla a la pantalla de inicio en Android e <abbr lang="en" title="iPhone Operating System">iOS</abbr> para usarla como una aplicación nativa:
+        </p>
+        <ul class="styled-list">
+          <li><strong>Android:</strong> abre el menú del navegador y pulsa <em>Añadir a pantalla de inicio</em>.</li>
+          <li><strong><abbr lang="en" title="iPhone Operating System">iOS</abbr>:</strong> pulsa el botón <em>Compartir</em> y selecciona <em>Añadir a pantalla de inicio</em>.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
 </ion-content>

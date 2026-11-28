@@ -1,49 +1,115 @@
-<ion-header>
+<ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
+      <ion-menu-button class="focus" autoHide="false" aria-label="Abrir menú principal"></ion-menu-button>
     </ion-buttons>
-    <ion-title>Búsqueda</ion-title>
+    <ion-title>Buscar en base de datos</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-searchbar [(ngModel)]="searchValue" (ionInput)="onSearch()" placeholder="Buscar..." aria-label="Realizar consulta"></ion-searchbar>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-container">
+    <header class="page-header">
+      <h1>Buscar en la base de datos</h1>
+      <p class="page-intro">
+        Busca por palabras clave entre todas las consultas registradas (resueltas o pendientes de solución).
+      </p>
+    </header>
 
-  <div aria-live="polite">
-    <p *ngIf="resultsCount > 0">
-      Resultados encontrados: {{ resultsCount }}
-    </p>
-    <p *ngIf="resultsCount === 0 && searchValue !== ''">
-      No se encontraron resultados para su búsqueda.
-    </p>
+    <!-- Campo de búsqueda accesible -->
+    <div class="tiflo-card search-card">
+      <label for="search-input" class="field-label">Término o palabras clave de búsqueda</label>
+      <div class="search-row">
+        <input
+          id="search-input"
+          type="search"
+          class="input-bordered"
+          [(ngModel)]="searchValue"
+          (input)="onSearch()"
+          placeholder="Ej. JAWS menú inicio, Braille, Android..."
+          aria-describedby="search-status"
+        />
+        <button
+          *ngIf="searchValue.trim().length > 0"
+          type="button"
+          class="btn-secondary"
+          (click)="clearSearch()"
+          aria-label="Limpiar búsqueda"
+        >
+          Limpiar
+        </button>
+      </div>
 
-    <p *ngIf="resultsCount > 0">
-      Mostrando resultados del {{ page * pageSize + 1 }} al
-      {{
-        ((page + 1) * pageSize) > resultsCount
-          ? resultsCount
-          : ((page + 1) * pageSize)
-      }}
-      de {{ resultsCount }}
-    </p>
-  </div>
+      <!-- Resumen de resultados con región viva -->
+      <div id="search-status" class="search-status" aria-live="polite">
+        <p *ngIf="resultsCount > 0" class="status-text">
+          <strong>{{ resultsCount }}</strong> {{ resultsCount === 1 ? 'resultado encontrado' : 'resultados encontrados' }}.
+          Mostrando del {{ page * pageSize + 1 }} al
+          {{ ((page + 1) * pageSize) > resultsCount ? resultsCount : ((page + 1) * pageSize) }}.
+        </p>
+        <p *ngIf="resultsCount === 0 && searchValue.trim() !== ''" class="status-text status-empty">
+          No se encontraron resultados para «{{ searchValue.trim() }}».
+        </p>
+        <p *ngIf="resultsCount === 0 && searchValue.trim() === ''" class="status-text">
+          Cargando consultas o sin consultas registradas todavía.
+        </p>
+      </div>
+    </div>
 
-  <ion-list *ngIf="resultsCount > 0">
-    <ion-item *ngFor="let item of pagedItems; trackBy: trackByFn" class="item-bordered" button (click)="show(item.id)" detail="true">
-      <ion-label class="ion-text-wrap">
-        {{ item.consult }} <sup *ngIf="item.answer === ''">(Por resolver)</sup>
-      </ion-label>
-    </ion-item>
-  </ion-list>
+    <!-- Lista de resultados -->
+    <ul class="results-list" *ngIf="resultsCount > 0" role="list" aria-label="Resultados de búsqueda">
+      <li *ngFor="let item of pagedItems; trackBy: trackByFn" role="listitem">
+        <button
+          type="button"
+          class="tiflo-card card-link result-card"
+          (click)="show(item.id)"
+        >
+          <span class="result-body">
+            <span
+              class="badge-status"
+              [ngClass]="item.answer === '' ? 'badge-pendiente' : 'badge-respondida'"
+            >
+              {{ item.answer === '' ? 'Por resolver' : 'Resuelta' }}
+            </span>
+            <span class="result-title">{{ item.consult }}</span>
+            <span class="result-meta" *ngIf="item.item">{{ item.item }}</span>
+          </span>
+          <ion-icon name="chevron-forward-outline" aria-hidden="true" class="result-arrow"></ion-icon>
+        </button>
+      </li>
+    </ul>
 
-  <div class="pagination-controls flex-container" *ngIf="resultsCount > pageSize">
-    <button *ngIf="page > 0" (click)="prevPage()" [attr.aria-label]="'Anteriores ' + pageSize + ' resultados'">
-      {{ ((page - 1) * pageSize + 1) }} - {{ ((page) * pageSize) > resultsCount ? resultsCount : ((page) * pageSize) }}
-    </button>
+    <!-- Paginación accesible -->
+    <nav
+      class="pagination-bar"
+      *ngIf="resultsCount > pageSize"
+      aria-label="Paginación de resultados"
+    >
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="prevPage()"
+        [attr.aria-disabled]="page === 0"
+        [attr.aria-label]="page === 0 ? 'Página anterior' : 'Página anterior, resultados del ' + ((page - 1) * pageSize + 1) + ' al ' + (page * pageSize)"
+      >
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+        <span>Anterior</span>
+      </button>
 
-    <button *ngIf="(page + 1) * pageSize < resultsCount" (click)="nextPage()" [attr.aria-label]="'Siguientes ' + pageSize + ' resultados'">
-      {{ ((page + 1) * pageSize + 1) }} - {{ ((page + 2) * pageSize) > resultsCount ? resultsCount : ((page + 2) * pageSize) }}
-    </button>
+      <span class="pagination-info" aria-current="page">
+        Página {{ page + 1 }} de {{ totalPages }}
+      </span>
+
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="nextPage()"
+        [attr.aria-disabled]="(page + 1) * pageSize >= resultsCount"
+        [attr.aria-label]="(page + 1) * pageSize >= resultsCount ? 'Página siguiente' : 'Página siguiente, resultados del ' + ((page + 1) * pageSize + 1) + ' al ' + (((page + 2) * pageSize) > resultsCount ? resultsCount : ((page + 2) * pageSize))"
+      >
+        <span>Siguiente</span>
+        <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+      </button>
+    </nav>
   </div>
 </ion-content>

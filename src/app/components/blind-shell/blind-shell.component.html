@@ -1,27 +1,26 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="lite">Lite</ion-select-option>
-      <ion-select-option value="clasic">Classic 2</ion-select-option>
-      <ion-select-option value="aplicaciones">Aplicaciones</ion-select-option>
-      <ion-select-option value="configuracion">Configuración</ion-select-option>
-      <ion-select-option value="contactos">Contactos</ion-select-option>
-      <ion-select-option value="control por voz">Control por voz</ion-select-option>
-      <ion-select-option value="correo">Correo</ion-select-option>
-      <ion-select-option value="llamadas">Llamadas</ion-select-option>
-      <ion-select-option value="notificaciones">Notificaciones</ion-select-option>
-      <ion-select-option value="version">Versión</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="lite">Lite</option>
+    <option value="clasic">Classic 2</option>
+    <option value="aplicaciones">Aplicaciones</option>
+    <option value="configuracion">Configuración</option>
+    <option value="contactos">Contactos</option>
+    <option value="control por voz">Control por voz</option>
+    <option value="correo">Correo</option>
+    <option value="llamadas">Llamadas</option>
+    <option value="notificaciones">Notificaciones</option>
+    <option value="version">Versión</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='lite' || category==='configuracion'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='lite' || category==='configuracion'">
+    <summary>
       Blindshell lite, no conserva la fecha, sí la hora, al apagarse.
     </summary>
     <div class="txt-content">
@@ -31,8 +30,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='llamadas' || category==='version'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='llamadas' || category==='version'">
+    <summary>
       En la versión Blindshell 5.1.0.13-master, no se dice el nombre del contacto al realizar una marcación rápida.
     </summary>
     <div class="txt-content">
@@ -42,8 +41,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='control por voz'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='control por voz'">
+    <summary>
       El contro por voz de BlindShell 2 no da tiempo a hablar y dice: <b>hable más alto</b>.
     </summary>
     <div class="txt-content">
@@ -53,8 +52,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='corro' || category==='notificaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='corro' || category==='notificaciones'">
+    <summary>
       Las notificaciones no muestran los correos nuevos que no se han leído, es necesario acceder a la aplicación de correos.
     </summary>
     <div class="txt-content">
@@ -69,8 +68,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Configurar en el navegador que cuando se llege a un enlace se escuche un sonido
     </summary>
     <div class="txt-content">
@@ -85,8 +84,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Modificar <abbr lang="en" title="Personal Identification NUmber">PIN</abbr> en BlindShell Lite.
     </summary>
     <div class="txt-content">
@@ -102,8 +101,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='contactos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='contactos'">
+    <summary>
       Importar agenda de contacto de iPhone a BlindShell.
     </summary>
     <div class="txt-content">
@@ -139,8 +138,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       No se pueden borrar los chats (uno a uno) en WhatsApp.
     </summary>
     <div class="txt-content">
@@ -150,8 +149,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='lite' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='lite' || category==='configuracion'">
+    <summary>
       Cambiar el idioma del teléfono.
     </summary>
     <div class="txt-content">
@@ -174,8 +173,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='configuracion'">
+    <summary>
       Ordenar aplicaicones favoritas en BlindShell.
     </summary>
     <div class="txt-content">
@@ -186,8 +185,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       ¿Que significa el mensaje código MMI no valido?
     </summary>
     <div class="txt-content">
@@ -201,8 +200,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Solucionar el error de Código MMI.
     </summary>
     <div class="txt-content">
@@ -226,8 +225,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='llamadas'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='llamadas'">
+    <summary>
       Bloqueo de llamadas.
     </summary>
     <div class="txt-content">
@@ -237,8 +236,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='classic'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='classic'">
+    <summary>
       Con la última actualización de WhatsApp (octubre 2023) falla el envío de mensajes de voz. Al mantener pulsado el botón verde cambia a mensaje de video y falla.
     </summary>
     <div class="txt-content">

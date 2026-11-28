@@ -1,0 +1,71 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button class="focus" autoHide="false" aria-label="Abrir menú principal"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Comandos de teclado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-container">
+    <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+      <a routerLink="/tabs/accesibilidad" class="back-link">
+        <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+        <span>Volver a Accesibilidad</span>
+      </a>
+    </nav>
+
+    <header class="page-header">
+      <h1>Comandos y atajos de teclado</h1>
+      <p class="page-intro">
+        Tiflodudas incluye atajos diseñados para navegar con eficiencia sin interferir con los comandos habituales de lectores de pantalla como JAWS, NVDA o VoiceOver (WCAG 2.1 / 2.2).
+      </p>
+    </header>
+
+    <section
+      *ngFor="let group of groups"
+      class="tiflo-card shortcut-section"
+      [attr.aria-labelledby]="'group-' + group.id"
+    >
+      <h2 [id]="'group-' + group.id">{{ group.title }}</h2>
+      <p class="group-desc">{{ group.description }}</p>
+
+      <div class="table-wrapper" role="region" tabindex="0" [attr.aria-label]="'Tabla: ' + group.title">
+        <table class="tiflo-table shortcuts-table">
+          <caption class="sr-only">{{ group.title }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Atajo</th>
+              <th scope="col">Acción</th>
+              <th scope="col">Contexto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of group.items">
+              <td class="keys-cell">
+                <ng-container *ngFor="let key of item.keys; let last = last">
+                  <kbd>{{ key }}</kbd>
+                  <span *ngIf="!last" class="key-sep" aria-hidden="true">+</span>
+                </ng-container>
+              </td>
+              <td>{{ item.action }}</td>
+              <td>
+                <span class="badge-status badge-operativa">{{ item.scope }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="flex-container footer-actions">
+      <a routerLink="/tabs/accesibilidad" class="btn-secondary action-link">
+        Volver a Accesibilidad
+      </a>
+      <a routerLink="/tabs/accessibility-statement" class="btn-secondary action-link">
+        Ver Declaración de accesibilidad
+      </a>
+    </div>
+  </div>
+</ion-content>

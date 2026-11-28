@@ -1,56 +1,73 @@
-<ion-header>
+<ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
+      <ion-menu-button class="focus" autoHide="false" aria-label="Abrir menú principal"></ion-menu-button>
     </ion-buttons>
     <ion-title>Asistente Tiflo IA</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <div class="header-section">
-    <h1>Consulta a Tiflo IA</h1>
-    <p>Se han creado diferentes cuadernos de NotebookLM con los manuales de los dispositivos y programas relativos a la tiflotecnología. Selecciona una de las temáticas disponibles para poder acceder al cuaderno y realizar una búsqueda.</p>
-  </div>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-container">
+    <header class="page-header">
+      <h1>Preguntar a Tiflo IA</h1>
+      <p class="page-intro">
+        Se han creado cuadernos de NotebookLM con manuales de dispositivos y programas de tiflotecnología. Selecciona una temática para abrir su cuaderno y hacer consultas rápidas.
+      </p>
+    </header>
 
-  <ion-item class="selector-item">
-    <ion-label position="stacked">Selecciona una categoría de IA</ion-label>
-    <ion-select [(ngModel)]="selectedIA" (ionChange)="onIAChange()" placeholder="Elige una categoría" aria-label="Selecciona una categoría de IA">
-      <ion-select-option *ngFor="let option of iaOptions" [value]="option.value">
-        {{ option.label }}
-      </ion-select-option>
-    </ion-select>
-  </ion-item>
-
-  <div aria-live="polite" class="info-card-wrapper">
-    <div *ngIf="selectedOption" class="info-card-container">
-      <ion-card class="notebook-card">
-        <ion-card-header>
-          <div class="icon-container">
-            <ion-icon [name]="selectedOption.icon" aria-hidden="true"></ion-icon>
-          </div>
-          <ion-card-title>{{ selectedOption.label }}</ion-card-title>
-        </ion-card-header>
-
-        <ion-card-content>
-          <p>{{ selectedOption.description }}</p>
-          
-          <div class="action-section flex-container">
-            <button (click)="openNotebook()" class="open-button" [attr.aria-label]="'Abrir Cuaderno en NotebookLM de ' + selectedOption.label + '. Se abrirá en una nueva pestaña.'">
-              <ion-icon name="open-outline" slot="start" aria-hidden="true" style="margin-right: 8px;"></ion-icon>
-              Abrir Cuaderno en NotebookLM
-            </button>
-            <p class="hint-text" aria-hidden="true">Se abrirá en una nueva pestaña para garantizar la mejor experiencia y acceso a tu cuenta de Google.</p>
-          </div>
-        </ion-card-content>
-      </ion-card>
+    <div class="tiflo-card selector-card">
+      <label for="ia-category-select" class="field-label">Selecciona una categoría de IA</label>
+      <select
+        id="ia-category-select"
+        class="input-bordered"
+        [(ngModel)]="selectedIA"
+        (ngModelChange)="onIAChange()"
+      >
+        <option value="" disabled>Elige una categoría</option>
+        <option *ngFor="let option of iaOptions" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
     </div>
 
-    <div *ngIf="!selectedOption" class="placeholder-message">
-      <div class="pulse-container">
-        <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
+    <div aria-live="polite" class="info-card-wrapper">
+      <article *ngIf="selectedOption" class="tiflo-card notebook-card" aria-labelledby="notebook-title">
+        <div class="notebook-header">
+          <div class="icon-container" aria-hidden="true">
+            <ion-icon [name]="selectedOption.icon"></ion-icon>
+          </div>
+          <div>
+            <span class="badge-status badge-operativa">Cuaderno disponible</span>
+            <h2 id="notebook-title">{{ selectedOption.label }}</h2>
+          </div>
+        </div>
+
+        <p class="notebook-desc">{{ selectedOption.description }}</p>
+
+        <div class="action-section">
+          <button
+            type="button"
+            (click)="openNotebook()"
+            class="btn-primary open-button"
+            [attr.aria-label]="'Abrir cuaderno en NotebookLM de ' + selectedOption.label + '. Se abre en una nueva pestaña.'"
+          >
+            <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+            <span>Abrir cuaderno en NotebookLM</span>
+          </button>
+          <p class="hint-text">
+            Se abrirá en una nueva pestaña para garantizar el acceso con tu cuenta de Google.
+          </p>
+        </div>
+      </article>
+
+      <div *ngIf="!selectedOption" class="tiflo-card placeholder-card">
+        <div class="placeholder-icon" aria-hidden="true">
+          <ion-icon name="bulb-outline"></ion-icon>
+        </div>
+        <h2>Selecciona una temática</h2>
+        <p>Elige una categoría en el selector superior para ver la descripción y acceder al cuaderno de NotebookLM.</p>
       </div>
-      <p>Por favor, selecciona una categoría arriba para comenzar.</p>
     </div>
   </div>
 </ion-content>

@@ -1,114 +1,142 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <!-- TODO: ALL USERS --> 
-    <ion-title *ngIf="logged === 'no connected'">Proponer Solución</ion-title>
-    
-    <!-- ADMIN USER -->
-    <ion-title *ngIf="logged === 'connected'">Editar entrada</ion-title>
+    <ion-title>{{ logged === 'connected' ? 'Editar entrada' : 'Proponer solución' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()" aria-label="Cerrar ventana">
+        <ion-icon name="close-outline" slot="start" aria-hidden="true"></ion-icon>
+        <span>Cerrar</span>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <!-- TODO: ALL USERS -->
-      <ion-title size="large" *ngIf="logged === 'no connected'">Proponer Solución</ion-title>
+  <div class="page-container">
+    <!-- Usuario general: proponer solución -->
+    <div *ngIf="logged !== 'connected'">
+      <section class="tiflo-card context-card" aria-labelledby="proposal-context-title">
+        <h1 id="proposal-context-title">Proponer una solución</h1>
+        <p>Introduce una propuesta de solución y comentarios para la siguiente consulta:</p>
+        <p class="consult-quote">{{ consult }}</p>
+      </section>
 
-      <!-- ADMIN USER -->
-      <ion-title size="large" *ngIf="logged === 'connected'">Editar Entrada</ion-title>
-    </ion-toolbar>
-  </ion-header>
+      <form [formGroup]="formItem" (ngSubmit)="onSubmit()" novalidate>
+        <div class="tiflo-card form-card">
+          <div class="form-field">
+            <label id="sol-solLbl" for="sol-solution" class="field-label">
+              Solución propuesta <abbr title="Campo obligatorio">*</abbr>
+            </label>
+            <textarea
+              id="sol-solution"
+              formControlName="answer"
+              rows="4"
+              class="input-bordered"
+              placeholder="Describe los pasos para resolver la duda..."
+              required
+              aria-describedby="sol-hint sol-err"
+              [attr.aria-invalid]="formItem.get('answer')?.invalid && formItem.get('answer')?.touched"
+            ></textarea>
+            <span id="sol-hint" class="field-help">Mínimo 5 caracteres.</span>
+            <span
+              *ngIf="formItem.get('answer')?.invalid && formItem.get('answer')?.touched"
+              id="sol-err"
+              class="error-msg"
+              role="alert"
+            >
+              Introduce una solución de entre 5 y 300 caracteres.
+            </span>
+          </div>
 
-  <!-- TODO: ALL USERS -->
-  <div *ngIf="logged === 'no connected'">
-    <p>
-      Introduce una propuesta de solución y los comentarios para el siguiente problema detectado:
-    </p>
-    <p>
-      {{ consult }}
-    </p>
-    
-    <form [formGroup]="formItem" (submit)="onSubmit()">
-      <ion-list>
-        <ion-item>
-          <ion-label id="solLbl" for="solution" position="floating">Solución propuesta</ion-label>
-          <ion-input id="solution" formControlName="answer" aria-labelledby="solLbl" type="text"></ion-input>
-        </ion-item>
+          <div class="form-field">
+            <label id="sol-commentLbl" for="sol-comment" class="field-label">Comentarios (opcional)</label>
+            <textarea
+              id="sol-comment"
+              formControlName="comments"
+              rows="3"
+              class="input-bordered"
+              placeholder="Notas adicionales o versión probada..."
+            ></textarea>
+          </div>
 
-        <ion-item>
-          <ion-label id="commentLbl" for="comm" position="floating">Comentarios</ion-label>
-          <ion-input id="comment" formControlName="comments" aria-labelledby="commentLbl" type="text"></ion-input>
-        </ion-item>
+          <div class="flex-container form-actions">
+            <button type="submit" name="submit" class="btn-primary" id="sol-success">
+              Enviar solución
+            </button>
+            <button type="reset" class="btn-danger" id="sol-reset">Borrar</button>
+            <button type="button" class="btn-secondary" (click)="dismiss()">Cancelar</button>
+          </div>
+        </div>
+      </form>
+    </div>
 
-        <ion-row>
-          <ion-col class="flex-container">
-            <button class="felx-item" type="submit" name="submit" [disabled]="formItem.invalid" id="success">Enviar</button>
-            <button type="reset" class="danger"  id="cancel">Borrar</button>
-          </ion-col>
-        </ion-row>
-      </ion-list>
-    </form>
-  </div>
+    <!-- Administrador: editar entrada -->
+    <div *ngIf="logged === 'connected'">
+      <h1>Editar entrada</h1>
+      <form [formGroup]="formItem" (ngSubmit)="modify()" novalidate>
+        <div class="tiflo-card form-card">
+          <div class="form-field">
+            <label for="edit-category" class="field-label">
+              Categoría <abbr title="Campo obligatorio">*</abbr>
+            </label>
+            <select
+              id="edit-category"
+              class="input-bordered"
+              formControlName="category"
+              required
+            >
+              <option [value]="'anotadores electrónicos'">Anotadores Electrónicos</option>
+              <option [value]="'comunicadores personas con sordoceguera'">Comunicadores personas con sordoceguera</option>
+              <option [value]="'conversores'">Conversores</option>
+              <option [value]="'impresoras braille'">Impresoras Braille</option>
+              <option [value]="'lectores de pantalla'">Lectores de Pantalla</option>
+              <option [value]="'línea/teclado braille'">Línea / Teclado Braille</option>
+              <option [value]="'magnificadores de pantalla'">Magnificadores de Pantalla</option>
+              <option [value]="'asistente inteligente'">Asistente Inteligente</option>
+              <option [value]="'software de apoyo didáctico'">Software de Apoyo Didáctico</option>
+              <option [value]="'mecanografía'">Mecanografía</option>
+              <option [value]="'telefonía'">Telefonía</option>
+              <option [value]="'reconocedores ópticos de caracteres'">Reconocedores Ópticos de Caracteres (OCR)</option>
+              <option [value]="'reproductores/grabadoras digitales'">Reproductores / Grabadoras Digitales</option>
+              <option [value]="'telelupa'">Telelupa</option>
+              <option [value]="'software once'">Software ONCE</option>
+            </select>
+          </div>
 
-  <!-- TODO; ADMIN USER -->
-  <div *ngIf="logged === 'connected'">
-    <form [formGroup]="formItem" (submit)="modify()">
-      <ion-list>
-        <ion-item>
-          <ion-select label="Selecciona una categoría" 
-            aria-label="Selecciona una categoría para la consulta" required="true" 
-            labelPlacement="floating" 
-            formControlName="category"><abbr title="Campo obligatorio">*</abbr> 
-            <ion-select-option [value]="'anotadores electrónicos'" >Anotadores Electrónicos</ion-select-option>
-            <ion-select-option [value]="'comunicadores personas con sordoceguera'" >Comunicadores personas con sordoceguera</ion-select-option>
-            <ion-select-option [value]="'conversores'" >Conversores</ion-select-option>
-            <ion-select-option [value]="'impresoras braille'">Impresoras Braille</ion-select-option>
-            <ion-select-option [value]="'lectores de pantalla'">Lectores de Pantalla</ion-select-option>
-            <ion-select-option [value]="'línea/teclado braille'">Línea<span aria-hidden="true">/</span>Teclado Braille</ion-select-option>
-            <ion-select-option [value]="'magnificadores de pantalla'">Magnificadores de Pantalla</ion-select-option>
-            <ion-select-option [value]="'asistente inteligente'">Asistente Inteligente</ion-select-option>
-            <ion-select-option [value]="'software de apoyo didáctico'">Software de Apoyo Dicáctico</ion-select-option>
-            <ion-select-option [value]="'mecanografía'">Mecanografía</ion-select-option>
-            <ion-select-option [value]="'telefonía'">Telefonía</ion-select-option>
-            <ion-select-option [value]="'reconocedores ópticos de caracteres'">Reconocedores Ópticos de Caracteres (OCR)</ion-select-option>
-            <ion-select-option [value]="'reproductores/grabadoras digitales'">Reproductores<span aria-hidden="true">/</span>Grabadoras Digitales</ion-select-option>
-            <ion-select-option [value]="'telelupa'">Telelupa</ion-select-option>
-            <ion-select-option [value]="'software once'">Software ONCE</ion-select-option>
-          </ion-select>
-        </ion-item>
+          <div class="form-field">
+            <label id="sol-itemLbl" for="sol-item" class="field-label">Aparato <abbr title="Campo obligatorio">*</abbr></label>
+            <input id="sol-item" formControlName="item" type="text" class="input-bordered" required aria-describedby="sol-item-error" [attr.aria-invalid]="formItem.get('item')?.invalid && formItem.get('item')?.touched" />
+            <span *ngIf="formItem.get('item')?.invalid && formItem.get('item')?.touched" id="sol-item-error" class="error-msg" role="alert">Introduce el aparato o programa.</span>
+          </div>
 
-        <ion-item>
-          <ion-label id="itemLbl" for="item" position="floating">Aparato</ion-label>
-          <ion-input formControlName="item" [value]="item" id="item" type="text"></ion-input>
-        </ion-item>
+          <div class="form-field">
+            <label id="sol-classLbl" for="sol-classification" class="field-label">Clasificación</label>
+            <input id="sol-classification" formControlName="classification" type="text" class="input-bordered" />
+          </div>
 
-        <ion-item>
-          <ion-label id="classLbl" for="classification" position="floating">Clasificación</ion-label>
-          <ion-input id="classification" formControlName="classification" type="text" [value]="classification"></ion-input>
-        </ion-item>
+          <div class="form-field">
+            <label id="sol-consultLbl" for="sol-consult" class="field-label">Consulta <abbr title="Campo obligatorio">*</abbr></label>
+            <textarea id="sol-consult" formControlName="consult" rows="3" class="input-bordered" required aria-describedby="sol-consult-error" [attr.aria-invalid]="formItem.get('consult')?.invalid && formItem.get('consult')?.touched" ></textarea>
+            <span *ngIf="formItem.get('consult')?.invalid && formItem.get('consult')?.touched" id="sol-consult-error" class="error-msg" role="alert">Introduce la consulta.</span>
+          </div>
 
-        <ion-item>
-          <ion-label id="consultLbl" for="consult" position="floating">Consulta</ion-label>
-          <ion-input id="consult" formControlName="consult" type="text" [value]="consult"></ion-input>
-        </ion-item>
+          <div class="form-field">
+            <label id="sol-answerLbl" for="sol-answer" class="field-label">Solución</label>
+            <textarea id="sol-answer" formControlName="answer" rows="4" class="input-bordered"></textarea>
+          </div>
 
-        <ion-item>
-          <ion-label id="answerLbl" for="answer" position="floating">Solución</ion-label>
-          <ion-input id="answer" formControlName="answer" [value]="answer" type="text"></ion-input>
-        </ion-item>
+          <div class="form-field">
+            <label id="sol-commentLblAdmin" for="sol-comment-admin" class="field-label">Comentarios</label>
+            <textarea id="sol-comment-admin" formControlName="comments" rows="3" class="input-bordered"></textarea>
+          </div>
 
-        <ion-item>
-          <ion-label id="commentLbl" for="comm" position="floating">Comentarios</ion-label>
-          <ion-input id="comment" formControlName="comments" aria-labelledby="commentLbl" type="text"></ion-input>
-        </ion-item>
-
-        <ion-row>
-          <ion-col class="flex-container">
-            <button class="felx-item" type="submit" name="submit" [disabled]="formItem.invalid" id="success">Enviar</button>
-            <button type="reset" class="danger"  id="cancel">Borrar</button>
-          </ion-col>
-        </ion-row>
-      </ion-list>
-    </form>
+          <div class="flex-container form-actions">
+            <button type="submit" name="submit" class="btn-primary" id="sol-success-admin">
+              Guardar cambios
+            </button>
+            <button type="button" class="btn-secondary" (click)="dismiss()">Cancelar</button>
+          </div>
+        </div>
+      </form>
+    </div>
   </div>
 </ion-content>

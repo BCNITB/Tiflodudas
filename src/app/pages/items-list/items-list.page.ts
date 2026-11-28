@@ -3,6 +3,7 @@ import { Items } from 'src/app/interfaces/items';
 import { ActivatedRoute } from '@angular/router';
 import { ItemService } from 'src/app/services/item.service';
 import { NavController } from '@ionic/angular';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-items-list',
@@ -19,7 +20,8 @@ export class ItemsListPage implements OnInit {
   constructor(
     private itemsSrvc: ItemService,
     private route: ActivatedRoute,
-    private navCtrl: NavController
+    private navCtrl: NavController,
+    private title: Title
   ) { 
     this.items =[];
 
@@ -48,6 +50,10 @@ export class ItemsListPage implements OnInit {
     this.logged = String(localStorage.getItem('state'));
   }
   
+  ionViewDidEnter(){
+    this.title.setTitle(`Incidencias sobre ${this.cat} — Tiflodudas`);
+  }
+
   show(page: any){
     this.navCtrl.navigateForward('/details/'+page);
   }

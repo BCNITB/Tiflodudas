@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 
 import { ReactiveFormsModule } from '@angular/forms';
@@ -155,6 +156,7 @@ import { BrailleTouchComponent } from './braille-touch/braille-touch.component';
   imports: [
     CommonModule,
     IonicModule,
+    RouterModule,
     ReactiveFormsModule
   ],
   exports: [

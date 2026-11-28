@@ -1,159 +1,64 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-menu-button class="focus"></ion-menu-button>
-    </ion-buttons>  
-    <ion-title>
-      Declaración de accesibilidad
-    </ion-title>
+      <ion-menu-button class="focus" autoHide="false" aria-label="Abrir menú principal"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Accesibilidad</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Declaración de accesibilidad</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-container">
+    <header class="page-header">
+      <h1>Accesibilidad</h1>
+      <p class="page-intro">
+        Tiflodudas está diseñada siguiendo las pautas WCAG 2.1 y 2.2 niveles A y AA. Desde aquí puedes consultar los comandos de teclado disponibles y la declaración oficial de accesibilidad.
+      </p>
+    </header>
 
-  <article>
-    <div>
-      <p>
-        El creador de esta aplicación web se ha comprometido a hacer accesible su aplicación web, de conformidad con el 
-        <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2018-12699" target="_blank" title="Real Decreto 
-        1112/2018 (se abre en una nueva página)">Real Decreto 1112/2018</a>, de 7 de septiembre, sobre accesibilidad de los sitios web
-        y aplicaciones para dispositivos móviles.
-      </p>
+    <section aria-labelledby="accessibility-links-heading">
+      <h2 id="accessibility-links-heading" class="sr-only">Apartados de accesibilidad</h2>
 
-      <p>
-        La presente declaración de accesibilidad se aplica al sitio web:
-      </p>
-      <p>
-        https://tiflodudas.000webhostapp.com/
-      </p>
-      <p>
-        y la aplicación móvil:
-      </p>
-      <p>
-        Aplicación móvil para SO Android en su versión 2.0 del 20 de Noviembre de 2023.
-      </p>
-    </div>
+      <div class="hub-grid">
+        <a routerLink="/tabs/keyboard-shortcuts" class="tiflo-card card-link hub-card">
+          <div class="hub-card-header">
+            <ion-icon name="keypad-outline" aria-hidden="true" class="hub-icon"></ion-icon>
+            <h3>Comandos de teclado</h3>
+          </div>
+          <p>
+            Consulta todos los atajos para navegar entre secciones, saltar del menú lateral al contenido, usar flechas y enviar formularios.
+          </p>
+          <span class="hub-cta">
+            <span>Ver comandos de teclado</span>
+            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+          </span>
+        </a>
 
-    <div>
-      <h2>Situación de cumplimiento</h2>
-      <p>
-        Este sitio web y la aplicación son conforme con el RD 1112/2018, habiéndose realizado mejoras significativas en mayo de 2026 para resolver las faltas de conformidad detectadas anteriormente.
-      </p>
+        <a routerLink="/tabs/accessibility-statement" class="tiflo-card card-link hub-card">
+          <div class="hub-card-header">
+            <ion-icon name="document-text-outline" aria-hidden="true" class="hub-icon"></ion-icon>
+            <h3>Declaración de accesibilidad</h3>
+          </div>
+          <p>
+            Consulta el estado de cumplimiento con el Real Decreto 1112/2018, las mejoras aplicadas y los canales de contacto y reclamación.
+          </p>
+          <span class="hub-cta">
+            <span>Leer declaración de accesibilidad</span>
+            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+          </span>
+        </a>
+      </div>
+    </section>
 
-      <h3>Mejoras recientes</h3>
-      <ul>
-        <li>
-          <b>Información y relaciones</b>: Se han refactorizado las listas de categorías y consultas para utilizar etiquetas semánticas (ul/li), facilitando la navegación a usuarios de lectores de pantalla.
-        </li>
-        <li>
-          <b>Contraste de color</b>: Se han ajustado los colores de éxito, botones y elementos destacados para cumplir con la ratio de contraste mínima de 4.5:1.
-        </li>
-        <li>
-          <b>Contenido en hover o foco</b>: Los menús desplegables y etiquetas de ayuda ahora son accesibles mediante el teclado y lectores de pantalla, cumpliendo con los criterios de visibilidad y persistencia.
-        </li>
-        <li>
-          <b>Sugerencias ante errores</b>: Los formularios ahora proporcionan sugerencias claras para la corrección de errores y especifican los requisitos de longitud mínima de forma explícita.
-        </li>
-      </ul>
-    </div>  
-    
-    <div>
-      <h2>Recomendaciones para su aplicación en el contexto nacional</h2>
-      <p>Se han implementado todas las recomendaciones nacionales identificadas en revisiones anteriores, incluyendo la correcta etiqueta de listas extraídas de bases de datos y la mejora en la respuesta de formularios.</p>
-    </div>
-
-    <div>
-      <h2>Preparación de la presente declaración de conformidad</h2>
+    <section class="tiflo-card settings-callout" aria-labelledby="personalize-heading">
+      <h2 id="personalize-heading">Personalización visual y de lectura</h2>
       <p>
-        La presente declaración de accesibilidad fue preparada el 09 de diciembre de 2023.
+        También puedes ajustar el tema claro u oscuro, el tamaño del texto, el interlineado o la fuente desde la pantalla de configuración.
       </p>
-      <p>
-        El método empleado para preparar la declaración ha sido una autoevaluación llevada a cabo por el propio equipo de creación.
-      </p>
-    </div>
-
-    <div>
-      <h3>Observaciones y datos de contacto</h3>
-      <p>
-        Puede realizar <span class="head">comunicaciones</span> sobre requisitos de accesibilidad (artículo 10.2.a) del RD 
-        1112/2018) como, por ejemplo:
-      </p>
-      <ul>
-        <li>Informar sobre cualquier posible <span class="heade">incumplimiento</span> por parte de este sitio web.</li>
-        <li>Transmitir otras <span class="head">dificultades de acceso</span> al contenido.</li>
-        <li>
-          Formular cualquier otra <span class="head">consulta o sugerencia de mejora</span> relativa a la accesibilidad del 
-          sitio web.
-        </li>
-      </ul>
-      <p>
-        A través de la dirección de correo electrónico bcn4itb&#64;gmail.com indicando en el asunto el motivo de la consulta.
-      </p>
-      <p>
-        Puede presentar:
-      </p>
-      <ul>
-        <li>	una <span class="head">Queja</span> relativa al cumplimiento de los requisitos del RD 1112/2018 o</li>
-        <li>una Solicitud de Información accesible relativa a:</li>
-        <ul>
-          <li>
-            <span class="head">contenidos</span> que están <span class="head">excluidos</span> del <span class="head">ámbito de 
-              aplicación</span> del RD 1112/2018 según lo establecido por el artículo 3, apartado 4.
-          </li>
-          <li>
-            <span class="head">contenidos</span> que están <span class="head">exentos</span> del cumplimiento de los requisitos de 
-            accesibilidad por imponer una <span class="head">carga desproporcionada</span>.
-          </li>
-        </ul>
-      </ul>
-      <p>
-        En la Solicitud de información accesible, se debe concretar, con toda claridad, los hechos, razones y petición que permitan 
-        constatar que se trata de una solicitud razonable y legítima.
-      </p>
-      <p>
-        Las comunicaciones, quejas y solicitudes de información accesible serán recibidas y tratadas por los desarrolladores.
-      </p>
-    </div>
-
-    <div>
-      <h2>Procedimiento de aplicación</h2>
-      <p>
-        Si una vez realizada una solicitud de información accesible o queja, ésta hubiera sido desestimada, no se estuviera de 
-        acuerdo con la decisión adoptada, o la respuesta no cumpliera los requisitos contemplados en el artículo 12.5, la persona 
-        interesada podrá iniciar una reclamación. Igualmente se podrá iniciar una reclamación en el caso de que haya trascurrido el 
-        plazo de veinte días hábiles sin haber obtenido respuesta.
-      </p>
-      <p>
-        La reclamación puede ser presentada través del de la Instancia Genérica, así como en el resto de las opciones recogidas en 
-        la Ley 39/ 2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas.
-      </p>
-      <p>Las reclamaciones serán recibidas y tratadas por la Unidad de Accesibilidad.</p>
-    </div>
-
-    <div>
-      <h2>Contenido opcional</h2>
-
-      <p>Este sitio web aplica los requisitos de la Norma UNE-EN 301549:2022 considerando las excepciones del RD 1112/2018.</p>
-      <p>La última revisión de la accesibilidad se ha realizado en octubre de 2023.</p>
-      <p>
-        El sitio web está optimizado para las últimas versiones vigentes de los navegadores de Microsoft Edge, FireFox, Safari, 
-        Opera y Google Chrome. La resolución web mínima recomendada es de 1280x1024.
-      </p>
-      <p>
-        El sitio web está diseñado para su visualización Responsive, con lo que se visualiza de forma óptima en los dispositivos 
-        tablet y móviles. En estos dispositivos está optimizado para su visualización en las últimas versiones vigentes de Chrome 
-        for mobile, Firefox for mobile, Safari mobile, Opera Mini y navegador nativo de Android.
-      </p>
-      <p>No se incorporan atajos de teclado.</p>
-      <p>
-        La página ha sido testeada con los lectores de pantalla: Jaws en su versión 2023, y las últimas versiones de NVDA, 
-        VoiceOver y Talkback.
-      </p>
-    </div>
-  </article>
+      <a routerLink="/tabs/settings" class="btn-secondary action-link">
+        <ion-icon name="settings-outline" aria-hidden="true"></ion-icon>
+        <span>Ir a Configuración</span>
+      </a>
+    </section>
+  </div>
 </ion-content>

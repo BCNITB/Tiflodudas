@@ -1,166 +1,306 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
-    </ion-buttons>  
-    <ion-title>{{ editId ? 'Editar entrada' : 'Formulario nueva entrada' }}</ion-title>
+      <ion-menu-button class="focus" autoHide="false" aria-label="Abrir menú principal"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>{{ editId ? 'Editar entrada' : 'Enviar una consulta' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">{{ editId ? 'Editar entrada' : 'Formulario de nueva entrada' }}</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-container">
+    <header class="page-header">
+      <h1>{{ editId ? 'Editar entrada de la base de datos' : 'Enviar una consulta o solución' }}</h1>
+      <p class="page-intro">
+        Los campos marcados con asterisco (<abbr title="obligatorio">*</abbr>) son obligatorios.
+      </p>
+    </header>
 
-  <form [formGroup]="formItem" (submit)="onSubmit()">
-    <ion-list>
-      <!-- TODO: ADMIN USER -->
-      <ion-item *ngIf="logged === 'connected'">
-        <ion-select label="Selecciona una categoría" 
-          aria-label="Selecciona una categoría para la consulta" required="true" 
-          labelPlacement="floating" 
-          formControlName="category" [(ngModel)]="category"><abbr title="Campo obligatorio">*</abbr> 
-          <ion-select-option [value]="'anotadores electrónicos'" >Anotadores Electrónicos</ion-select-option>
-          <ion-select-option [value]="'comunicadores personas con sordoceguera'" >Comunicadores personas con sordoceguera</ion-select-option>
-          <ion-select-option [value]="'conversores'" >Conversores</ion-select-option>
-          <ion-select-option [value]="'impresoras braille'">Impresoras Braille</ion-select-option>
-          <ion-select-option [value]="'lectores de pantalla'">Lectores de Pantalla</ion-select-option>
-          <ion-select-option [value]="'línea/teclado braille'">Línea<span aria-hidden="true">/</span>Teclado Braille</ion-select-option>
-          <ion-select-option [value]="'magnificadores de pantalla'">Magnificadores de Pantalla</ion-select-option>
-          <ion-select-option [value]="'asistente inteligente'">Asistente Inteligente</ion-select-option>
-          <ion-select-option [value]="'software de apoyo didáctico'">Software de Apoyo Dicáctico</ion-select-option>
-          <ion-select-option [value]="'mecanografía'">Mecanografía</ion-select-option>
-          <ion-select-option [value]="'telefonía'">Telefonía</ion-select-option>
-          <ion-select-option [value]="'reconocedores ópticos de caracteres'">Reconocedores Ópticos de Caracteres (OCR)</ion-select-option>
-          <ion-select-option [value]="'reproductores/grabadoras digitales'">Reproductores<span aria-hidden="true">/</span>Grabadoras Digitales</ion-select-option>
-          <ion-select-option [value]="'telelupa'">Telelupa</ion-select-option>
-          <ion-select-option [value]="'software once'">Software ONCE</ion-select-option>
-          <ion-select-option [value]="'cajon sastre'">Cajón de Sastre</ion-select-option>
-        </ion-select>
-      </ion-item>
+    <form [formGroup]="formItem" (ngSubmit)="onSubmit()" novalidate>
+      <!-- Resumen de errores accesible (WCAG 3.3.1) -->
+      <div
+        *ngIf="submitAttempted && formItem.invalid"
+        class="error-summary"
+        role="group"
+        tabindex="-1"
+        aria-labelledby="new-entry-error-summary-title"
+      >
+        <h2 id="new-entry-error-summary-title">Revisa los siguientes campos</h2>
+        <ul>
+          <li *ngIf="logged === 'connected' && formItem.get('category')?.invalid">
+            <a href="#entry-category" (click)="focusField($event, 'entry-category')">Selecciona una categoría.</a>
+          </li>
+          <li *ngIf="formItem.get('item')?.invalid">
+            <a href="#entry-item" (click)="focusField($event, 'entry-item')">Selecciona el dispositivo o programa.</a>
+          </li>
+          <li *ngIf="formItem.get('classification')?.invalid">
+            <a href="#classification" (click)="focusField($event, 'classification')">Introduce una clasificación de al menos 3 caracteres.</a>
+          </li>
+          <li *ngIf="formItem.get('consult')?.invalid">
+            <a href="#consult" (click)="focusField($event, 'consult')">Describe la consulta con al menos 5 caracteres.</a>
+          </li>
+        </ul>
+      </div>
 
-      <ion-item *ngIf="logged === 'connected'">
-        <ion-select label="Selecciona una colección de la consulta" 
-        aria-label="Selecciona una colección de la consulta" required="true" 
-        labelPlacement="floating" 
-        formControlName="item"><abbr title="Campo obligatorio">*</abbr>
-          <div *ngFor="let cat of categories">
-            <ion-select-option *ngIf="cat.category === category" [value]="cat.value">{{ cat.item }}</ion-select-option>
+      <div class="tiflo-card form-card">
+        <!-- Categoría (solo Administrador) -->
+        <div class="form-field" *ngIf="logged === 'connected'">
+          <label for="entry-category" class="field-label">
+            Categoría <abbr title="Campo obligatorio">*</abbr>
+          </label>
+          <select
+            id="entry-category"
+            class="input-bordered"
+            formControlName="category"
+            required
+            aria-describedby="entry-category-error"
+            [attr.aria-invalid]="formItem.get('category')?.invalid && (formItem.get('category')?.touched || submitAttempted)"
+            [(ngModel)]="category"
+          >
+            <option value="" disabled>Selecciona una categoría</option>
+            <option [value]="'anotadores electrónicos'">Anotadores Electrónicos</option>
+            <option [value]="'comunicadores personas con sordoceguera'">Comunicadores personas con sordoceguera</option>
+            <option [value]="'conversores'">Conversores</option>
+            <option [value]="'impresoras braille'">Impresoras Braille</option>
+            <option [value]="'lectores de pantalla'">Lectores de Pantalla</option>
+            <option [value]="'línea/teclado braille'">Línea / Teclado Braille</option>
+            <option [value]="'magnificadores de pantalla'">Magnificadores de Pantalla</option>
+            <option [value]="'asistente inteligente'">Asistente Inteligente</option>
+            <option [value]="'software de apoyo didáctico'">Software de Apoyo Didáctico</option>
+            <option [value]="'mecanografía'">Mecanografía</option>
+            <option [value]="'telefonía'">Telefonía</option>
+            <option [value]="'reconocedores ópticos de caracteres'">Reconocedores Ópticos de Caracteres (OCR)</option>
+            <option [value]="'reproductores/grabadoras digitales'">Reproductores / Grabadoras Digitales</option>
+            <option [value]="'telelupa'">Telelupa</option>
+            <option [value]="'software once'">Software ONCE</option>
+            <option [value]="'cajon sastre'">Cajón de Sastre</option>
+          </select>
+          <span
+            *ngIf="formItem.get('category')?.invalid && (formItem.get('category')?.touched || submitAttempted)"
+            id="entry-category-error"
+            class="error-msg"
+            role="alert"
+          >
+            Debes seleccionar una categoría.
+          </span>
+        </div>
+
+        <!-- Dispositivo / Colección (Administrador) -->
+        <div class="form-field" *ngIf="logged === 'connected'">
+          <label for="entry-item" class="field-label">
+            Dispositivo o programa <abbr title="Campo obligatorio">*</abbr>
+          </label>
+          <select
+            id="entry-item"
+            class="input-bordered"
+            formControlName="item"
+            required
+            aria-describedby="entry-item-error"
+            [attr.aria-invalid]="formItem.get('item')?.invalid && (formItem.get('item')?.touched || submitAttempted)"
+          >
+            <option value="" disabled>Selecciona una colección</option>
+            <ng-container *ngFor="let cat of categories">
+              <option *ngIf="cat.category === category" [value]="cat.value">{{ cat.item }}</option>
+            </ng-container>
+          </select>
+          <span
+            *ngIf="formItem.get('item')?.invalid && (formItem.get('item')?.touched || submitAttempted)"
+            id="entry-item-error"
+            class="error-msg"
+            role="alert"
+          >
+            Debes seleccionar un dispositivo o programa.
+          </span>
+        </div>
+
+        <!-- Dispositivo / Colección (Usuario general) -->
+        <div class="form-field" *ngIf="logged !== 'connected'">
+          <label for="entry-item" class="field-label">
+            Dispositivo o programa <abbr title="Campo obligatorio">*</abbr>
+          </label>
+          <select
+            id="entry-item"
+            class="input-bordered"
+            formControlName="item"
+            required
+            aria-describedby="entry-item-error"
+            [attr.aria-invalid]="formItem.get('item')?.invalid && (formItem.get('item')?.touched || submitAttempted)"
+          >
+            <option value="" disabled>Selecciona una colección</option>
+            <option [value]="'braille hablado'">Braille Hablado</option>
+            <option [value]="'orbit reader 20'">Orbit Reader 20</option>
+            <option [value]="'braille sense'">Braille Sense</option>
+            <option [value]="'braille note touch'">BrailleNote Touch</option>
+            <option [value]="'impacto'">Impacto</option>
+            <option [value]="'index everest-d v5'">Index Everest-D V5</option>
+            <option [value]="'portathiel'">PortaThiel</option>
+            <option [value]="'jaws'">JAWS</option>
+            <option [value]="'narrador'">Narrador</option>
+            <option [value]="'nvda'">NVDA</option>
+            <option [value]="'talkback'">TalkBack</option>
+            <option [value]="'voiceaccess'">VoiceAccess</option>
+            <option [value]="'voiceassistant'">VoiceAssistant</option>
+            <option [value]="'voiceover'">VoiceOver</option>
+            <option [value]="'alva'">Alva</option>
+            <option [value]="'eco'">ECO</option>
+            <option [value]="'focus'">Focus</option>
+            <option [value]="'varioultra'">VarioUltra</option>
+            <option [value]="'ampliación android'">Ampliación Android</option>
+            <option [value]="'ampliación linux'">Ampliación Linux</option>
+            <option [value]="'ampliación macos'">Ampliación MacOS</option>
+            <option [value]="'ampliación ios'">Ampliación iOS</option>
+            <option [value]="'lupa windows'">Lupa Windows</option>
+            <option [value]="'zoomtext'">ZoomText</option>
+            <option [value]="'alexa'">Alexa</option>
+            <option [value]="'blindshell'">BlindShell</option>
+            <option [value]="'bme'">BME (Braille Music Editor)</option>
+            <option [value]="'edico'">Edico</option>
+            <option [value]="'google assistant'">Google Assistant</option>
+            <option [value]="'mecanet'">Mecanet</option>
+            <option [value]="'mekanta'">Mekanta</option>
+            <option [value]="'siri'">Siri</option>
+            <option [value]="'teclado 2.0'">Teclado 2.0</option>
+            <option [value]="'finereader'">FineReader</option>
+            <option [value]="'omnipage'">OmniPage</option>
+            <option [value]="'gestor once libros digitales'">Gestor ONCE Libros Digitales</option>
+            <option [value]="'milestone'">Milestone</option>
+            <option [value]="'plextalk'">PlexTalk</option>
+            <option [value]="'victor reader stream 2'">Victor Reader Stream 2</option>
+            <option [value]="'victor reader stratus'">Victor Reader Stratus</option>
+            <option [value]="'fichapp'">FichApp</option>
+            <option [value]="'portal once'">PortalONCE</option>
+            <option [value]="'aplicaciones'">Aplicaciones</option>
+            <option [value]="'repositorio'">Repositorio</option>
+          </select>
+          <span
+            *ngIf="formItem.get('item')?.invalid && (formItem.get('item')?.touched || submitAttempted)"
+            id="entry-item-error"
+            class="error-msg"
+            role="alert"
+          >
+            Debes seleccionar un dispositivo o programa.
+          </span>
+        </div>
+
+        <!-- Clasificación -->
+        <div class="form-field">
+          <label id="classLbl" for="classification" class="field-label">
+            Clasificación <abbr title="Campo obligatorio">*</abbr>
+          </label>
+          <input
+            type="text"
+            formControlName="classification"
+            id="classification"
+            name="classification"
+            class="input-bordered"
+            placeholder="Ej.: Voces, atajos de teclado, conexión braille"
+            required
+            maxlength="150"
+            aria-describedby="hint01 comment01"
+            [attr.aria-invalid]="formItem.get('classification')?.invalid && (formItem.get('classification')?.touched || submitAttempted)"
+            (input)="updateCounter(1, $any($event.target).value)"
+          />
+          <div class="field-info">
+            <span id="hint01">Mínimo 3 caracteres.</span>
+            <span>{{ counter1 }}/150</span>
           </div>
-          </ion-select>
-      </ion-item>
-      
-      <!-- TODO: ALL USERS -->
-      <ion-item *ngIf="logged === 'no connected'">
-        <ion-select label="Selecciona una colección de la consulta" 
-        aria-label="Selecciona una colección de la consulta" required="true" 
-        labelPlacement="floating" 
-        formControlName="item"><abbr title="Campo obligatorio">*</abbr>
-          <ion-select-option [value]="'braille hablado'">Braille Hablado</ion-select-option>
-          <ion-select-option [value]="'orbit reader 20'" >Orbit Reader 20</ion-select-option>
-          <ion-select-option [value]="'braille sense'" >Braille Sense</ion-select-option>
-          <ion-select-option [value]="'braille note touch'" >BrailleNote Touch</ion-select-option>
-          <ion-select-option [value]="'impacto'" >Impacto</ion-select-option>
-          <ion-select-option [value]="'index everest-d v5'" >Index Everest-D V5</ion-select-option>
-          <ion-select-option [value]="'portathiel'" >PortaThiel</ion-select-option>
-          <ion-select-option [value]="'jaws'" >Jaws</ion-select-option>
-          <ion-select-option [value]="'narrador'" >Narrador</ion-select-option>
-          <ion-select-option [value]="'nvda'" >NVDA</ion-select-option>
-          <ion-select-option [value]="'talkback'" >TalkBack</ion-select-option>
-          <ion-select-option [value]="'voiceaccess'" >VoiceAccess</ion-select-option>
-          <ion-select-option [value]="'voiceassistant'" >VoiceAssistant</ion-select-option>
-          <ion-select-option [value]="'voiceover'" >VoiceOver</ion-select-option>
-          <ion-select-option [value]="'alva'" >Alva</ion-select-option>
-          <ion-select-option [value]="'eco'" >ECO</ion-select-option>
-          <ion-select-option [value]="'focus'" >Focus</ion-select-option>
-          <ion-select-option [value]="'varioultra'" >VarioUltra</ion-select-option>
-          <ion-select-option [value]="'ampliación android'" >Ampliación Android</ion-select-option>
-          <ion-select-option [value]="'ampliación linux'" >Ampliación Linux</ion-select-option>
-          <ion-select-option [value]="'ampliación macos'" >Ampliación MacOs</ion-select-option>
-          <ion-select-option [value]="'ampliación ios'" >Ampliación iOs</ion-select-option>
-          <ion-select-option [value]="'lupa windows'" >Lupa Windows</ion-select-option>
-          <ion-select-option [value]="'zoomtext'" >ZoomText</ion-select-option>
-          <ion-select-option [value]="'alexa'" >Alexa</ion-select-option>
-          <ion-select-option [value]="'blindshell'">BlindShell</ion-select-option>
-          <ion-select-option [value]="'bme'" ><abbr title="Braille Muscial Edition">BME</abbr></ion-select-option>
-          <ion-select-option [value]="'edico'" >Edico</ion-select-option>
-          <ion-select-option [value]="'google assistant'" >Google Assistant</ion-select-option>
-          <ion-select-option [value]="'mecanet'" >Mecanet</ion-select-option>
-          <ion-select-option [value]="'mekanta'" >Mekanta</ion-select-option>
-          <ion-select-option [value]="'siri'" >Siri</ion-select-option>
-          <ion-select-option [value]="'teclado 2.0'" >Teclado 2.0</ion-select-option>
-          <ion-select-option [value]="'finereader'" >FineReader</ion-select-option>
-          <ion-select-option [value]="'omnipage'" >OmniPage</ion-select-option>
-          <ion-select-option [value]="'gestor once libros digitales'">Gestor <abbr title="Organización Nacional Ciegos Españoles">ONCE</abbr> Libros Digitales</ion-select-option>
-          <ion-select-option [value]="'milestone'" >Milestone</ion-select-option>
-          <ion-select-option [value]="'plextalk'">PlexTalk</ion-select-option>
-          <ion-select-option [value]="'victor reader stream 2'">Victor Reader Stream 2</ion-select-option>
-          <ion-select-option [value]="'victor reader stratuss'">Victor Reader Stratuss</ion-select-option>
-          <ion-select-option [value]="'fichapp'">FichApp</ion-select-option>
-          <ion-select-option [value]="'portal once'">PortalONCE</ion-select-option>
-          <ion-select-option [value]="'aplicaciones'">Aplicaciones</ion-select-option>
-          <ion-select-option [value]="'repositorio'">Repositorio</ion-select-option>
-        </ion-select>
-      </ion-item>
-
-      <ion-item>
-        <ion-label id="classLbl" for="classification">
-          Clasificación<abbr title="Campo obligatorio">*</abbr>
-        </ion-label>
-        
-        <ion-input [attr.aria-labelledby]="'classLbl'" [attr.aria-describedby]="'comment01 hint01'" type="text" formControlName="classification" id="classification" name="classification"
-        placeholder="ej: Voces" required class="txt" (keyup)="onKey($event, 1)"></ion-input> 
-        <div class="field-info">
-          <span id="hint01">Mínimo 3 caracteres.</span>
-          <span>{{ counter1 }}/150</span>
-          <span *ngIf="formItem.get('classification')?.invalid && formItem.get('classification')?.touched" id="comment01" class="error-msg" role="alert">
-            {{ counter1 < 3 ? 'La longitud mínima es de 3 caracteres. Por favor, introduce un término más descriptivo.' : 'Campo requerido.' }}
+          <span
+            *ngIf="formItem.get('classification')?.invalid && (formItem.get('classification')?.touched || submitAttempted)"
+            id="comment01"
+            class="error-msg"
+            role="alert"
+          >
+            {{ counter1 < 3 ? 'La longitud mínima es de 3 caracteres. Introduce un término más descriptivo.' : 'Campo obligatorio.' }}
           </span>
         </div>
-      </ion-item>
 
-      <ion-item>
-        <ion-label id="consultLbl" for="consult">Consulta<abbr title="Campo obligatorio">*</abbr></ion-label>
-        
-        <ion-textarea [attr.aria-labelledby]="'consultLbl'" [attr.aria-describedby]="'comment02 hint02'" formControlName="consult" id="consult" name="consult"
-        placeholder="Jaws o lee textos en inglés" (keyup)="onKey($event, 2)" class="txt"></ion-textarea>
-        <div class="field-info">
-          <span id="hint02">Mínimo 5 caracteres.</span>
-          <span>{{ counter2 }}/300</span>
-          <span *ngIf="formItem.get('consult')?.invalid && formItem.get('consult')?.touched" id="comment02" class="error-msg" role="alert">
-            {{ counter2 < 5 ? 'La longitud mínima es de 5 caracteres. Describe tu duda con más detalle.' : 'Campo requerido.' }}
+        <!-- Consulta -->
+        <div class="form-field">
+          <label id="consultLbl" for="consult" class="field-label">
+            Consulta <abbr title="Campo obligatorio">*</abbr>
+          </label>
+          <textarea
+            formControlName="consult"
+            id="consult"
+            name="consult"
+            rows="4"
+            class="input-bordered"
+            placeholder="Ej.: JAWS no lee textos en inglés al cambiar de idioma"
+            required
+            [attr.maxlength]="logged === 'connected' ? 300 : 500"
+            aria-describedby="hint02 comment02"
+            [attr.aria-invalid]="formItem.get('consult')?.invalid && (formItem.get('consult')?.touched || submitAttempted)"
+            (input)="updateCounter(2, $any($event.target).value)"
+          ></textarea>
+          <div class="field-info">
+            <span id="hint02">Mínimo 5 caracteres.</span>
+            <span>{{ counter2 }}/{{ logged === 'connected' ? 300 : 500 }}</span>
+          </div>
+          <span
+            *ngIf="formItem.get('consult')?.invalid && (formItem.get('consult')?.touched || submitAttempted)"
+            id="comment02"
+            class="error-msg"
+            role="alert"
+          >
+            {{ counter2 < 5 ? 'La longitud mínima es de 5 caracteres. Describe tu duda con más detalle.' : 'Campo obligatorio.' }}
           </span>
         </div>
-      </ion-item>
 
-      <ion-item>
-        <ion-label for="answer" position="floating">Solucion</ion-label>
-        <ion-textarea aria-label="Solución" type="text" formControlName="answer" id="answer" name="answer" type="text"
-        placeholder="Reinstalar las voces en inglés" (keyup)="onKey($event, 3)" class="txt"></ion-textarea>
-        <span>{{ counter3 }}/800</span>
-      </ion-item>
+        <!-- Solución -->
+        <div class="form-field">
+          <label for="answer" class="field-label">Solución (opcional)</label>
+          <textarea
+            formControlName="answer"
+            id="answer"
+            name="answer"
+            rows="4"
+            class="input-bordered"
+            placeholder="Ej.: Reinstalar las voces en inglés desde el sintetizador"
+            maxlength="800"
+            aria-describedby="hint03"
+            (input)="updateCounter(3, $any($event.target).value)"
+          ></textarea>
+          <div class="field-info">
+            <span id="hint03">Si ya conoces la solución, compártela aquí.</span>
+            <span>{{ counter3 }}/800</span>
+          </div>
+        </div>
 
-      <ion-item>
-        <ion-label for="comments" position="floating">Comentarios</ion-label>
-        <ion-textarea aria-label="Comentarios" type="text" formControlName="comments" id="comments" name="comments" type="text"
-        placeholder="Solución temporal" (keyup)="onKey($event, 4)" class="txt"></ion-textarea>
-        <span>{{ counter4 }}/800</span>
-      </ion-item>
+        <!-- Comentarios -->
+        <div class="form-field">
+          <label for="comments" class="field-label">Comentarios adicionales (opcional)</label>
+          <textarea
+            formControlName="comments"
+            id="comments"
+            name="comments"
+            rows="3"
+            class="input-bordered"
+            placeholder="Ej.: Solución temporal mientras se actualiza la versión"
+            maxlength="800"
+            aria-describedby="hint04"
+            (input)="updateCounter(4, $any($event.target).value)"
+          ></textarea>
+          <div class="field-info">
+            <span id="hint04">Notas o contexto extra de ayuda.</span>
+            <span>{{ counter4 }}/800</span>
+          </div>
+        </div>
 
-      <ion-item>
-        <ion-checkbox justify="start" role="checkbox" formControlName="historic" id="checkLbl" name="checkLbl" aria-checked="true" checked="true">Histórico</ion-checkbox>
-        <ion-label for="checkLbl">Histórico</ion-label>
-      </ion-item>
-    </ion-list>
-    
-    <ion-row>
-      <ion-col class="flex-container">
-        <button class="felx-item" type="submit" name="submit" [disabled]="formItem.invalid" id="success">{{ editId ? 'Actualizar' : 'Enviar' }}</button>
-        <button type="reset" class="danger"  id="reset">Borrar</button>
-        <button type="cancelar" id="cancel" routerLink="/index" >Cancelar</button>
-      </ion-col>
-    </ion-row>
-  </form>
+        <!-- Histórico -->
+        <div class="checkbox-field checkbox-row">
+          <input type="checkbox" id="checkLbl" name="checkLbl" formControlName="historic" />
+          <label for="checkLbl">Incluir en histórico</label>
+        </div>
+
+        <!-- Botones -->
+        <div class="flex-container form-actions">
+          <button type="submit" name="submit" class="btn-primary" id="success">
+            {{ editId ? 'Actualizar' : 'Enviar' }}
+          </button>
+          <button type="button" class="btn-danger" id="reset" (click)="onReset()">Borrar</button>
+          <a routerLink="/tabs/index" class="btn-secondary action-link" id="cancel">Cancelar</a>
+        </div>
+      </div>
+    </form>
+  </div>
 </ion-content>

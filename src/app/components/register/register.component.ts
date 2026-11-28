@@ -36,12 +36,14 @@ export class RegisterComponent  implements OnInit {
 
   onSubmit(){
     this.submitAttempt = true;
+    this.msgLabel = '';
     if (this.formReg.invalid) {
-      this.interactionSrvc.presentToast('Por favor, completa todos los campos correctamente.', 2000);
+      this.formReg.markAllAsTouched();
+      setTimeout(() => (document.querySelector('app-register [aria-invalid="true"]') as HTMLElement | null)?.focus());
       return;
     }
     if (this.formReg.get('password')?.value !== this.formReg.get('confirmPassword')?.value) {
-      this.interactionSrvc.presentToast('Las contraseñas no coinciden.', 2000);
+      this.msgLabel = 'Las contraseñas no coinciden. Escribe la misma en los dos campos.';
       return;
     }
     const { email, password } = this.formReg.value;
@@ -55,7 +57,7 @@ export class RegisterComponent  implements OnInit {
       if (error.code === 'auth/email-already-in-use') {
         msg = 'El correo electrónico ya está registrado.';
       }
-      this.interactionSrvc.presentToast(msg, 2000);
+      this.msgLabel = msg;
       console.log(error);
     });
    }

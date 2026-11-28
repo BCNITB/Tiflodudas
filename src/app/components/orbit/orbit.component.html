@@ -1,20 +1,19 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="comandos">Comandos</ion-select-option>
-      <ion-select-option value="configuracion">Configuración</ion-select-option>
-      <ion-select-option value="test">Test</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="comandos">Comandos</option>
+    <option value="configuracion">Configuración</option>
+    <option value="test">Test</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='comandos'">
+    <summary>
       Cambiar la Orbit de modo <abbr title="Interfaz de Dispositivo Humano">HID</abbr> a local.
     </summary>
     <div class="txt-content">
@@ -27,8 +26,8 @@
      </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       No se puede salir del fichero en uso.
     </summary>
     <div class="txt-content">
@@ -44,8 +43,8 @@
      </div>
   </details>
  
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos'">
+    <summary>
       ¿Qué significa Voluta Tarifa?
     </summary>
     <div class="txt-content">
@@ -55,8 +54,8 @@
      </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos' || category==='test'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos' || category==='test'">
+    <summary>
       Test de punzones(puntos).
     </summary>
     <div class="txt-content">
@@ -92,8 +91,8 @@
      </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='vincular'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='vincular'">
+    <summary>
       No se consigue vincular Orbit a JAWS.
     </summary>
     <div class="txt-content">

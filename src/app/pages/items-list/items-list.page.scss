@@ -1,86 +1,70 @@
-ion-card {
-    color: var(--ion-text-color);
+.page-header {
+  margin-bottom: 1.25rem;
 
-    h2 {
-        color: var(--ion-text-color);
-    }
-
-    p {
-        color: var(--ion-text-color);
-    }
+  h1 {
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+    text-transform: capitalize;
+  }
 }
 
-.super{
-    vertical-align: super;
-    font-size: 0.5rem;
-}
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--tiflo-color-border);
 
-/*.flex-container{
-    border-bottom: 0.05em solid black;
-}*/
-
-.title{
-    border-bottom: solid 0.1rem;
+  h2 {
+    margin: 0;
+  }
 }
 
 .items-ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: none;
 }
 
-.flex-container{
-    border-bottom: solid 0.1rem #d1d1d1;
-    
-    display: flex;
+.issue-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--tiflo-color-border);
+  max-width: none;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .issue-row {
     flex-direction: row;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    padding: 1em 0;
+  }
 }
 
-.flex-btn{
-    background-color: #ffd400; /* Darker yellow/amber for better visibility */
-    color: #000; /* Black text for high contrast */
-    font-weight: bold;
+.question {
+  margin: 0;
+  flex: 1 1 auto;
+  color: var(--tiflo-color-text);
 }
 
-.btn{
-    background-color: #1a8344; /* Darker green */
-    color: #fff;
-    padding: 0.5em 1em;
-    border-radius: 0.2rem;
-    border: none;
-    cursor: pointer;
+.issue-btn {
+  flex-shrink: 0;
+  align-self: flex-start;
 }
 
-.back-btn{
-    height: 3em;
-    width: 3em;
-    background: transparent;
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-
-    img {
-        height: 2em;
-        width: 2em;
-    }
-}
-
-
-@media only screen and (max-width: 765px) {
-    .flex-container{
-        flex-direction: column;
-    }
-
-    p{
-        width: 100%;
-    }
-
-    .flex-btn{
-        margin-bottom: 1vh;
-    }    
+@media (min-width: 640px) {
+  .issue-btn {
+    align-self: center;
+  }
 }

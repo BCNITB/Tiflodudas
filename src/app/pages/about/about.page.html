@@ -1,54 +1,60 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
+      <ion-menu-button class="focus" autoHide="false" aria-label="Abrir menú principal"></ion-menu-button>
     </ion-buttons>
     <ion-title>Acerca de</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" #content>
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Acerca de</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding" #content>
+  <div class="page-container">
+    <header class="page-header">
+      <h1>Acerca de Tiflodudas</h1>
+    </header>
 
-  <ion-card>
-    <p>
-      <span class="head">Versión</span>: La versión actual es {{ currentVersion }}.
-    </p>
-    <p>
-      <span class="head">Creador</span>: Gacs.
-    </p>
-  </ion-card>
-  <ion-card>
-    Si tienen cualquier consulta pueden escribir un correo electrónico a la siguiente dirección: 
-    <b>bcn4itb&#64;gmail.com</b>
-  </ion-card>
+    <section class="tiflo-card" aria-labelledby="info-heading">
+      <h2 id="info-heading">Información de la aplicación</h2>
+      <p>
+        <strong>Versión actual:</strong> {{ currentVersion || 'En desarrollo' }}.
+      </p>
+      <p>
+        <strong>Creador:</strong> Gacs.
+      </p>
+      <p>
+        Si tienes cualquier consulta, puedes escribir un correo electrónico a
+        <strong>bcn4itb&#64;gmail.com</strong> o utilizar el <a routerLink="/tabs/contact">formulario de contacto</a>.
+      </p>
+    </section>
 
-  <!-- TODO: ONLY WEB -->
-<!---->
-  <ion-card> 
-    <ion-card-header>
-      Atajos de teclado
-    </ion-card-header>
-    <ion-card-content>
-      A continuación se muestran los atajos de teclado disponibles en la aplicación web:
-      <ul>
-        <li><b>Shift + Alt + I</b>: Navegar a la página de inicio.</li>
-        <li><b>Shift + Alt + C</b>: Consultar la Base de Datos.</li>
-        <li><b>Shift + Alt + B</b>: Buscar en la lista de dudas.</li>
-        <li><b>Shift + Alt + O</b>: Ocultar o mostrar el Menú lateral.</li>
+    <section class="tiflo-card" aria-labelledby="shortcuts-heading">
+      <h2 id="shortcuts-heading">Atajos de teclado</h2>
+      <p>
+        En la aplicación web puedes utilizar atajos rápidos para navegar, cambiar el tema o enviar formularios:
+      </p>
+      <ul class="shortcuts-list">
+        <li><kbd>Alt</kbd> + <kbd>F6</kbd>: Saltar entre el menú lateral y el contenido principal.</li>
+        <li><kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>I</kbd> / <kbd>C</kbd> / <kbd>B</kbd> / <kbd>A</kbd> / <kbd>E</kbd> / <kbd>S</kbd> / <kbd>K</kbd>: Ir a Inicio, Consultar, Buscar, Tiflo IA, Enviar consulta, Configuración o Comandos de teclado.</li>
+        <li><kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>T</kbd> / <kbd>F</kbd>: Menú lateral, alternar tema o enfocar filtro/buscador.</li>
+        <li><kbd>Enter</kbd> (en formularios): Pulsar automáticamente el botón «Enviar».</li>
       </ul>
-    </ion-card-content>
-  </ion-card>
-  <!---->
+      <p class="shortcuts-more">
+        <a routerLink="/tabs/keyboard-shortcuts">Ver guía completa de comandos de teclado</a>
+      </p>
+    </section>
 
-  <div class="flex-container">
-    <button (click)="checkVersion()" [disabled]="isLoading" [attr.aria-busy]="isLoading" aria-live="polite">
-      <ion-spinner *ngIf="isLoading" name="crescent" slot="start" aria-hidden="true"></ion-spinner>
-      {{ isLoading ? 'Comprobando...' : 'Comprobar Actualizaciones' }}
-    </button>
+    <div class="flex-container">
+      <button
+        type="button"
+        class="btn-primary update-btn"
+        (click)="checkVersion()"
+        [disabled]="isLoading"
+        [attr.aria-busy]="isLoading"
+        aria-live="polite"
+      >
+        <ion-spinner *ngIf="isLoading" name="crescent" aria-hidden="true"></ion-spinner>
+        <span>{{ isLoading ? 'Comprobando...' : 'Comprobar actualizaciones' }}</span>
+      </button>
+    </div>
   </div>
 </ion-content>

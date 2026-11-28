@@ -52,7 +52,7 @@ export class DetailsPage implements OnInit {
   async erase(item: Items){
     const alert = await this.alertCtrl.create({
       header: 'Eliminar registro',
-      message: '¿Quieres elimnar este registro?',
+      message: '¿Quieres eliminar este registro?',
       buttons: [
         {
           text: 'No',
@@ -72,6 +72,7 @@ export class DetailsPage implements OnInit {
   async sendSol(){
     const modal = await this.modalCtrl.create({
       component: SendSolutionPage,
+      htmlAttributes: { 'aria-label': this.logged === 'connected' ? 'Editar entrada' : 'Proponer solución' },
       componentProps: {
         'id': this.cat
       }
@@ -122,8 +123,9 @@ export class DetailsPage implements OnInit {
   async presentToast(message: string, color: string = 'primary') {
     const toast = await this.toastController.create({
       message: message,
-      duration: 3000,
+      duration: 6000,
       color: color,
+      buttons: [{ text: 'Cerrar', role: 'cancel' }],
     });
     toast.present();
   }

@@ -1,14 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, FormArray, Validators, FormBuilder } from '@angular/forms';
+import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
+import { ModalController } from '@ionic/angular';
+import { ActivatedRoute } from '@angular/router';
 
 import { Categories } from 'src/app/interfaces/categories';
 import { CATEGORIES } from 'src/app/data/data';
-
-
-import { ModalController } from '@ionic/angular';
 import { FormModalPage } from 'src/app/modals/form-modal/form-modal.page';
-import { ActivatedRoute } from '@angular/router';
 import { ItemService } from 'src/app/services/item.service';
 
 @Component({
@@ -16,23 +14,20 @@ import { ItemService } from 'src/app/services/item.service';
   templateUrl: './new-entry.page.html',
   styleUrls: ['./new-entry.page.scss'],
 })
-
 export class NewEntryPage implements OnInit {
 
   logged: string;
-
   public formItem: FormGroup;
-
   categories: Categories[];
-
   category: any;
 
-  counter1: number;
-  counter2: number;
-  counter3: number;
-  counter4: number;
+  counter1: number = 0;
+  counter2: number = 0;
+  counter3: number = 0;
+  counter4: number = 0;
 
   editId: string | null = null;
+  submitAttempted: boolean = false;
 
   constructor(
     private fbBuilder: FormBuilder,
@@ -40,17 +35,9 @@ export class NewEntryPage implements OnInit {
     private route: ActivatedRoute,
     private title: Title,
     private itemSrvc: ItemService
-  ) { 
-
-    title.setTitle('Tiflodudas | Consulta');
-    //this.logged = String(this.route.snapshot.paramMap.get('id'));
+  ) {
+    title.setTitle('Enviar una consulta — Tiflodudas');
     this.logged = String(localStorage.getItem('state'));
-    
-    this.counter1 = 0;
-    this.counter2 = 0;
-    this.counter3 = 0;
-    this.counter4 = 0;
-
     this.formItem = new FormGroup({});
     this.categories = CATEGORIES.filter((category): category is Categories => category !== undefined);
   }
@@ -79,31 +66,33 @@ export class NewEntryPage implements OnInit {
           comments: item.comments,
           historic: item.historic
         });
-        this.counter1 = item.classification.length;
-        this.counter2 = item.consult.length;
-        this.counter3 = item.answer.length;
-        this.counter4 = item.comments.length;
+        this.counter1 = (item.classification || '').length;
+        this.counter2 = (item.consult || '').length;
+        this.counter3 = (item.answer || '').length;
+        this.counter4 = (item.comments || '').length;
       }
     });
   }
 
-  ionViewWillEnter(){
+  ionViewWillEnter() {
     this.logged = String(localStorage.getItem('state'));
   }
 
-  onKey(event:any, pos: number){
-    if(pos == 1)
-      this.counter1 = event.target.value.length;
-    if(pos == 2)
-      this.counter2 = event.target.value.length;
-    if(pos == 3)
-      this.counter3 = event.target.value.length;
-      if(pos == 4)
-      this.counter4 = event.target.value.length;
-   }
+  onKey(event: any, pos: number) {
+    this.updateCounter(pos, event?.target?.value ?? '');
+  }
 
-  initForm(){
-    if(this.logged == 'connected' || this.logged == 'Sí'){
+  updateCounter(pos: number, value: string) {
+    const len = (value || '').length;
+    if (pos === 1) this.counter1 = len;
+    if (pos === 2) this.counter2 = len;
+    if (pos === 3) this.counter3 = len;
+    if (pos === 4) this.counter4 = len;
+  }
+
+  initForm() {
+    this.submitAttempted = false;
+    if (this.logged === 'connected' || this.logged === 'Sí') {
       this.formItem = this.fbBuilder.group({
         category: new FormControl('', Validators.required),
         item: new FormControl('', Validators.required),
@@ -122,25 +111,51 @@ export class NewEntryPage implements OnInit {
         answer: new FormControl(''),
         comments: new FormControl(''),
         historic: new FormControl(true)
-      })
+      });
     }
   }
 
-  async onSubmit(){
-    console.log(this.formItem.value);
-    //const response = await this.itemSrvc.addItem(this.formItem.value);
-    
-    this.presentModal();
+  onReset() {
+    this.submitAttempted = false;
+    this.counter1 = 0;
+    this.counter2 = 0;
+    this.counter3 = 0;
+    this.counter4 = 0;
+    this.category = '';
+    this.formItem.reset({
+      category: this.logged === 'connected' ? '' : 'colaboración',
+      item: '',
+      classification: '',
+      consult: '',
+      answer: '',
+      comments: '',
+      historic: true
+    });
+  }
 
-    //console.log(response);
-    
-    //this.formItem = new FormGroup({});
-    //this.navCtrl.navigateForward('/form-answer');    
- }
+  focusField(event: Event, elementId: string) {
+    event.preventDefault();
+    const el = document.getElementById(elementId);
+    if (el) {
+      el.focus();
+    }
+  }
 
-  async presentModal(){
+  async onSubmit() {
+    this.submitAttempted = true;
+    this.formItem.markAllAsTouched();
+    if (this.formItem.invalid) {
+      // Lleva el foco al resumen de errores, que enlaza con cada campo
+      setTimeout(() => (document.querySelector('app-new-entry .error-summary') as HTMLElement | null)?.focus());
+      return;
+    }
+    await this.presentModal();
+  }
+
+  async presentModal() {
     const modal = await this.modalCtrl.create({
       component: FormModalPage,
+      htmlAttributes: { 'aria-label': this.editId ? 'Confirmar actualización' : 'Confirmar envío' },
       componentProps: {
         'iid': this.editId,
         'category': this.formItem.get('category')?.value,

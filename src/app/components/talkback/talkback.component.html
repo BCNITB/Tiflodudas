@@ -1,21 +1,20 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="configuracion">Configuración</ion-select-option>
-      <ion-select-option value="gestos">Gestos</ion-select-option>
-      <ion-select-option value="correo">Correo Electrónico</ion-select-option>
-      <ion-select-option value="vincular">Vincular</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="configuracion">Configuración</option>
+    <option value="gestos">Gestos</option>
+    <option value="correo">Correo Electrónico</option>
+    <option value="vincular">Vincular</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" id="consult_1" role="listitem" *ngIf="category==='all' || category==='gestos'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='gestos'">
+    <summary>
       Descolgar en un Sony Xperia con TalkBack activado.
     </summary>
     <div class="txt-content">
@@ -25,8 +24,8 @@
     </div>
   </details>
 
-  <details name="category" id="consult_1" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='dictado'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='dictado'">
+    <summary>
       El micro del teclado para el dictado aparece atenuado (inactivo).
     </summary>
     <div class="txt-content">
@@ -36,8 +35,8 @@
     </div>
   </details>
 
-  <details name="category" id="consult_1" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Activar transcripción de sonidos.
     </summary>
     <div class="txt-content">
@@ -52,8 +51,8 @@
     </div>
   </details>
 
-  <details name="category" id="consult_1" role="listitem" *ngIf="category==='all' || category==='gestos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='gestos'">
+    <summary>
       Desactivar la voz de TalkBack con un gesto.
     </summary>
     <div class="txt-content">
@@ -66,8 +65,8 @@
     </div>
   </details>
   
-  <details name="category" id="consult_1" role="listitem" *ngIf="category==='all' || category==='vincular'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='vincular'">
+    <summary>
       Conexión línea braille con TalkBack.
     </summary>
     <div class="txt-content">
@@ -78,12 +77,13 @@
       <ol>
         <li>Activar la conexión mediante Bluetooth.</li>
         <li>Vicular la línea braille.</li>
-        <li>Ir a:</li>
+        <li>Ir a:
         <ol>
           <li>Ajustes.</li>
           <li>Accesibilidad.</li>
           <li>BrailleBack.</li>
         </ol>
+        </li>
         <li>Comprobar que la línea braille está enlazada, si no lo est´´a pulsar sobre el desplegable y seleccionarla.</li>
       </ol>
       <p class="emphasy">Comentarios:</p>
@@ -94,8 +94,8 @@
     </div>
   </details>
   
-  <details name="category" id="consult_1" role="listitem" *ngIf="category==='all' || category==='correo'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='correo'">
+    <summary>
       Los correos de Outllok se leen con una voz inglesa.
     </summary>
     <div class="txt-content">

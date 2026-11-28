@@ -1,18 +1,209 @@
-#img-container{
-    text-align: center;
+.hero-card {
+  padding: 1.5rem;
+  margin-top: 0.5rem;
 }
 
-img{
-    width: 50vw;
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
 }
 
-.flex-container{
-    justify-content: space-around;
+@media (min-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+  }
 }
 
-@media screen and (max-width: 700px) {
-    .flex-container button{
-        margin-top: 0.5em;
-        margin-bottom: 0.5em;
-    }
+.hero-copy h1 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero-lead {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--tiflo-color-text);
+  margin-bottom: 1.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--tiflo-control-height);
+  padding: 0.75rem 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--tiflo-control-radius);
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+
+  ion-icon {
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+}
+
+a.btn-primary.action-link {
+  background-color: var(--tiflo-color-amber);
+  color: #14213D;
+  border: 2px solid transparent;
+
+  &:hover {
+    background-color: var(--tiflo-color-amber-hover);
+    color: #14213D;
+  }
+}
+
+a.btn-secondary.action-link {
+  background-color: var(--tiflo-color-surface);
+  color: var(--tiflo-color-accent);
+  border: 2px solid var(--tiflo-color-accent);
+
+  &:hover {
+    background-color: var(--tiflo-color-hover-bg);
+    color: var(--tiflo-color-accent);
+  }
+}
+
+.hero-media {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: var(--tiflo-card-radius);
+  border: 2px solid var(--tiflo-color-border);
+  /* PNG transparente con trazos oscuros: fondo claro en todos los temas */
+  background-color: #F6F8FC;
+}
+
+.section-block {
+  margin-top: 2rem;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  height: 100%;
+
+  p {
+    margin-bottom: 0;
+    color: var(--tiflo-color-text-secondary);
+    font-size: 1rem;
+  }
+}
+
+.quick-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+
+  h3 {
+    margin: 0;
+    color: var(--tiflo-color-accent);
+  }
+}
+
+.quick-icon {
+  font-size: 1.625rem;
+  color: var(--tiflo-color-accent);
+  flex-shrink: 0;
+}
+
+.info-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+
+  > .tiflo-card {
+    margin: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .info-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.styled-list {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 0;
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+@media (min-width: 768px) {
+  .compare-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.compare-box {
+  padding: 1rem 1.125rem;
+  border-radius: var(--tiflo-control-radius);
+  border: 2px solid var(--tiflo-color-border);
+  background-color: var(--tiflo-color-bg);
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
+.update-note {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  color: var(--tiflo-color-text-secondary);
+}
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
 }

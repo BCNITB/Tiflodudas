@@ -21,6 +21,12 @@
   --tiflo-color-navy: #0B2E6B;        /* Azul marino principal y menú */
   --tiflo-color-navy-rgb: 11, 46, 107;
   --tiflo-color-navy-hover: #1D4590;  /* Hover azul */
+  /* Acento para texto, iconos y bordes sobre fondo o tarjeta. Cambia con el tema:
+     usar este token (y no navy, que solo es color de fondo) en los componentes. */
+  --tiflo-color-accent: #0B2E6B;
+  --tiflo-color-accent-hover: #1D4590;
+  --tiflo-color-hover-bg: #EBF1FA;    /* Fondo al pasar el puntero */
+  --tiflo-color-table-head-bg: #EBF1FA;
   --tiflo-color-amber: #FFC933;       /* Ámbar acción principal y activa */
   --tiflo-color-amber-rgb: 255, 201, 51;
   --tiflo-color-amber-hover: #EBB21C;
@@ -46,6 +52,11 @@
   --tiflo-state-error-text: #9E101D;
   --tiflo-state-error-bg: #FDF0F1;
   --tiflo-state-error-border: #F39AA1;
+  /* Texto de estado directamente sobre fondo o tarjeta (sin fondo propio) */
+  --tiflo-color-error-text: var(--tiflo-state-error-text);
+  --tiflo-color-warning-text: var(--tiflo-state-warning-text);
+  --tiflo-color-danger: #9E101D;
+  --tiflo-color-danger-hover: #7D0B16;
 
   /* Dimensiones de componentes accesibles */
   --tiflo-control-height: 3.25rem;     /* 52px */
@@ -53,7 +64,7 @@
   --tiflo-control-radius: 0.5rem;      /* 8px */
   --tiflo-card-radius: 0.75rem;        /* 12px */
   --tiflo-touch-target-min: 2.75rem;   /* 44px mínimo para WCAG 2.5.8 */
-  --tiflo-checkbox-size: 1.5rem;       /* 24px */
+  --tiflo-checkbox-size: max(1.5rem, 25px); /* nunca menos de 24px (WCAG 2.5.8) */
 
   /* Enlace a variables CSS de Ionic */
   --ion-font-family: var(--tiflo-font-family);
@@ -98,6 +109,10 @@
 html[color-theme="dark"] {
   --tiflo-color-navy: #15397A;
   --tiflo-color-navy-hover: #224C9E;
+  --tiflo-color-accent: #FFC933;
+  --tiflo-color-accent-hover: #FFE082;
+  --tiflo-color-hover-bg: #22345A;
+  --tiflo-color-table-head-bg: #1F3254;
   --tiflo-color-amber: #FFC933;
   --tiflo-color-text: #F1F5F9;
   --tiflo-color-text-secondary: #CBD5E1;
@@ -119,16 +134,39 @@ html[color-theme="dark"] {
   --tiflo-state-error-text: #FC8181;
   --tiflo-state-error-bg: #3C1217;
   --tiflo-state-error-border: #9B2C2C;
+  --tiflo-color-danger: #B91C1C;
+  --tiflo-color-danger-hover: #991B1B;
 
   /* Mapeo Ionic en modo oscuro */
   --ion-background-color: var(--tiflo-color-bg);
   --ion-background-color-rgb: 14, 23, 38;
   --ion-text-color: var(--tiflo-color-text);
   --ion-text-color-rgb: 241, 245, 249;
-  --ion-color-primary: var(--tiflo-color-navy);
-  --ion-color-primary-contrast: #FFFFFF;
+  /* Primario ámbar: el azul marino no llega a 3:1 sobre las superficies oscuras
+     (interruptores, deslizadores, botones de alertas). */
+  --ion-color-primary: #FFC933;
+  --ion-color-primary-rgb: 255, 201, 51;
+  --ion-color-primary-contrast: #14213D;
+  --ion-color-primary-contrast-rgb: 20, 33, 61;
+  --ion-color-primary-shade: #e0b12d;
+  --ion-color-primary-tint: #ffce47;
   --ion-color-secondary: var(--tiflo-color-amber);
   --ion-color-secondary-contrast: #14213D;
+
+  /* Escala de Ionic: sin ella usa grises pensados para fondo claro */
+  --ion-color-step-50: #17243B;
+  --ion-color-step-100: #1F2E49;
+  --ion-color-step-150: #2A3B5A;
+  --ion-color-step-200: #35476A;
+  @each $step in 250, 300, 350, 400, 450, 500 {
+    --ion-color-step-#{$step}: #A3B4D1;
+  }
+  @each $step in 550, 600, 650, 700, 750 {
+    --ion-color-step-#{$step}: #CBD5E1;
+  }
+  @each $step in 800, 850, 900, 950 {
+    --ion-color-step-#{$step}: #F1F5F9;
+  }
 
   --ion-item-background: var(--tiflo-color-surface);
   --ion-card-background: var(--tiflo-color-surface);
@@ -145,10 +183,32 @@ html[color-theme="custom"] {
   --ion-text-color: var(--custom-text-color, #000000);
   --ion-item-background: var(--custom-background-color, #FFFFFF);
   --ion-card-background: var(--custom-background-color, #FFFFFF);
-  --ion-toolbar-background: var(--custom-background-color, #FFFFFF);
-  --ion-toolbar-color: var(--custom-text-color, #000000);
 
   --tiflo-color-bg: var(--custom-background-color, #FFFFFF);
   --tiflo-color-surface: var(--custom-background-color, #FFFFFF);
   --tiflo-color-text: var(--custom-text-color, #000000);
+
+  /* Todo lo que se pinta sobre el fondo elegido usa el color de texto elegido */
+  --tiflo-color-text-secondary: var(--custom-text-color, #000000);
+  --tiflo-color-accent: var(--custom-text-color, #000000);
+  --tiflo-color-accent-hover: var(--custom-text-color, #000000);
+  --tiflo-color-hover-bg: var(--custom-background-color, #FFFFFF);
+  --tiflo-color-table-head-bg: var(--custom-background-color, #FFFFFF);
+  --tiflo-color-border: var(--custom-text-color, #000000);
+  --tiflo-color-border-control: var(--custom-text-color, #000000);
+  --tiflo-color-error-text: var(--custom-text-color, #000000);
+  --tiflo-color-warning-text: var(--custom-text-color, #000000);
+  --tiflo-color-focus: var(--custom-text-color, #000000);
+  --tiflo-color-focus-halo: var(--custom-background-color, #FFFFFF);
+
+  --ion-color-primary: var(--custom-text-color, #000000);
+  --ion-color-primary-contrast: var(--custom-background-color, #FFFFFF);
+  --ion-color-primary-shade: var(--custom-text-color, #000000);
+  --ion-color-primary-tint: var(--custom-text-color, #000000);
+  @each $step in 50, 100, 150, 200 {
+    --ion-color-step-#{$step}: var(--custom-background-color, #FFFFFF);
+  }
+  @each $step in 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950 {
+    --ion-color-step-#{$step}: var(--custom-text-color, #000000);
+  }
 }

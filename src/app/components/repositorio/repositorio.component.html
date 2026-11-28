@@ -1,18 +1,17 @@
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="aplicaciones">Aplicaciones</ion-select-option>
-      <ion-select-option value="cuentos">Cuentos</ion-select-option>
-      <ion-select-option value="juegos">Juegos</ion-select-option>
-      <ion-select-option value="outlook">Outlook</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="aplicaciones">Aplicaciones</option>
+    <option value="cuentos">Cuentos</option>
+    <option value="juegos">Juegos</option>
+    <option value="outlook">Outlook</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" *ngIf="category==='all' || category==='outlook'" class="odd" role="listitem">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='outlook'" class="odd">
+    <summary>
       Outlook da el siguiente error: <b>Error de archivo en el convertidor Valores separados por comas al inicializar un convertidor para generar la información de campo.
         Compruebe que dispone del archivo correcto, que tiene permisos para abrirlo y que no está abierto en otro programa</b>.
     </summary>
@@ -23,13 +22,13 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='juegos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='juegos'">
+    <summary>
       Juego accesible para ordenador y consola.
     </summary>
     <div class="txt-content">
       <p>
-        <a href="https://store.steampowered.com/agecheck/app/1341820/?l=spanish" target="_blank" aria-label="As Dusk Falls, enlace a Steam">As Dusk Falls<span class="scr-only">(se abre en una nueva ventana)</span></a>. Es un juego de 
+        <a href="https://store.steampowered.com/agecheck/app/1341820/?l=spanish" target="_blank">As Dusk Falls<span class="scr-only">(se abre en una nueva ventana)</span></a>. Es un juego de 
         aventuras interactivo que se centra en la narrativa y las decisiones del jugador. 
       </p>
       <p>
@@ -42,8 +41,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='cuentos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='cuentos'">
+    <summary>
       Cuento interactivo de La casita de las 3 mellizas.
     </summary>
     <div class="txt-content">
@@ -60,8 +59,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Programa para personalizar Windows 11.
     </summary>
     <div class="txt-content">
@@ -70,13 +69,13 @@
         desarrollado por Microsoft y puede no ser compatible con todas las versiones de Windows 11, sobretodo cuando se actualiza Windows 11.
       </p>
       <p>
-        Enlace a <a href="https://windhawk.net/" target="_blank" aria-label="Windhawk, se abre en una nueva ventana">LWindhawk<span class="scr-only">(se abre en una nueva ventana)</span></a>.
+        Enlace a <a href="https://windhawk.net/" target="_blank">Windhawk<span class="scr-only">(se abre en una nueva ventana)</span></a>.
       </p>
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Complemento para hacer Edico acceible con NVDA.
     </summary>
     <div class="txt-content">
@@ -87,8 +86,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Hacer que JAWS verbalice con distintas voces el texto con formatos de 
       negrita, subrayado y cursiva. 
     </summary>

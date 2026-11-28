@@ -73,7 +73,7 @@ export class FormModalPage implements OnInit {
       this.interactionSrvc.presentToast('Registro subido correctamente.', 2000);
     }
 
-    this.navCtrl.navigateForward('/index');
+    this.navCtrl.navigateForward('/tabs/index');
     this.dismiss();
   }
 }

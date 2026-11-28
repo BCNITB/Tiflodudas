@@ -1,33 +1,67 @@
-button{
-    margin-top: 0;
-    background-color: #1a8344; /* Darker green */
-    color: #fff;
-    padding: 1em 1em;
-    border-radius: 0.2rem;
-    border: none;
-    cursor: pointer;
+.detail-card {
+  margin-top: 0.5rem;
 }
 
-.danger{
-    background-color: #c50000; /* Darker red */
-    color: #fff;
-    padding: 1em 1em;
-    border-radius: 0.2rem;
-    border: none;
-    cursor: pointer;
+.detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
-.back-btn{
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
+.detail-device {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--tiflo-color-text-secondary);
+  text-transform: capitalize;
+}
 
-    img {
-        width: 1.5em;
-        height: auto;
-    }
+.detail-card h1 {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.detail-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detail-block {
+  padding: 1rem 1.125rem;
+  border-radius: var(--tiflo-control-radius);
+  border: 1px solid var(--tiflo-color-border);
+  background-color: var(--tiflo-color-bg);
+
+  dt {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tiflo-color-accent);
+    margin-bottom: 0.375rem;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--tiflo-color-text);
+    line-height: 1.55;
+    max-width: var(--tiflo-max-line-length);
+  }
+}
+
+.empty-answer {
+  color: var(--tiflo-color-warning-text) !important;
+  font-weight: 600;
+}
+
+.muted-text {
+  color: var(--tiflo-color-text-secondary) !important;
+}
+
+.detail-actions {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
 }

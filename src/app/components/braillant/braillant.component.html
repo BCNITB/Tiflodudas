@@ -1,24 +1,23 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="actualizcion">Acualización</ion-select-option>
-      <ion-select-option value="comandos">Comandos</ion-select-option>
-      <ion-select-option value="compatibilidad">Compatibilidad</ion-select-option>
-      <ion-select-option value="configuracion">Configuración</ion-select-option>
-      <ion-select-option value="conexion">Conexión</ion-select-option>
-      <ion-select-option value="linea braille">Línea Braille</ion-select-option>
-      <ion-select-option value="sintesi voz">Síntesis de voz</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>      
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="actualizcion">Acualización</option>
+    <option value="comandos">Comandos</option>
+    <option value="compatibilidad">Compatibilidad</option>
+    <option value="configuracion">Configuración</option>
+    <option value="conexion">Conexión</option>
+    <option value="linea braille">Línea Braille</option>
+    <option value="sintesi voz">Síntesis de voz</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='actualizcion' || category==='configuracion'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='actualizcion' || category==='configuracion'">
+    <summary>
       El menú contextual completo no aparece en la aplicación Editor. Solo aparecen las opciones: Menú de archivos, Menú de edición, Menú de marcadores y Cerrar.
     </summary>
     <div class="txt-content">
@@ -40,8 +39,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='linea braille' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='linea braille' || category==='comandos'">
+    <summary>
       Si se pulsa cor + E tras un texto, el mensaje no se envía.
     </summary>
     <div class="txt-content">
@@ -56,8 +55,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='sintesi voz'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='sintesi voz'">
+    <summary>
       La síntesis de voz de Brailliant no lee los textos creados directamente en el Brailliant o añadidos desde un ordenador.
     </summary>
     <div class="txt-content">
@@ -79,8 +78,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos'">
+    <summary>
       Comando o tecla de Brailliant para acceder a las opciones en un iPhone.
     </summary>
     <div class="txt-content">
@@ -91,8 +90,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       No se verbaliza el texto que se escribe, ni al navegar por palabras (cor+5 o cor+2) lee el texto escrito.
     </summary>
     <div class="txt-content">
@@ -102,8 +101,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='conexion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='conexion'">
+    <summary>
       Enlazar anotador Brailliant con Android.
     </summary>
     <div class="txt-content">
@@ -118,8 +117,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='compatibilidad'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='compatibilidad'">
+    <summary>
       Abrir un fichero *.bra desde los editores de Brailliant BI.
     </summary>
     <div class="txt-content">
@@ -139,8 +138,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos' || category==='linea braille'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos' || category==='linea braille'">
+    <summary>
       Al pulsar el comando coor + 6 para aumentar velocidad el Braillant emite un pitido pero no modifica la velocidad de refresco de la línea braille.
     </summary>
     <div class="txt-content">

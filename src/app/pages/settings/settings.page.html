@@ -1,101 +1,192 @@
-<ion-header>
+<ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
+      <ion-menu-button class="focus" autoHide="false" aria-label="Abrir menú principal"></ion-menu-button>
     </ion-buttons>
     <ion-title>Configuración</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <ion-list>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-container">
+    <header class="page-header">
+      <h1>Configuración de accesibilidad</h1>
+      <p class="page-intro">
+        Personaliza el tema visual, el tamaño del texto, la tipografía y las notificaciones. Por defecto se respeta la preferencia claro u oscuro de tu sistema.
+      </p>
+    </header>
 
-    <ion-item>
-      <ion-label>Seleccionar Modo</ion-label>
-      <ion-select [(ngModel)]="selectedTheme" (ionChange)="changeTheme()">
-        <ion-select-option value="system">Sistema</ion-select-option>
-        <ion-select-option value="light">Claro</ion-select-option>
-        <ion-select-option value="dark">Oscuro</ion-select-option>
-        <ion-select-option value="custom">Personalizado</ion-select-option>
-      </ion-select>
-    </ion-item>
+    <!-- Apariencia y Tema -->
+    <section class="tiflo-card settings-card" aria-labelledby="appearance-heading">
+      <h2 id="appearance-heading">Apariencia y contraste</h2>
 
-    <ion-item>
-      <ion-label>Tamaño del Texto</ion-label>
-      <ion-range min="0.5" max="2" step="0.1" [(ngModel)]="fontMultiplier" (ionChange)="changeFontMultiplier()">
-        <ion-label slot="start">0.5</ion-label>
-        <ion-label slot="end">2</ion-label>
-      </ion-range>
-    </ion-item>
+      <div class="form-field">
+        <label for="theme-select" class="field-label">Modo de color</label>
+        <select
+          id="theme-select"
+          class="input-bordered"
+          [(ngModel)]="selectedTheme"
+          (ngModelChange)="changeTheme()"
+        >
+          <option value="system">Sistema (automático)</option>
+          <option value="light">Claro</option>
+          <option value="dark">Oscuro</option>
+          <option value="custom">Personalizado</option>
+        </select>
+      </div>
 
-    <div *ngIf="selectedTheme === 'custom'">
-      <ion-item>
-        <ion-label>Color de Fondo</ion-label>
-        <ion-select [(ngModel)]="customBackgroundColor" (ionChange)="changeCustomColor()">
-          <ion-select-option value="#000000">Negro</ion-select-option>
-          <ion-select-option value="#FFFFFF">Blanco</ion-select-option>
-          <ion-select-option value="#0000FF">Azul</ion-select-option>
-          <ion-select-option value="#FFFF00">Amarillo</ion-select-option>
-        </ion-select>
-      </ion-item>
+      <div *ngIf="selectedTheme === 'custom'" class="custom-colors-panel">
+        <div class="custom-grid">
+          <div class="form-field">
+            <label for="custom-bg-select" class="field-label">Color de fondo</label>
+            <select
+              id="custom-bg-select"
+              class="input-bordered"
+              [(ngModel)]="customBackgroundColor"
+              (ngModelChange)="changeCustomColor()"
+            >
+              <option value="#000000">Negro</option>
+              <option value="#FFFFFF">Blanco</option>
+              <option value="#0000FF">Azul</option>
+              <option value="#FFFF00">Amarillo</option>
+            </select>
+          </div>
 
-      <ion-item>
-        <ion-label>Color del Texto</ion-label>
-        <ion-select [(ngModel)]="customTextColor" (ionChange)="changeCustomColor()">
-          <ion-select-option value="#000000">Negro</ion-select-option>
-          <ion-select-option value="#FFFFFF">Blanco</ion-select-option>
-          <ion-select-option value="#0000FF">Azul</ion-select-option>
-          <ion-select-option value="#FFFF00">Amarillo</ion-select-option>
-        </ion-select>
-      </ion-item>
+          <div class="form-field">
+            <label for="custom-text-select" class="field-label">Color del texto</label>
+            <select
+              id="custom-text-select"
+              class="input-bordered"
+              [(ngModel)]="customTextColor"
+              (ngModelChange)="changeCustomColor()"
+            >
+              <option value="#000000">Negro</option>
+              <option value="#FFFFFF">Blanco</option>
+              <option value="#0000FF">Azul</option>
+              <option value="#FFFF00">Amarillo</option>
+            </select>
+          </div>
+        </div>
 
-      <ion-item>
-        <ion-label>Ratio de Contraste</ion-label>
-        <ion-text>{{ contrastRatio.toFixed(2) }}</ion-text>
-      </ion-item>
+        <div class="contrast-box" aria-live="polite">
+          <span class="contrast-label">Ratio de contraste: <strong>{{ contrastRatio.toFixed(2) }}:1</strong></span>
+          <span
+            class="badge-status"
+            [ngClass]="contrastRatio >= 4.5 ? 'badge-operativa' : 'badge-error'"
+          >
+            {{ contrastRatio >= 4.5 ? 'Cumple WCAG AA (mínimo 4,5:1)' : 'Contraste insuficiente: la combinación no se aplica (mínimo 4,5:1)' }}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tipografía y lectura -->
+    <section class="tiflo-card settings-card" aria-labelledby="typography-heading">
+      <h2 id="typography-heading">Tipografía y lectura</h2>
+
+      <div class="form-field">
+        <p class="field-label range-label">
+          Tamaño del texto ({{ (fontMultiplier * 100).toFixed(0) }}%)
+        </p>
+        <ion-range
+          id="font-size-range"
+          min="0.75"
+          max="2"
+          step="0.1"
+          [(ngModel)]="fontMultiplier"
+          (ionChange)="changeFontMultiplier()"
+          aria-label="Tamaño del texto"
+        >
+          <span slot="start" class="range-bound">75%</span>
+          <span slot="end" class="range-bound">200%</span>
+        </ion-range>
+      </div>
+
+      <div class="settings-grid">
+        <div class="form-field">
+          <label for="font-family-select" class="field-label">Fuente del texto</label>
+          <select
+            id="font-family-select"
+            class="input-bordered"
+            [(ngModel)]="selectedFontFamily"
+            (ngModelChange)="changeFontFamily()"
+          >
+            <option value="atkinson">Atkinson Hyperlegible (Recomendada)</option>
+            <option value="system-ui">Sistema</option>
+            <option value="sans-serif">Sans-serif</option>
+            <option value="bold-font">Negrita reforzada</option>
+            <option value="monospace">Monoespaciada</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="line-height-select" class="field-label">Interlineado</label>
+          <select
+            id="line-height-select"
+            class="input-bordered"
+            [(ngModel)]="selectedLineHeight"
+            (ngModelChange)="changeLineHeight()"
+          >
+            <option [ngValue]="1">Sencillo (1.0)</option>
+            <option [ngValue]="1.5">Recomendado (1.5)</option>
+            <option [ngValue]="2">Doble (2.0)</option>
+            <option [ngValue]="2.5">Amplio (2.5)</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="text-align-select" class="field-label">Alineación del texto</label>
+          <select
+            id="text-align-select"
+            class="input-bordered"
+            [(ngModel)]="selectedTextAlign"
+            (ngModelChange)="changeTextAlign()"
+          >
+            <option value="left">Izquierda</option>
+            <option value="right">Derecha</option>
+            <option value="center">Centro</option>
+            <option value="justify">Justificado</option>
+          </select>
+        </div>
+      </div>
+
+      <div
+        class="preview-box"
+        [style.font-size.rem]="1.125 * fontMultiplier"
+        [style.line-height]="selectedLineHeight"
+        [style.text-align]="selectedTextAlign"
+      >
+        <p class="preview-title">Vista previa de lectura</p>
+        <p class="preview-sample">
+          Este es un texto de ejemplo para comprobar el tamaño, el interlineado y la alineación seleccionados.
+        </p>
+      </div>
+    </section>
+
+    <!-- Notificaciones -->
+    <section class="tiflo-card settings-card" aria-labelledby="notifications-heading">
+      <h2 id="notifications-heading">Notificaciones</h2>
+      <div class="checkbox-row">
+        <input
+          type="checkbox"
+          role="switch"
+          id="push-switch"
+          [(ngModel)]="pushNotificationsEnabled"
+          (ngModelChange)="togglePushNotifications()"
+          aria-describedby="push-help"
+        />
+        <label for="push-switch">
+          <strong>Notificaciones Push</strong>
+        </label>
+      </div>
+      <p id="push-help" class="field-help">Disponibles en la aplicación instalada en dispositivos móviles.</p>
+    </section>
+
+    <!-- Restablecer -->
+    <div class="flex-container reset-row">
+      <button type="button" class="btn-danger" (click)="resetSettings()">
+        Restablecer valores predeterminados
+      </button>
     </div>
-
-    <ion-item>
-      <ion-label>Fuente del Texto</ion-label>
-      <ion-select [(ngModel)]="selectedFontFamily" (ionChange)="changeFontFamily()">
-        <ion-select-option value="system-ui">Sistema</ion-select-option>
-        <ion-select-option value="sans-serif">Sans-serif</ion-select-option>
-        <ion-select-option value="bold-font">Bold</ion-select-option>
-        <ion-select-option value="monospace">Monospace</ion-select-option>
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label>Interlineado</ion-label>
-      <ion-select [(ngModel)]="selectedLineHeight" (ionChange)="changeLineHeight()">
-        <ion-select-option value="1">Sencillo</ion-select-option>
-        <ion-select-option value="1.5">1.5</ion-select-option>
-        <ion-select-option value="2">Doble</ion-select-option>
-        <ion-select-option value="2.5">2.5</ion-select-option>
-      </ion-select>
-    </ion-item>
-
-    <ion-item>
-      <ion-label>Alineación del Texto</ion-label>
-      <ion-select [(ngModel)]="selectedTextAlign" (ionChange)="changeTextAlign()">
-        <ion-select-option value="left">Izquierda</ion-select-option>
-        <ion-select-option value="right">Derecha</ion-select-option>
-        <ion-select-option value="center">Centro</ion-select-option>
-        <ion-select-option value="justify">Justificado</ion-select-option>
-      </ion-select>
-    </ion-item>
-
-    <div [style.font-size.em]="1 * fontMultiplier" class="ion-padding">
-      <p>Este es un texto de ejemplo para que puedas ver el tamaño de la fuente.</p>
-    </div>
-
-  </ion-list>
-
-  <ion-item>
-    <ion-label>Notificaciones en Push</ion-label>
-    <ion-toggle [(ngModel)]="pushNotificationsEnabled" (ionChange)="togglePushNotifications()" aria-label="Activar o desactivar las notificaciones en push"></ion-toggle>
-  </ion-item>
-
-  <ion-button expand="block" color="danger" (click)="resetSettings()">Restablecer valores</ion-button>
-
+  </div>
 </ion-content>

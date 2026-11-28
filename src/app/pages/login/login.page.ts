@@ -62,7 +62,10 @@ export class LoginPage implements OnInit {
 
     this.itemsSrvc.getItems().subscribe(items =>{
       this.items = items;
-      
+      this.count = 0;
+      this.countNew = 0;
+      this.countContact = 0;
+
       for(let i of items){
         if(i.category == 'Solución Propuesta'){
           this.count = this.count + 1;
@@ -71,7 +74,7 @@ export class LoginPage implements OnInit {
           this.countNew = this.countNew + 1;
         }
         if(i.category == 'contacto'){
-          this.countNew = this.countContact + 1;
+          this.countContact = this.countContact + 1;
         }
       }
     });

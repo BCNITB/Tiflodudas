@@ -1,31 +1,30 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="aplicaciones">Aplicaciones</ion-select-option>
-      <ion-select-option value="comandos">Comandos</ion-select-option>
-      <ion-select-option value="configuración">Configuración</ion-select-option>
-      <ion-select-option value="correo electrónico">Correo Electrónico</ion-select-option>
-      <ion-select-option value="dongle">Dongle</ion-select-option>
-      <ion-select-option value="excel">Excel</ion-select-option>
-      <ion-select-option value="instalación">Instalación</ion-select-option>
-      <ion-select-option value="lectura">Lectura</ion-select-option>
-      <ion-select-option value="linea">Línea braille</ion-select-option>
-      <ion-select-option value="menú de inicio">Menú de Inicio</ion-select-option>
-      <ion-select-option value="outlook">Outlook</ion-select-option>
-      <ion-select-option value="scripts">Scripts</ion-select-option>
-      <ion-select-option value="vpn"><abbr title="Virtual Private Network">VPN</abbr></ion-select-option>
-      <ion-select-option value="word">Word</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="aplicaciones">Aplicaciones</option>
+    <option value="comandos">Comandos</option>
+    <option value="configuración">Configuración</option>
+    <option value="correo electrónico">Correo Electrónico</option>
+    <option value="dongle">Dongle</option>
+    <option value="excel">Excel</option>
+    <option value="instalación">Instalación</option>
+    <option value="lectura">Lectura</option>
+    <option value="linea">Línea braille</option>
+    <option value="menú de inicio">Menú de Inicio</option>
+    <option value="outlook">Outlook</option>
+    <option value="scripts">Scripts</option>
+    <option value="vpn"><abbr title="Virtual Private Network">VPN</abbr></option>
+    <option value="word">Word</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Jaws no lee los elementos del Menú de Inicio de Windows.
     </summary>
     <div class="txt-content">
@@ -52,8 +51,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuración'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuración'">
+    <summary>
       Modificar la tecla Insert de Jaws y asignarle otra tecla que no sea Bloq. mayúsc.
     </summary>
     <div class="txt-content">
@@ -80,8 +79,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuración'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuración'">
+    <summary>
       Los menús aparecen en inglés a pesar de que se marcaba para que fueran en castellano (el teclado está configurado como danés por el usuario).
     </summary>
     <div class="txt-content">
@@ -92,8 +91,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='lectura'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='lectura'">
+    <summary>
       Cuando Jaws lee "Mouse Over" la ayuda de Jaws indica que la combinación de teclas a utilizar es Insert + Ctrl + Enter, pero al utilizar esa combinación de teclas Jaws no hace 
       nada.
     </summary>
@@ -104,8 +103,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrónico' || category==='outlook'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrónico' || category==='outlook'">
+    <summary>
       Al escribir la dirección para enviar el correo Jaws no lee las sugerencias ni el desplegable con las opciones, tampoco utilizando la combinación insert + cursor.
     </summary>
     <div class="txt-content">
@@ -115,8 +114,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='correo electrónico'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='correo electrónico'">
+    <summary>
       Cuando Jaws lee "Mouse Over" la ayuda de Jaws indica que la combinación de teclas a utilizar es Insert + Ctrl + Enter, pero al utilizar esa combinación de teclas Jaws no hace 
       nada.
     </summary>
@@ -127,8 +126,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='word'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='word'">
+    <summary>
       Al utilizar Jaws con el revisor ortográfico dice tras cada palabra "marcador de espacio".
     </summary>
     <div class="txt-content">
@@ -144,8 +143,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='lectura'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='lectura'">
+    <summary>
       El motor de Vocalizer no aparece en la lista de selección.
     </summary>
     <div class="txt-content">
@@ -155,8 +154,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='vpn'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='vpn'">
+    <summary>
       Mensaje de error al entrar al ordenador mediante <abbr title="Virtual Private Network">VPN</abbr> por fallo del controlador de vídeo de Jaws. En algunas ocasiones Jaws no 
       lee y se queda colgado.
     </summary>
@@ -167,8 +166,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='dongle'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='dongle'">
+    <summary>
       Jaws no reconoce el Dongle pero el sistema sí.
     </summary>
     <div class="txt-content">
@@ -178,8 +177,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='lectura'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='lectura'">
+    <summary>
       Al actualizar de Jaws 2019 a Jaws 2020 Jaws habla en inglés y no permite cambiar el idioma.
     </summary>
     <div class="txt-content">
@@ -189,8 +188,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuración'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuración'">
+    <summary>
       En un texto escrito, al pulsar sobre el cursor de subir o bajar Jaws dice: “Acciones: deshacer acciones automáticas”.
     </summary>
     <div class="txt-content">
@@ -205,8 +204,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='instalación'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='instalación'">
+    <summary>
       Herramienta para activar Jaws remotamente.
     </summary>
     <div class="txt-content">
@@ -216,8 +215,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuración'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuración'">
+    <summary>
       Al escribir Jaws dice la letra y una palabra. Por ejemplo, A alfa.
     </summary>
     <div class="txt-content">
@@ -237,8 +236,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='excel'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='excel'">
+    <summary>
       Al pegar una columna completa  Excel deja de leer el contenido de las celdas e indica sólo la posición de la mismas.
     </summary>
     <div class="txt-content">
@@ -248,8 +247,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='correo electrónico'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='correo electrónico'">
+    <summary>
       Al pulsar <b>Insert + A</b> para abrir un archivo adjunto, éste no se abre. Tampoco se puede abrir con el menú contextual.
     </summary>
     <div class="txt-content">
@@ -265,8 +264,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos' || category==='aplicaciones' || category==='vpn'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos' || category==='aplicaciones' || category==='vpn'">
+    <summary>
       Pasar de remoto a local.
     </summary>
     <div class="txt-content">
@@ -277,8 +276,8 @@
   </details>
   
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos'">
+    <summary>
       Activación cursor táctil.
     </summary>
     <div class="txt-content">
@@ -288,8 +287,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='word'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='word'">
+    <summary>
       Al utilizar el correcto éste se queda colgado.
     </summary>
     <div class="txt-content">
@@ -299,8 +298,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='lectura'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='lectura'">
+    <summary>
       Jaws no enuncia la configuración de Windows 10.
     </summary>
     <div class="txt-content">
@@ -324,8 +323,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='lectura' || category==='outlook'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='lectura' || category==='outlook'">
+    <summary>
       Jaws lee toda la información del mensaje al situar el foco sobre el mismo en la bandeja de entrada.
     </summary>
     <div class="txt-content">
@@ -335,8 +334,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='correo electrónico'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='correo electrónico'">
+    <summary>
       Configurar Outlook con Yahoo.
     </summary>
     <div class="txt-content">
@@ -359,8 +358,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='scripts'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='scripts'">
+    <summary>
       Scripts de Jaws para Facturaplus y Contaplus.
     </summary>
     <div class="txt-content">
@@ -372,8 +371,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='lectura'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='lectura'">
+    <summary>
       Jaws dice "Verificado" al movernos por la pantalla de escritorio de Windows.
     </summary>
     <div class="txt-content">
@@ -389,8 +388,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos'">
+    <summary>
       Comando de Jaws para la descripción de imágenes.
     </summary>
     <div class="txt-content">
@@ -400,8 +399,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='lectura'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='lectura'">
+    <summary>
       Jaws no reconoce siglas.
     </summary>
     <div class="txt-content">
@@ -411,8 +410,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='comandos'">
+    <summary>
       Hacer MouseOver.
     </summary>
     <div class="txt-content">
@@ -422,8 +421,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='correo electrónico' || category==='outlook'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='correo electrónico' || category==='outlook'">
+    <summary>
       Jaws no lee el autocompletado, ni el campo para cuando se envía un correo con Outlook.
     </summary>
     <div class="txt-content">
@@ -438,8 +437,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuración' || category==='word'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuración' || category==='word'">
+    <summary>
       No se puede acceder a la barra de menús de word pulsando la tecla alt.
     </summary>
     <div class="txt-content">
@@ -456,8 +455,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Aplicación de firma digital accesible para lectores de pantalla.
     </summary>
     <div class="txt-content">
@@ -471,8 +470,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Evitar que se escuche lo que JAWS verbaliza durante una videoconferencia en un equipo con la pantalla que incluye cámara, altavoces y micrófono.
     </summary>
     <div class="txt-content">
@@ -482,8 +481,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Al enviar un archivo desde Exce: Archivo > Compartir > Correo electronico > Enviar como datos adjuntos, al escribir la 
         inicial del contacto en el campo <i>Para:</i> aunque se muestra la sugerencia del contacto Jaws no la verbaliza. 
         Ocurre igual cuando se hace con el botón de aplicaciones > enviar a > destinatario de correo.
@@ -507,8 +506,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrónico'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='correo electrónico'">
+    <summary>
       Configuración para que el gestor de correoa Thunderbird sea más accesible.
     </summary>
     <div class="txt-content">
@@ -526,7 +525,6 @@
         </li>
         <li>
           En Herramientas > Ajustes (pueden ser <i>preferences</i> dependiendo de la versión instalada) hacer lo siguiente:
-        </li>
         <ul>
           <li>
             Pestaña <i>General</i>, desmarcar la opción <i>Al iniciarse Thunderbird, mostrar la página de inicio en el área 
@@ -540,6 +538,7 @@
           <li>
             Cerrar la ventana de <i>Ajustes</i> con <abbr title="Control">CTRL</abbr> + W para cerrar y guardar las modificaciones.
         </ul>
+        </li>
         <li>
           Tras crear un mensaje nuevo, enviar con <abbr title="Control">CTRL</abbr> <abbr title="más">+</abbr> Intro” y marco la casilla de “No mostrar más este mensaje” para que no me lo solicite en ocasiones sucesivas.
         </li>
@@ -547,8 +546,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       El micrófono no funciona en una reunión de Teams si está Jaws activado.
     </summary>
     <div class="txt-content">
@@ -565,16 +564,16 @@
         Para restaurar la configuración anterior:
       </p>
       <ol>
-        <i>Insert + espacio.</i>
-        <i>v.</i>
+        <li>Insert + espacio.</li>
+        <li>v.</li>
         <li>b.</li>
         <li>Flecha arriba.</li>
       </ol>
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='word'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='word'">
+    <summary>
       Jaws verbaliza <b>marcador de espacio</b> en documento Word.
     </summary>
     <div class="txt-content">
@@ -584,8 +583,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='instalacion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='instalacion'">
+    <summary>
       Jaws no funciona en tablet de Microsoft, la Surface Pro X.
     </summary>
     <div class="txt-content">
@@ -612,8 +611,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='excel'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='excel'">
+    <summary>
       En un equipo corporativo con Jaws y Excel en una hoja protegida que tiene distintos filtros de selección, cuando se entra 
         en uno de ellos, no se puede salir utilizando el comando <b>CTRL + Alt+ L</b>.
     </summary>
@@ -624,8 +623,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='word'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='word'">
+    <summary>
       Al escribir un punto con la línea braille (punto 3), si se pulsa después el espacio el punto se cambia
       automáticamente por un apóstrofe, tanto en WORD como en la línea braille.
     </summary>
@@ -638,24 +637,26 @@
         <li>
           Sustituir la tabla de braille, que al menos en el JAWS 2021 viene predefinida liblouis 3.15, por liblouis 3.9.
           en el gestor de configuraciones de:
-        </li>
         <ol> 
           <li>JAWS.</li>
           <li>Braille.</li>
           <li>Opciones avanzadas.</li>
           <li>Transcriptor a braille.</li>
         </ol>
+        </li>
       </ul>
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
-      En el <a href="https://dle.rae.es/" title="Diccionario de la Real Academia Española (se abre en una nueva pestaña)"
-      target="_blank">Diccionario de la Real Academia Española<span class="scr-only">(se abre en una nueva ventana)</span></a>  al consultar una acepción de una palabra con JAWS 
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
+      En el Diccionario de la Real Academia Española al consultar una acepción de una palabra con JAWS 
       2023.2212 se verbaliza la etiqueta HTML mark, incrustada en a cada una de las palabras que conforman la acepción. 
     </summary>
     <div class="txt-content">
+      <p>
+        <a href="https://dle.rae.es/" target="_blank">Diccionario de la Real Academia Española<span class="scr-only"> (se abre en una nueva pestaña)</span></a>
+      </p>
       <p>
         Se ha de editar el esquema actual (por defecto clásico), para ello:
       </p>
@@ -678,8 +679,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Cambiar la verbalización para que cuando una palabra está en mayúsculas, lea la palabra completa y no la deletree.
     </summary>
     <div class="txt-content">
@@ -689,8 +690,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='excel'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='excel'">
+    <summary>
       Fijar la primera columna de una hoja Excel en una línea braille.
     </summary>
     <div class="txt-content">
@@ -703,8 +704,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='comandos'">
+    <summary>
       No se puede asignar comando de acceso rápido.
     </summary>
     <div class="txt-content">
@@ -714,8 +715,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Desactivar tecla FN desde BIOS.
     </summary>
     <div class="txt-content">
@@ -727,7 +728,7 @@
         <li>Entramos en el menú Avanzado > Configuración del dispositivo.</li>
         <li>Con flechas izquierda o derecha activar o desactivar el interruptor de tecla FN.</li>
         <li>Pulsar F10 para guardar los cambios.</li>
-        <i>Reiniciar el equipo.</i>
+        <li>Reiniciar el equipo.</li>
       </ol>
       <p>
         <span class="emphasy">Nota</span>:
@@ -741,8 +742,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Configurar JAWS para que verbalice mayúsculas y no haga una modificación del tono (por defecto).
     </summary>
     <div class="txt-content">
@@ -763,8 +764,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       No se puede acceer a los archivos compartidos en OneDrive.
     </summary>
     <div class="txt-content">
@@ -774,8 +775,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Saber en que página estamos en un documento PDF abierto con Adobe Acrobat Reader.
     </summary>
     <div class="txt-content">
@@ -789,8 +790,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Hacer que Jaws verbalice con distintas voces el texto con formatos de negrita, subrayado y cursiva. 
     </summary>
     <div class="txt-content">
@@ -816,8 +817,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Exportar configuración de Jaws a otro equipo.
     </summary>
     <div class="txt-content">
@@ -838,8 +839,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='menú de inicio'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='menú de inicio'">
+    <summary>
       JAWS no lee los elementos del Menú de Inicio de Windows.
     </summary>
     <div class="txt-content">
@@ -861,8 +862,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Al crearse y guardarse un fichero con Write Jaws lee perfectamente el fichero, pero al cerrarlo y abrirlo Jaws lee una línea sí y otra no.
     </summary>
     <div class="txt-content">
@@ -872,8 +873,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       No es posible instalar Jaws 2019 y 2020.
     </summary>
     <div class="txt-content">
@@ -890,8 +891,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='vincular'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='vincular'">
+    <summary>
       No se consigue vincular Orbit a JAWS.
     </summary>
     <div class="txt-content">
@@ -911,8 +912,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       La línea braille dejó de funcionar en el equipo. Cuando se conecta la línea braille al ordenador por puerto USB y se accede
          a Opciones > braille (em Jaws), el mensaje es: <i>La línea braille activa es ninguna línea</i>. Se verifica que todas las 
          opciones están bien configuradas, que se ha agregado en más de una ocasión la línea. Se reinicia Jaws, ... 
@@ -946,8 +947,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='linea'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='linea'">
+    <summary>
       La línea braille dejó de funcionarle en este equipo.
     </summary>
     <div class="txt-content">
@@ -974,8 +975,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='lectura'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='lectura'">
+    <summary>
       Leer tablas en un documeto PDF.
     </summary>
     <div class="txt-content">
@@ -985,8 +986,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='excel' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='excel' || category==='comandos'">
+    <summary>
       Fijar una cabecera columna en Excel con JAWS.
     </summary>
     <div class="txt-content">
@@ -996,8 +997,8 @@
     </div>
   </details>
   
-    <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones' || category==='excel' || category==='comandos'">
-    <summary role="button">
+    <details name="category" *ngIf="category==='all' || category==='aplicaciones' || category==='excel' || category==='comandos'">
+    <summary>
       Fijar una cabecera fila en Excel con JAWS.
     </summary>
     <div class="txt-content">
@@ -1007,8 +1008,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='lectura' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='lectura' || category==='aplicaciones'">
+    <summary>
       Al crearse y guardarse un fichero con Write JAWS lee perfectamente el fichero, 
       pero al cerrarlo y abrirlo JAWS lee una línea sí y otra no.
     </summary>
@@ -1019,8 +1020,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='word'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='word'">
+    <summary>
       Al escribir JAWS dice la letra y una palabra. Por ejemplo: A alfa.
     </summary>
     <div class="txt-content">
@@ -1038,8 +1039,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='instalacion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='instalacion'">
+    <summary>
       No es posible instalar JAWS 2019 y 2020 en Windows 11.
     </summary>
     <div class="txt-content">
@@ -1050,8 +1051,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='instalacion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='instalacion'">
+    <summary>
       Exportar configuración de JAWS a otro equipo
     </summary>
     <div class="txt-content">

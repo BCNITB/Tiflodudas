@@ -1,31 +1,53 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title id="modalTitle">¿Quieres {{ id ? 'actualizar' : 'añadir' }} los siguientes datos a la Base de Datos?</ion-title>
+    <ion-title>
+      Confirmar {{ id ? 'actualización' : 'envío' }}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()" aria-label="Cerrar ventana">
+        <ion-icon name="close-outline" slot="start" aria-hidden="true"></ion-icon>
+        <span>Cerrar</span>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
-  
-<ion-content [fullscreen]="true" class="ion-padding" [fullscreen]="true" [autofocus]="true" tabindex="-1" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
-  <p>
-    <b>Categoría:</b> {{ category }}
-  </p>
-  <p>
-    <b>Dispositivo:</b> {{ item }}
-  </p>
-  <p>
-    <b>Clasificación:</b> {{ classification }}
-  </p>
-  <p>
-    <b>Consulta:</b> {{ consult }}
-  </p>
-  <p>
-    <b>Resolución:</b> {{ answer }}
-  </p>
-  <p>
-    <b>Histórico:</b> {{ historic }}
-  </p>
 
-  <div class="flex-container">
-    <button role="button" title="Aceptar" (click)="success()" id="success">Aceptar</button>
-    <button role="button" title="Cancelar" (click)="dismiss()" class="danger" id="cancel" class="danger">Cancelar</button>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="page-container">
+    <section class="tiflo-card">
+      <h1>¿Quieres {{ id ? 'actualizar' : 'añadir' }} los siguientes datos?</h1>
+
+      <dl class="summary-list">
+        <div class="summary-row">
+          <dt>Categoría</dt>
+          <dd>{{ category }}</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Dispositivo</dt>
+          <dd>{{ item }}</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Clasificación</dt>
+          <dd>{{ classification }}</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Consulta</dt>
+          <dd>{{ consult }}</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Resolución</dt>
+          <dd>{{ answer || 'Sin solución especificada' }}</dd>
+        </div>
+        <div class="summary-row">
+          <dt>Histórico</dt>
+          <dd>{{ historic ? 'Sí' : 'No' }}</dd>
+        </div>
+      </dl>
+
+      <div class="flex-container modal-actions">
+        <button type="button" class="btn-primary" (click)="success()">Aceptar y enviar</button>
+        <button type="button" class="btn-secondary" (click)="dismiss()">Cancelar</button>
+      </div>
+    </section>
   </div>
 </ion-content>

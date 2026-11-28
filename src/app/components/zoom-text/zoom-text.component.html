@@ -1,25 +1,24 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="aplicaciones">Aplicaciones</ion-select-option>
-      <ion-select-option value="comandos">Comandos</ion-select-option>
-      <ion-select-option value="configuracion">Configuración</ion-select-option>
-      <ion-select-option value="forticlient">FortiClient</ion-select-option>
-      <ion-select-option value="licencia">Licencia</ion-select-option>
-      <ion-select-option value="no funciona">No funciona</ion-select-option>
-      <ion-select-option value="office">Office</ion-select-option>
-      <ion-select-option value="ztfusion">ZoomText Fusion</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="aplicaciones">Aplicaciones</option>
+    <option value="comandos">Comandos</option>
+    <option value="configuracion">Configuración</option>
+    <option value="forticlient">FortiClient</option>
+    <option value="licencia">Licencia</option>
+    <option value="no funciona">No funciona</option>
+    <option value="office">Office</option>
+    <option value="ztfusion">ZoomText Fusion</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" id="consult_1" role="listitem" *ngIf="category==='all' || category==='ampliacion'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='ampliacion'">
+    <summary>
       ZoomText no amplía.   
     </summary>
     <div class="txt-content">
@@ -29,8 +28,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='ampliacion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='ampliacion'">
+    <summary>
       En una conexión remota, la magnificación de ZoomText del Pc asistido no se traslada al PC del asistente.
     </summary>
     <div class="txt-content">
@@ -45,8 +44,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion' || category==='comandos'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion' || category==='comandos'">
+    <summary>
       Algunas teclas del teclado no funcionan.  
     </summary>
     <div class="txt-content">
@@ -56,8 +55,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='ztfusion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='ztfusion'">
+    <summary>
       Actualización de Zoom Text Fusion.
     </summary>
     <div class="txt-content">
@@ -67,8 +66,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       ZoomText atenúa su voz cuando se recibe una llamada y está activado el Cisco Jabber.
     </summary>
     <div class="txt-content">
@@ -86,8 +85,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='no funciona'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='no funciona'">
+    <summary>
       ZoomText deja de funcionar después de una actualización de Windows 10.
     </summary>
     <div class="txt-content">
@@ -97,8 +96,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='no funciona'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='no funciona'">
+    <summary>
       La pantalla se pone en negro.
     </summary>
     <div class="txt-content">
@@ -106,17 +105,19 @@
         Dependiendo de la versión de ZoomText tealizar lo siguiente en el programa:
       </p>
       <ul>
-        <li>En versiones posteriores a ZoomText 2022:</li>
+        <li>En versiones posteriores a ZoomText 2022:
         <ol>
           <li>Dedicar una terjeta de vídeo.</li>
         </ol>
-        <li>ZoomText anterior a 2022: </li>
+        </li>
+        <li>ZoomText anterior a 2022:
         <ol>
           <li>Ayuda de ZoomText.</li>
           <li>Apoyo Técnico.</li>
           <li>FixIt.</li>
           <li>mageng=comp.</li>
         </ol>
+        </li>
       </ul>
       <p>Fuera de Zoomtext:</p>
       <ul>
@@ -131,8 +132,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='forticlient'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='forticlient'">
+    <summary>
       Al intentar leer el correo el foco se queda en la barra de tareas.
     </summary>
     <div class="txt-content">
@@ -143,8 +144,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       El programa empieza a ir lento y se congela la pantalla.
     </summary>
     <div class="txt-content">
@@ -162,8 +163,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Portátil con pantalla táctil y sistema operativo Windows 10 con ZoomText instalado (y actualizado). Al activar ZoomText la pantalla se le va a negro.
     </summary>
     <div class="txt-content">
@@ -190,8 +191,8 @@
     </div>
   </details>
   
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicaciones'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicaciones'">
+    <summary>
       Al utilizar ZoomText con aplicaciones de videollamada como Teams, Zoom,... Si se cierra ZoomText y se intentan utilizar esas aplicaciones, se presenta una pantalla negra que 
       impide sus visualización. 
     </summary>
@@ -208,8 +209,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       La inversión de color de ZoomText se desactiva cuando se utiliza en remoto en Vithas mediante Citrix.
     </summary>
     <div class="txt-content">
@@ -232,8 +233,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       La interfaz de usuario de ZoomText está en inglés aunque en la configuración aparece que está en castellano.
     </summary>
     <div class="txt-content">
@@ -250,8 +251,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Al activar ZoomText lla pantalla de registro del programa por internet está en negro, pero se escuchaba a la síntesis de voz.
     </summary>
     <div class="txt-content">
@@ -261,8 +262,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='configuracion'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='configuracion'">
+    <summary>
       Utilizar ZoomText con dos monitores
     </summary>
     <div class="txt-content">
@@ -277,8 +278,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='aplicacione' || category==='office'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='aplicacione' || category==='office'">
+    <summary>
       Microsoft Word 2016 se cierra inesperadamente si se muestra el menú contextual en 
       un error ortográfico para su corrección.
     </summary>
@@ -291,8 +292,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='licencia'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='licencia'">
+    <summary>
       Al activar ZoomText la pantalla de registro del programa por internet 
       está en negro, pero se escucha la síntesis de voz.
     </summary>

@@ -1,22 +1,21 @@
 <p>
   Usa el filtro para que se muestren las consultas relacionadas con tu búsqueda.
 </p>
-<ion-list>
-  <ion-item>
-    <ion-select #C aria-label="Selecciona una categoría" placeholder="Selecciona un categoría" (ionChange)="selection(C.value)">
-      <ion-select-option value="descarga">Descarga</ion-select-option>
-      <ion-select-option value="eliminar">Eliminar</ion-select-option>
-      <ion-select-option value="lectura">Lectura</ion-select-option>
-      <ion-select-option value="movil">Móvil</ion-select-option>
-      <ion-select-option value="pausa lectura">Pausar lectura</ion-select-option>
-      <ion-select-option value="all">Todo</ion-select-option>
-    </ion-select>
-  </ion-item>
-</ion-list>
+<label class="category-filter">
+  <span>Filtrar por categoría</span>
+  <select #C class="input-bordered" [value]="category" (change)="selection(C.value)">
+    <option value="descarga">Descarga</option>
+    <option value="eliminar">Eliminar</option>
+    <option value="lectura">Lectura</option>
+    <option value="movil">Móvil</option>
+    <option value="pausa lectura">Pausar lectura</option>
+    <option value="all">Todo</option>
+  </select>
+</label>
 
-<div role="list">
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='pausa lectura' || category==='movil'">
-    <summary role="button">
+<div>
+  <details name="category" *ngIf="category==='all' || category==='pausa lectura' || category==='movil'">
+    <summary>
       La lectura se pausa cuando se apaga la pantalla del terminal.
     </summary>
     <div class="txt-content">
@@ -26,8 +25,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='lectura' || category==='movil'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='lectura' || category==='movil'">
+    <summary>
       En alguno de los libros descargados cuando se para la lectura, al reanudarla, vuelve al principio de todo.
     </summary>
     <div class="txt-content">
@@ -47,8 +46,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='descarga' || category==='movil'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='descarga' || category==='movil'">
+    <summary>
       No se puede descargar libros, da el mensaje: <b>error en la descarga</b>.
     </summary>
     <div class="txt-content">
@@ -68,8 +67,8 @@
     </div>
   </details>
 
-    <details name="category" role="listitem" *ngIf="category==='all' || category==='descarga' || category==='movil'">
-    <summary role="button">
+    <details name="category" *ngIf="category==='all' || category==='descarga' || category==='movil'">
+    <summary>
       Instalar una versión anterior de una aplicación ya que el iOS es antiguo y no es compatible.
     </summary>
     <div class="txt-content">
@@ -80,8 +79,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='descarga' || category==='movil'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='descarga' || category==='movil'">
+    <summary>
       Al iniciar cuenta en Gestor ONCE Libros Digitales foco se queda atrapado en el campo de edición de texto de usuario.
     </summary>
     <div class="txt-content">
@@ -92,8 +91,8 @@
     </div>
   </details>
 
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='descarga' || category==='descarga'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='descarga' || category==='descarga'">
+    <summary>
       No se pueden descargar audiolibros en un ordenador.
     </summary>
     <div class="txt-content">
@@ -103,8 +102,8 @@
     </div>
   </details>
     
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='pausar lectura' || category==='eliminar'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='pausar lectura' || category==='eliminar'">
+    <summary>
       No se puede eliminar un audiolibro desde la aplicación del móvil o la tablet. El libro tampoco guarda el punto de lectura.
     </summary>
     <div class="txt-content">
@@ -128,8 +127,8 @@
     </div>
   </details>
     
-  <details name="category" role="listitem" *ngIf="category==='all' || category==='descarga' || category==='movil'">
-    <summary role="button">
+  <details name="category" *ngIf="category==='all' || category==='descarga' || category==='movil'">
+    <summary>
       Error en la aplicación con iPod touch; las listas de búsqueda salen vacías.
     </summary>
     <div class="txt-content">

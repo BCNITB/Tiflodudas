@@ -1,60 +1,90 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <button (click)="goBack()" aria-label="Volver" class="back-btn">
-        <img src="../../../assets/left-arrow.png" alt="" aria-hidden="true">
-      </button>
+      <ion-button (click)="goBack()" aria-label="Volver a la página anterior">
+        <ion-icon name="arrow-back-outline" slot="start" aria-hidden="true"></ion-icon>
+        <span>Volver</span>
+      </ion-button>
     </ion-buttons>
 
-    <ion-title>Consulta</ion-title>
+    <ion-title>Detalle de consulta</ion-title>
+
     <ion-buttons slot="end">
-      <ion-button (click)="shareItem()" aria-label="Compartir">
-        <ion-icon name="share-social-outline"></ion-icon>
+      <ion-button (click)="shareItem()" aria-label="Compartir consulta">
+        <ion-icon name="share-social-outline" slot="icon-only" aria-hidden="true"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true" class="ion-padding">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Consulta</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="page-container">
+    <ng-container *ngFor="let item of items">
+      <article class="tiflo-card detail-card" *ngIf="item.id === cat" aria-labelledby="detail-heading">
+        <div class="detail-header">
+          <span
+            class="badge-status"
+            [ngClass]="item.answer !== '' ? 'badge-respondida' : 'badge-pendiente'"
+          >
+            {{ item.answer !== '' ? 'Resuelta' : 'Por resolver' }}
+          </span>
+          <span class="detail-device" *ngIf="item.item">{{ item.item }}</span>
+        </div>
 
-  <ng-container *ngFor="let item of items">
-    <div *ngIf="item.id === cat">
-      <p>
-        <b>Consulta</b>: {{ item.consult }}
-      </p>
-      <p *ngIf="item.answer !== ''">
-        <b>Solución</b>: {{ item.answer }}
-      </p>
-      <p *ngIf="item.answer === ''">
-        <b>Solución</b>: Ahora mismo no conocemos niguna posibles solución, si conoce alguno, por favor, envíela y la probaremos. ¡Muchas gracias!
-      </p>
-      <p *ngIf="item.comments !== ''">
-        <b>Comentarios</b>: {{ item.comments }}
-      </p>
-      <p *ngIf="item.comments === ''">
-        <b>Comentarios</b>: No hay comentarios.
-      </p>
-    
-      <div class="flex-container">
-        <!-- TODO: ALL USERS -->
-        <button *ngIf="item.answer === '' && logged === 'no connected'" (click)="sendSol()" class="btn">
-          Enviar una solución
-        </button>
+        <h1 id="detail-heading">Detalle de la consulta</h1>
 
-        <!-- TODO: ADMIN USER -->
-        <button *ngIf="item.id === cat && logged === 'connected'" (click)="edit(cat)" class="btn">
-          Editar Entrada
-        </button>
-        
-        <button *ngIf="item.id === cat && logged === 'connected'" (click)="erase(item)" class="danger">
-          Borrar Entrada
-        </button>
-      </div>
-    </div>
-  </ng-container>
+        <dl class="detail-list">
+          <div class="detail-block">
+            <dt>Consulta</dt>
+            <dd>{{ item.consult }}</dd>
+          </div>
+
+          <div class="detail-block">
+            <dt>Solución</dt>
+            <dd *ngIf="item.answer !== ''">{{ item.answer }}</dd>
+            <dd *ngIf="item.answer === ''" class="empty-answer">
+              Ahora mismo no conocemos ninguna posible solución. Si conoces alguna, por favor envíala y la probaremos. ¡Muchas gracias!
+            </dd>
+          </div>
+
+          <div class="detail-block">
+            <dt>Comentarios</dt>
+            <dd *ngIf="item.comments !== ''">{{ item.comments }}</dd>
+            <dd *ngIf="item.comments === ''" class="muted-text">No hay comentarios.</dd>
+          </div>
+        </dl>
+
+        <div class="flex-container detail-actions">
+          <!-- TODO: ALL USERS -->
+          <button
+            type="button"
+            *ngIf="item.answer === '' && logged === 'no connected'"
+            (click)="sendSol()"
+            class="btn-primary"
+          >
+            Enviar una solución
+          </button>
+
+          <!-- TODO: ADMIN USER -->
+          <button
+            type="button"
+            *ngIf="item.id === cat && logged === 'connected'"
+            (click)="edit(cat)"
+            class="btn-primary"
+          >
+            Editar entrada
+          </button>
+
+          <button
+            type="button"
+            *ngIf="item.id === cat && logged === 'connected'"
+            (click)="erase(item)"
+            class="btn-danger"
+          >
+            Borrar entrada
+          </button>
+        </div>
+      </article>
+    </ng-container>
+  </div>
 </ion-content>

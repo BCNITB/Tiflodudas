@@ -1,53 +1,53 @@
-.scr-only{
-    position: absolute;
-    top: -99999px;
-    left: -99999px;
+.page-header {
+  margin-bottom: 1.25rem;
+
+  h1 {
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-intro {
+    color: var(--tiflo-color-text-secondary);
+    margin-bottom: 0;
+  }
 }
 
-form{
-    margin-top: 2em;
-    margin-left: 2em;
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-ion-input{
-    border-bottom: 1em;
-    border-color: black;
+.form-field {
+  display: flex;
+  flex-direction: column;
 }
 
-form ion-input{
-    border-bottom: 1em;
-    columns: black;
+.checkbox-field {
+  padding-top: 0.25rem;
 }
 
-form ion-item span{
-    font-size: 0.75rem;
-
-    margin-left: 0.5em;
+.form-actions {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
 }
 
-#checkLbl{
-    margin-right: 0.5em;
+a.action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tiflo-control-height);
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--tiflo-control-radius);
+  background-color: var(--tiflo-color-surface);
+  color: var(--tiflo-color-accent);
+  border: 2px solid var(--tiflo-color-accent);
+
+  &:hover {
+    background-color: var(--tiflo-color-hover-bg);
+  }
 }
 
-.flex-container{
-    display: flex;
-
-    padding-bottom: 1em;
-
-    flex-flow: row wrap;
-    justify-content: space-evenly;
-    align-items: baseline;
-}
-
-button{
-    margin-top: 0;
-    background-color: green;
-    color: #fff;
-    padding: 1em 1em;
-    border-radius: 0.2rem;
-}
-
-.danger{
-    background-color: red;
-    color: #fff;
-}
