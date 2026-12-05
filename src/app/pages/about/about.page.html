@@ -43,18 +43,32 @@
       </p>
     </section>
 
-    <div class="flex-container">
-      <button
-        type="button"
-        class="btn-primary update-btn"
-        (click)="checkVersion()"
-        [disabled]="isLoading"
-        [attr.aria-busy]="isLoading"
-        aria-live="polite"
-      >
-        <ion-spinner *ngIf="isLoading" name="crescent" aria-hidden="true"></ion-spinner>
-        <span>{{ isLoading ? 'Comprobando...' : 'Comprobar actualizaciones' }}</span>
-      </button>
-    </div>
+    <section class="tiflo-card" aria-labelledby="updates-heading">
+      <h2 id="updates-heading">Actualizaciones</h2>
+      <ng-container *ngIf="isAndroidApp; else webUpdates">
+        <p>
+          Compara la versión instalada con la última publicada en
+          <a href="https://github.com/BCNITB/Tiflodudas/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
+        </p>
+        <div class="flex-container">
+          <button
+            type="button"
+            class="btn-primary update-btn"
+            (click)="checkVersion()"
+            [attr.aria-disabled]="isLoading"
+          >
+            <ion-spinner *ngIf="isLoading" name="crescent" aria-hidden="true"></ion-spinner>
+            <span>{{ isLoading ? 'Comprobando…' : 'Comprobar actualizaciones' }}</span>
+          </button>
+        </div>
+      </ng-container>
+      <ng-template #webUpdates>
+        <p>
+          La versión web se actualiza sola. La aplicación para Android se descarga desde
+          <a href="https://github.com/BCNITB/Tiflodudas/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
+        </p>
+      </ng-template>
+      <p role="status" class="update-status">{{ statusMessage }}</p>
+    </section>
   </div>
 </ion-content>

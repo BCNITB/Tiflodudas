@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { Platform, AlertController } from '@ionic/angular';
-import { UpdateService } from '../../services/update.service';
-import { HttpClient } from '@angular/common/http';
+import { AlertController } from '@ionic/angular';
+import { UpdateService, LatestRelease } from '../../services/update.service';
 
 @Component({
   selector: 'app-about',
@@ -10,100 +9,61 @@ import { HttpClient } from '@angular/common/http';
 })
 export class AboutPage implements OnInit {
 
-  isApp: boolean = false;
-  isMobile: boolean = false;
-  currentVersion: string = '';
-  isLoading: boolean = false;
-  private readonly GITHUB_REPO = 'BCNITB/Tiflodudas';
-  private readonly GITHUB_API_URL = `https://api.github.com/repos/${this.GITHUB_REPO}/releases/latest`;
+  /** Solo en la app Android se compara la versión instalada con GitHub Releases */
+  isAndroidApp = false;
+  currentVersion = '';
+  isLoading = false;
+  /** Resultado de la última comprobación, anunciado también a lectores de pantalla */
+  statusMessage = '';
 
   constructor(
-    private platform: Platform,
     private updateService: UpdateService,
-    private alertController: AlertController,
-    private http: HttpClient
+    private alertController: AlertController
   ) { }
 
   async ngOnInit() {
-    this.isApp = this.platform.is('hybrid');
-    this.isMobile = this.platform.is('mobile');
+    this.isAndroidApp = this.updateService.isAndroidApp();
     this.currentVersion = await this.updateService.getCurrentAppVersion();
   }
 
   async checkVersion() {
+    if (this.isLoading) return;
     this.isLoading = true;
-    this.http.get<any>(this.GITHUB_API_URL).subscribe({
-      next: async (data) => {
-        this.isLoading = false;
-        const latestVersion = data.tag_name.replace(/^v/, ''); // Remove 'v' prefix if present
-        const currentVersion = await this.updateService.getCurrentAppVersion();
+    this.statusMessage = '';
 
-        if (this.compareVersions(latestVersion, currentVersion) > 0) {
-          this.presentUpdateAlert(latestVersion, data.html_url);
-        } else {
-          this.presentUpToDateAlert();
-        }
-      },
-      error: (err) => {
-        this.isLoading = false;
-        console.error('Error checking for updates:', err);
-        this.presentErrorAlert();
-      }
-    });
+    const result = await this.updateService.checkForUpdates();
+    this.isLoading = false;
+
+    switch (result.status) {
+      case 'update-available':
+        this.statusMessage = `Hay una versión nueva: ${result.latest.version}. Tienes instalada la ${result.installedVersion}.`;
+        await this.presentUpdateAlert(result.installedVersion, result.latest);
+        break;
+      case 'up-to-date':
+        this.statusMessage = `Tienes la última versión (${result.installedVersion}).`;
+        await this.presentAlert('Aplicación actualizada', this.statusMessage);
+        break;
+      case 'error':
+        this.statusMessage = 'No se pudo comprobar si hay actualizaciones. Revisa la conexión e inténtalo de nuevo.';
+        await this.presentAlert('No se pudo comprobar', this.statusMessage);
+        break;
+    }
   }
 
-  async presentUpdateAlert(newVersion: string, downloadUrl: string) {
+  private async presentUpdateAlert(installedVersion: string, latest: LatestRelease) {
     const alert = await this.alertController.create({
-      header: 'Nueva Versión Disponible',
-      message: `Hay una nueva versión (${newVersion}) de la aplicación disponible. ¿Deseas descargarla ahora?`,
+      header: 'Nueva versión disponible',
+      message: `Tienes instalada la versión ${installedVersion} y ya está disponible la ${latest.version}. ¿Quieres descargarla ahora?`,
       buttons: [
-        {
-          text: 'Más Tarde',
-          role: 'cancel',
-        },
-        {
-          text: 'Descargar',
-          handler: () => {
-            window.open(downloadUrl, '_system');
-          },
-        },
+        { text: 'Más tarde', role: 'cancel' },
+        { text: 'Descargar', handler: () => this.updateService.openDownload(latest.downloadUrl) },
       ],
     });
-
     await alert.present();
   }
 
-  async presentUpToDateAlert() {
-    const alert = await this.alertController.create({
-      header: 'Actualizado',
-      message: 'Tienes la última versión de la aplicación instalada.',
-      buttons: ['OK'],
-    });
-
+  private async presentAlert(header: string, message: string) {
+    const alert = await this.alertController.create({ header, message, buttons: ['Aceptar'] });
     await alert.present();
-  }
-
-  async presentErrorAlert() {
-    const alert = await this.alertController.create({
-      header: 'Error',
-      message: 'No se pudo comprobar si hay actualizaciones. Inténtalo de nuevo más tarde.',
-      buttons: ['OK'],
-    });
-
-    await alert.present();
-  }
-
-  private compareVersions(v1: string, v2: string): number {
-    const parts1 = v1.split('.').map(Number);
-    const parts2 = v2.split('.').map(Number);
-
-    for (let i = 0; i < Math.max(parts1.length, parts2.length); i++) {
-      const p1 = parts1[i] || 0;
-      const p2 = parts2[i] || 0;
-
-      if (p1 > p2) return 1;
-      if (p1 < p2) return -1;
-    }
-    return 0;
   }
 }

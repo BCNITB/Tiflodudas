@@ -41,3 +41,7 @@ kbd {
 .update-btn {
   gap: 0.5rem;
 }
+
+.update-status:empty {
+  margin: 0;
+}

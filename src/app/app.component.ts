@@ -153,7 +153,25 @@ export class AppComponent implements OnInit, OnDestroy {
     this.platform.ready().then(async () => {
       this.checkPlatform();
       this.pushNotificationService.initPush();
+      this.checkForAppUpdate();
     });
+  }
+
+  /** En la app Android, avisa al arrancar si GitHub Releases tiene una versión más reciente */
+  private async checkForAppUpdate() {
+    const result = await this.updateService.checkForUpdates();
+    if (result.status !== 'update-available') return;
+
+    const { installedVersion, latest } = result;
+    const alert = await this.alertController.create({
+      header: 'Nueva versión disponible',
+      message: `Tienes instalada la versión ${installedVersion} y ya está disponible la ${latest.version}. ¿Quieres descargarla ahora?`,
+      buttons: [
+        { text: 'Más tarde', role: 'cancel' },
+        { text: 'Descargar', handler: () => this.updateService.openDownload(latest.downloadUrl) },
+      ],
+    });
+    await alert.present();
   }
 
   private setupRouteListener() {
