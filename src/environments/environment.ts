@@ -14,6 +14,11 @@ export const environment = {
     vapidKey: '',
   },
   production: false,
+  /**
+   * Notificaciones push en la app Android/iOS. Requieren google-services.json
+   * (Android) o GoogleService-Info.plist (iOS): sin ellos, register() cierra la app.
+   */
+  nativePushEnabled: false,
   geminiApiKey: 'AIzaSyC6sbVthz1jgsRvRm_V5f2Dqnj-GPZzRWM',
 };
 

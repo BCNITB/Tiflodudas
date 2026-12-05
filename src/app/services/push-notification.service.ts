@@ -17,8 +17,13 @@ export class PushNotificationService {
     private auth: Auth
   ) { }
 
+  /** Solo en la app nativa y con Firebase configurado para ella (ver environment) */
+  static isAvailable(): boolean {
+    return Capacitor.isNativePlatform() && environment.nativePushEnabled === true;
+  }
+
   public initPush() {
-    if (Capacitor.isNativePlatform()) {
+    if (PushNotificationService.isAvailable()) {
       this.registerPush();
     }
   }

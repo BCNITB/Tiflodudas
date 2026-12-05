@@ -3,6 +3,7 @@ import { ThemeService } from '../../services/theme.service';
 import { PushNotifications, Token, PushNotificationSchema, ActionPerformed, RegistrationError } from '@capacitor/push-notifications';
 import { Capacitor } from '@capacitor/core';
 import { ToastController } from '@ionic/angular';
+import { PushNotificationService } from '../../services/push-notification.service';
 
 @Component({
   selector: 'app-settings',
@@ -21,6 +22,8 @@ export class SettingsPage implements OnInit {
   contrastRatio: number = 0;
 
   pushNotificationsEnabled: boolean = false;
+  /** Notificaciones push disponibles (app nativa con Firebase configurado) */
+  readonly pushAvailable = PushNotificationService.isAvailable();
 
   constructor(private themeService: ThemeService, private toastController: ToastController) { }
 
@@ -37,7 +40,7 @@ export class SettingsPage implements OnInit {
   }
 
   async checkPermissions() {
-    if (Capacitor.isNativePlatform()) {
+    if (this.pushAvailable) {
       const permStatus = await PushNotifications.checkPermissions();
       this.pushNotificationsEnabled = permStatus.receive === 'granted';
     }
@@ -52,7 +55,7 @@ export class SettingsPage implements OnInit {
   }
 
   async registerPushNotifications() {
-    if (Capacitor.isNativePlatform()) {
+    if (this.pushAvailable) {
       let permStatus = await PushNotifications.requestPermissions();
 
       if (permStatus.receive === 'granted') {
@@ -91,7 +94,7 @@ export class SettingsPage implements OnInit {
   }
 
   async unregisterPushNotifications() {
-    if (Capacitor.isNativePlatform()) {
+    if (this.pushAvailable) {
       // En Capacitor 4 y 5, no hay un método directo para "desregistrar".
       // La acción del usuario de deshabilitar las notificaciones en la configuración del sistema es la forma principal.
       // Lo que podemos hacer es informar al usuario y, si tuviéramos un backend,

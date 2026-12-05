@@ -3,6 +3,7 @@ import { ServiceWorkerModule } from '@angular/service-worker';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouteReuseStrategy } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
+import { Capacitor } from '@capacitor/core';
 
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 import { IonicStorageModule } from '@ionic/storage-angular'; // Import IonicStorageModule
@@ -27,7 +28,9 @@ import { TabsPageModule } from './pages/tabs/tabs.module';
     AppRoutingModule,
     IonicStorageModule.forRoot(), // Add IonicStorageModule here
     ServiceWorkerModule.register('ngsw-worker.js', {
-      enabled: !isDevMode(),
+      // Solo en la web: en la app nativa los archivos ya están instalados y el
+      // service worker no puede acceder a otros sitios (GitHub devolvía 504).
+      enabled: !isDevMode() && !Capacitor.isNativePlatform(),
       // Register the ServiceWorker as soon as the application is stable
       // or after 30 seconds (whichever comes first).
       registrationStrategy: 'registerWhenStable:30000'

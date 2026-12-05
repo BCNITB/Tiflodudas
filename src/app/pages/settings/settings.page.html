@@ -164,7 +164,7 @@
     </section>
 
     <!-- Notificaciones -->
-    <section class="tiflo-card settings-card" aria-labelledby="notifications-heading">
+    <section *ngIf="pushAvailable" class="tiflo-card settings-card" aria-labelledby="notifications-heading">
       <h2 id="notifications-heading">Notificaciones</h2>
       <div class="checkbox-row">
         <input
